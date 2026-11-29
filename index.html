@@ -1,0 +1,3911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電子工学Ⅱ 試験対策スタジオ — 根本理解・公式集・演習・過去問3年分</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.__katexReady && window.__katexReady()"></script>
+  <style>
+/* =========================================================================
+   電子工学Ⅱ 試験対策スタジオ — Modern Academic UI Stylesheet (Teal Edition)
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg-app: #F2F6F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7FAFB;
+  --bg-elevated: #FFFFFF;
+  --bg-accent-soft: #E6F7F5;
+  --bg-sidebar: #FFFFFF;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-ring: rgba(15, 118, 110, 0.2);
+
+  --ok-fg: #047857;
+  --ok-bg: #ECFDF5;
+  --ok-border: #6EE7B7;
+
+  --ng-fg: #B91C1C;
+  --ng-bg: #FEF2F2;
+  --ng-border: #FCA5A5;
+
+  --warn-fg: #B45309;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FCD34D;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #091318;
+  --bg-surface: #0F1D24;
+  --bg-subtle: #162630;
+  --bg-elevated: #162630;
+  --bg-accent-soft: rgba(20, 184, 166, 0.15);
+  --bg-sidebar: #0C181F;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border-subtle: #1E323D;
+  --border-strong: #2E4755;
+
+  --accent: #2DD4BF;
+  --accent-hover: #14B8A6;
+  --accent-ring: rgba(45, 212, 191, 0.25);
+
+  --ok-fg: #34D399;
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --ok-border: rgba(52, 211, 153, 0.4);
+
+  --ng-fg: #F87171;
+  --ng-bg: rgba(239, 68, 68, 0.14);
+  --ng-border: rgba(248, 113, 113, 0.4);
+
+  --warn-fg: #FBBF24;
+  --warn-bg: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(251, 191, 36, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-sub {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* ==================== Layout Shell ==================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 40;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+}
+.sidebar-backdrop.open {
+  display: block;
+}
+
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 10px 6px;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 140ms ease;
+}
+
+.nav-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.nav-btn.active {
+  background: var(--bg-accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  border-color: rgba(15, 118, 110, 0.25);
+}
+
+.nav-pill {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-btn.active .nav-pill {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .nav-btn.active .nav-pill {
+  color: #091318;
+  font-weight: 700;
+}
+
+/* Top Utility Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+}
+
+.main-content {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 16px 14px 56px;
+  }
+}
+
+/* ==================== Cards & Surfaces ==================== */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.card-mastered {
+  border-left: 4px solid var(--ok-fg);
+}
+
+.prompt-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  font-size: 14px;
+}
+
+.ans-box {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.tip-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-fg);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.formula-math-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin: 8px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.misconception-box {
+  background: var(--ng-bg);
+  border: 1px solid var(--ng-border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.lab-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-svg-wrap {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+
+/* Badges & Buttons */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-accent-soft);
+  color: var(--accent);
+}
+
+.badge-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border: 1px solid var(--warn-border);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 130ms ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #091318;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-ok {
+  background: var(--ok-fg);
+  color: #FFFFFF;
+  border-color: var(--ok-fg);
+}
+
+[data-theme="dark"] .btn-ok {
+  color: #06281E;
+}
+
+.btn-ok:hover {
+  opacity: 0.92;
+}
+
+/* Segmented pills */
+.seg-group {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: var(--bg-surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Choice buttons */
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 130ms ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-accent-soft);
+}
+
+.choice-btn.choice-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-fg);
+  font-weight: 700;
+}
+
+.choice-btn.choice-ng {
+  background: var(--ng-bg);
+  border-color: var(--ng-border);
+  color: var(--ng-fg);
+  font-weight: 700;
+}
+
+/* Flashcard & Red Sheet */
+.red-sheet-ans {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 180ms ease;
+  user-select: none;
+}
+
+.red-sheet-ans.masked {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bg-accent-soft),
+    var(--bg-accent-soft) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  border: 1px dashed var(--accent);
+  color: transparent;
+}
+
+.red-sheet-ans.masked * {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.red-sheet-ans.masked::after {
+  content: 'タップして答えを表示';
+  position: relative;
+  display: block;
+  margin-top: -1.4em;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.red-sheet-ans.revealed {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--text-primary);
+}
+
+/* Native Quick Formula Drawer Dialog */
+dialog.drawer-dialog {
+  margin: 0 0 0 auto;
+  height: 100vh;
+  max-height: 100vh;
+  width: min(94vw, 560px);
+  max-width: 100vw;
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+dialog.drawer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.drawer-dialog .formula-math-box {
+  text-align: left;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+dialog.drawer-dialog .katex {
+  font-size: 0.94em;
+}
+
+dialog.drawer-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+/* Inputs */
+.search-input,
+.select-input,
+.drill-input {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.search-input:focus,
+.select-input:focus,
+.drill-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* Progress bar */
+.progress-track {
+  height: 7px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0D9488, #10B981);
+  border-radius: 999px;
+  transition: width 300ms ease;
+}
+
+/* KaTeX polish */
+.katex {
+  font-size: 1.04em;
+}
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@keyframes highlightPulse {
+  0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55); border-color: var(--accent); }
+  70% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); border-color: var(--accent); }
+  100% { box-shadow: var(--shadow-sm); }
+}
+.pulse-highlight {
+  animation: highlightPulse 1.4s ease;
+}
+
+  </style>
+</head>
+<body>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="appSidebar" class="sidebar">
+      <div class="px-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            電Ⅱ
+          </div>
+          <div>
+            <div class="font-bold text-sm leading-tight">電子工学Ⅱ 試験対策</div>
+            <div class="text-[11px] text-muted">3.4〜4.2.1節・電卓/定規可</div>
+          </div>
+        </div>
+
+        <!-- Exam rules reminder -->
+        <div class="mt-3 p-2.5 rounded-lg border border-[var(--warn-border)] bg-[var(--warn-bg)] text-[11px] leading-snug" style="color: var(--warn-fg);">
+          ⚠️ 採点注意：①<b>計算過程を必ず書く</b> ②<b>単位を忘れない</b>（教科書・ノート持込不可）
+        </div>
+
+        <!-- Global mastery bar -->
+        <div class="mt-3 p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-sub">総合習得率</span>
+            <span class="mono font-bold">
+              <span id="globalMasteredCount">0</span>/<span id="globalTotalCount">0</span>
+              <span id="globalScoreEstimate" class="accent-text ml-1">0%</span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div id="globalProgressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Groups -->
+      <nav class="space-y-4 flex-1" aria-label="メインナビゲーション">
+        <div>
+          <div class="nav-group-label">理解・公式・暗記</div>
+          <div class="space-y-1">
+            <button onclick="switchTab('concepts')" id="nav-concepts" class="nav-btn active">
+              <span>💡 根本理解（なぜそうなる？）</span>
+              <span class="nav-pill">7講</span>
+            </button>
+            <button onclick="switchTab('formulas')" id="nav-formulas" class="nav-btn">
+              <span>📖 公式・数値チートシート</span>
+              <span class="nav-pill" id="pill-formulas">5章</span>
+            </button>
+            <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn">
+              <span>🎴 一問一答・赤シート</span>
+              <span class="nav-pill" id="pill-flashcards">0/31</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-group-label">問題演習（範囲完全網羅）</div>
+          <div class="space-y-1">
+            <button onclick="switchTab('exercises')" id="nav-exercises" class="nav-btn">
+              <span>📝 演習問題 (1)〜(3)</span>
+              <span class="nav-pill" id="pill-exercises">0/4</span>
+            </button>
+            <button onclick="switchTab('pastexams')" id="nav-pastexams" class="nav-btn">
+              <span>⏱️ 過去問 (25・24・23)</span>
+              <span class="nav-pill" id="pill-pastexams">0/23</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-group-label">実践シミュレーター＆ドリル</div>
+          <div class="space-y-1">
+            <button onclick="switchTab('simulator')" id="nav-simulator" class="nav-btn">
+              <span>📈 バンド図＆計算ドリル</span>
+              <span class="nav-pill">6種</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2 px-1">
+        <button onclick="openFormulaDrawer()" class="btn btn-primary w-full text-xs">
+          📖 クイック公式ドロワー
+        </button>
+        <div class="flex gap-1.5">
+          <button onclick="hideAllAnswers()" class="btn flex-1 text-xs">解答を全て閉じる</button>
+          <button onclick="toggleTheme()" id="btnThemeSidebar" class="btn text-xs px-2.5" title="テーマ切替">🌙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT COLUMN ==================== -->
+    <div class="flex flex-col min-w-0">
+      <header class="topbar">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="btn lg:hidden px-2.5 py-1.5" aria-label="メニューを開く">☰</button>
+          <h1 id="pageTitle" class="text-sm sm:text-base font-bold truncate">💡 根本理解（なぜそうなる？）</h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="relative hidden sm:block">
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="search-input w-52 md:w-64 pl-8"
+              placeholder="公式・過去問・用語を検索..."
+              oninput="onGlobalSearch(this.value)"
+            >
+            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted pointer-events-none">🔍</span>
+          </div>
+          <button onclick="openFormulaDrawer()" class="btn btn-primary text-xs">
+            <span class="hidden sm:inline">公式をすぐ見る</span>
+            <span class="sm:hidden">📖 公式</span>
+          </button>
+          <button onclick="toggleTheme()" id="btnThemeTop" class="btn text-xs px-2.5" title="ライト/ダーク切替">🌙</button>
+        </div>
+      </header>
+
+      <div class="sm:hidden px-3.5 pt-3">
+        <input
+          type="search"
+          id="mobileSearchInput"
+          class="search-input w-full"
+          placeholder="🔍 公式・過去問・用語を検索..."
+          oninput="onGlobalSearch(this.value)"
+        >
+      </div>
+
+      <main class="main-content">
+        <!-- Global Search Results -->
+        <section id="view-search" class="hidden space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-bold">
+              検索結果：<span id="searchQueryEcho" class="accent-text"></span>
+              （<span id="searchCountEcho" class="mono">0</span>件）
+            </div>
+            <button onclick="clearGlobalSearch()" class="btn text-xs">検索をクリア</button>
+          </div>
+          <div id="searchResultsContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: 根本理解 -->
+        <section id="view-concepts" class="space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold">💡 根本理解ガイド：なぜその現象・式・バンド図になるのか？</h2>
+              <p class="text-xs text-sub">「なぜ充満帯の電子は動けないのか」「なぜ $E_f$ がズレるのか」「なぜ $N_D l_n = N_A l_p$ なのか」を4つの体験ラボ付きで完全理解</p>
+            </div>
+            <button onclick="switchTab('pastexams')" class="btn btn-primary text-xs">過去問3年分を解く →</button>
+          </div>
+          <div id="conceptJumpChips" class="flex flex-wrap gap-1.5"></div>
+          <div id="conceptsContainer" class="space-y-5"></div>
+        </section>
+
+        <!-- TAB: 公式・数値チートシート -->
+        <section id="view-formulas" class="hidden space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold">📖 電子工学Ⅱ 公式・物性値チートシート（3.4節〜4.2.1節）</h2>
+              <p class="text-xs text-sub">講義スライド第1〜7回・演習問題(1)〜(3) の必須公式・単位・引っ掛け注意点を一望</p>
+            </div>
+            <button onclick="switchTab('simulator')" class="btn btn-primary text-xs">計算ドリルで定着させる →</button>
+          </div>
+          <div id="formulaCategoryChips" class="flex flex-wrap gap-1.5"></div>
+          <div id="formulasContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: 一問一答・赤シート -->
+        <section id="view-flashcards" class="hidden space-y-4">
+          <div class="card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold">🎴 一問一答・赤シート暗記トレーニング（全31問）</h2>
+                <p class="text-xs text-sub">記述問題で満点を取るための重要キーワード・定義・公式・単位をスピードチェック</p>
+              </div>
+              <div class="seg-group">
+                <button onclick="setFlashcardScope('all')" id="fcScope-all" class="seg-btn active">全31問</button>
+                <button onclick="setFlashcardScope('band')" id="fcScope-band" class="seg-btn">3.4–3.5 バンド/不純物</button>
+                <button onclick="setFlashcardScope('cond')" id="fcScope-cond" class="seg-btn">3.6 電気伝導</button>
+                <button onclick="setFlashcardScope('pn')" id="fcScope-pn" class="seg-btn">4.1–4.2 pn接合/ダイオード</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div class="seg-group">
+                <button onclick="setFlashcardMode('sheet')" id="fcMode-sheet" class="seg-btn active">赤シート一覧</button>
+                <button onclick="setFlashcardMode('deck')" id="fcMode-deck" class="seg-btn">1問集中カード</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 text-xs text-sub cursor-pointer">
+                  <input type="checkbox" id="fcOnlyUnmastered" onchange="renderFlashcards()" class="rounded">
+                  未習得のみ
+                </label>
+                <button onclick="shuffleFlashcards()" class="btn text-xs">🔀 シャッフル</button>
+                <button onclick="revealAllFlashcards(true)" class="btn text-xs">全て表示</button>
+                <button onclick="revealAllFlashcards(false)" class="btn text-xs">全て隠す</button>
+              </div>
+            </div>
+          </div>
+          <div id="flashcardsContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB: 演習問題 (1)〜(3) -->
+        <section id="view-exercises" class="hidden space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold">📝 試験範囲指定：演習問題 (1)〜(3) 完全解説</h2>
+              <p class="text-xs text-sub">過去問の大半が演習問題(1)〜(3)のそのまま出題・数値替えです。途中式とバンド図まで完璧に仕上げよう</p>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs text-sub cursor-pointer px-2">
+              <input type="checkbox" id="filterExercisesUnmastered" onchange="renderProblemList('exercises')" class="rounded">
+              未習得のみ
+            </label>
+          </div>
+          <div id="exercisesProblemsContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: 過去問 (2025・2024・2023) -->
+        <section id="view-pastexams" class="hidden space-y-4">
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="seg-group">
+              <button id="btnYear2025" onclick="switchExamYear('2025')" class="seg-btn active">2025年度（全7問）</button>
+              <button id="btnYear2024" onclick="switchExamYear('2024')" class="seg-btn">2024年度（全8問）</button>
+              <button id="btnYear2023" onclick="switchExamYear('2023')" class="seg-btn">2023年度（全8問）</button>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+              <span class="text-xs text-sub">試験タイマー</span>
+              <span id="examTimerDisplay" class="mono font-bold text-sm">60:00</span>
+              <button id="btnTimerToggle" onclick="toggleExamTimer()" class="btn btn-primary py-1 px-2.5 text-xs">開始</button>
+              <button onclick="resetExamTimer()" class="btn py-1 px-2 text-xs">リセット</button>
+            </div>
+          </div>
+          <div id="pastexamsProblemsContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: バンド図＆計算ドリル -->
+        <section id="view-simulator" class="hidden space-y-5">
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+            <!-- Interactive pn Junction & Diode Simulator -->
+            <div class="card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                <div>
+                  <h2 class="text-sm font-bold">pn接合バンド図 ＆ ダイオード $I$-$V$ シミュレーター</h2>
+                  <p class="text-xs text-sub">バイアス電圧・不純物密度比・温度を動かして挙動を体感</p>
+                </div>
+                <div class="seg-group">
+                  <button onclick="setSimTab('pn')" id="simTab-pn" class="seg-btn active">pn接合バンド図</button>
+                  <button onclick="setSimTab('iv')" id="simTab-iv" class="seg-btn">ダイオード I-V</button>
+                </div>
+              </div>
+
+              <!-- Mode 1: pn Junction -->
+              <div id="simPanel-pn" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs">
+                  <div>
+                    <div class="flex justify-between font-bold mb-1">
+                      <span>印加電圧 $v$（＋順／−逆）</span>
+                      <span id="simPnVVal" class="mono accent-text">0.00 V</span>
+                    </div>
+                    <input type="range" id="simPnV" min="-0.60" max="0.60" step="0.05" value="0" oninput="updatePnSimulator()" class="w-full">
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold mb-1">
+                      <span>不純物比 $N_A / N_D$</span>
+                      <span id="simPnRatioVal" class="mono accent-text">3.0 倍</span>
+                    </div>
+                    <input type="range" id="simPnRatio" min="0.25" max="4.0" step="0.25" value="3.0" oninput="updatePnSimulator()" class="w-full">
+                  </div>
+                </div>
+                <div id="simPnReadout" class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs leading-relaxed"></div>
+                <div id="simPnSvgWrap" class="lab-svg-wrap"></div>
+              </div>
+
+              <!-- Mode 2: Diode I-V -->
+              <div id="simPanel-iv" class="hidden space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs">
+                  <div>
+                    <div class="flex justify-between font-bold mb-1">
+                      <span>印加電圧 $v$</span>
+                      <span id="simIvVVal" class="mono accent-text">+0.30 V</span>
+                    </div>
+                    <input type="range" id="simIvV" min="-0.50" max="0.65" step="0.05" value="0.30" oninput="updateIvSimulator()" class="w-full">
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold mb-1">
+                      <span>温度 $T$</span>
+                      <span id="simIvTVal" class="mono accent-text">300 K</span>
+                    </div>
+                    <input type="range" id="simIvT" min="250" max="400" step="10" value="300" oninput="updateIvSimulator()" class="w-full">
+                  </div>
+                </div>
+                <div id="simIvReadout" class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs leading-relaxed"></div>
+                <div class="relative h-64 w-full bg-white border border-[var(--border-subtle)] rounded-xl p-2">
+                  <canvas id="simIvCanvas" class="w-full h-full block"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Numerical Calculation Drill -->
+            <div class="card p-5 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                  <div>
+                    <h2 class="text-sm font-bold">数値ランダム計算ドリル（入力採点付き）</h2>
+                    <p class="text-xs text-sub">連続正解：<span id="drillStreak" class="mono font-bold text-emerald-600 dark:text-emerald-400">0</span> 問</p>
+                  </div>
+                  <button onclick="generateRandomDrill()" class="btn btn-primary text-xs">🎲 次の問題</button>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="setDrillType('hydrogen')" id="drillBtn-hydrogen" class="btn btn-primary text-xs py-1 px-2.5">水素模型 E_D/E_A</button>
+                  <button onclick="setDrillType('mobility')" id="drillBtn-mobility" class="btn text-xs py-1 px-2.5">移動度 μ</button>
+                  <button onclick="setDrillType('phid')" id="drillBtn-phid" class="btn text-xs py-1 px-2.5">拡散電位 φ_D</button>
+                  <button onclick="setDrillType('efield')" id="drillBtn-efield" class="btn text-xs py-1 px-2.5">内部電界 E</button>
+                  <button onclick="setDrillType('depletion')" id="drillBtn-depletion" class="btn text-xs py-1 px-2.5">空乏層幅 l_p/l_n</button>
+                  <button onclick="setDrillType('cond')" id="drillBtn-cond" class="btn text-xs py-1 px-2.5">導電率 σ・抵抗 R</button>
+                </div>
+
+                <div id="randomDrillCard" class="prompt-box space-y-3"></div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs text-sub">
+                よく使う数値：$\mathrm{Si}$ の $E_g = 1.12\,\mathrm{eV}$、$\varepsilon_S = 11.8$、$m_e^* = 0.19m_0$、$m_h^* = 0.5m_0$、水素基底状態 $13.6\,\mathrm{eV}$、$1\,\mu\mathrm{m} = 10^{-6}\,\mathrm{m}$
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg"></div>
+
+  <!-- Quick Formula Drawer Dialog -->
+  <dialog id="formulaDrawer" class="drawer-dialog" onclick="if (event.target === this) this.close()">
+    <div class="flex flex-col h-full">
+      <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div>
+          <div class="font-bold text-sm">📖 クイック公式・数値リファレンス</div>
+          <div class="text-[11px] text-muted">問題を解きながらいつでも確認できます（ESCで閉じる）</div>
+        </div>
+        <button onclick="document.getElementById('formulaDrawer').close()" class="btn text-xs px-2.5 py-1">✕</button>
+      </div>
+      <div class="px-5 py-2.5 border-b border-[var(--border-subtle)] flex items-center gap-2">
+        <input type="search" id="drawerSearchInput" class="search-input flex-1" placeholder="公式を絞り込み（例：水素、移動度、空乏層、飽和電流）" oninput="renderFormulaDrawer(this.value)">
+      </div>
+      <div id="formulaDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </div>
+  </dialog>
+
+  <script>
+// =========================================================================
+// 電子工学Ⅱ（3.4節〜4.2.1節）根本理解ガイド・公式集・一問一答
+// =========================================================================
+
+const CONCEPTS_DATA = [
+  {
+    id: 'ec_h2_band',
+    badge: '3.4節・2024過去問',
+    title: '① なぜ水素分子 $\\mathrm{H}_2$ は安定で、固体になると「バンド」ができるの？',
+    question: '原子が近づくとどうしてエネルギー準位が分裂するの？「許容帯」「禁制帯」って何？',
+    steps: [
+      {
+        heading: 'ステップ1：2つの水素原子（H）が近づくと、パウリの原理で準位が2つに分裂する',
+        body: '1つの $n=1$ 準位にはスピンを含めて電子は2個までしか入れません。2つのH原子が近づいて同じ準位のまま重なると「4個入ることになる」ため、<b>パウリの排他原理</b>により元の準位が<b>下の「結合軌道」</b>と<b>上の「反結合軌道」</b>の2つに分かれます。'
+      },
+      {
+        heading: 'ステップ2：2個の電子が両方「下の結合軌道」に入るとエネルギーが下がる＝安定！',
+        body: '2つの電子がともに元の $n=1$ よりエネルギーの低い<b>結合軌道</b>に入るため、バラバラの水素原子2個の状態よりトータルのエネルギーが低くなります。物理では<b>「エネルギーが低いほど安定」</b>なので、$\\mathrm{H}_2$ 分子の方が安定になります（この差が<b>結合エネルギー</b>＝共有結合の正体）。'
+      },
+      {
+        heading: 'ステップ3：原子が膨大な数（固体）になると、無数に分裂して「帯（バンド）」になる',
+        body: '3個なら3本、$N$ 個の原子が集まる固体では準位が無数に分裂し、すき間なく詰まった帯状の<b>許容帯（エネルギーバンド）</b>になります。一方、電子が絶対に取れないエネルギーの隙間が<b>禁制帯（バンドギャップ）</b>です。なお、半導体の<b>価電子帯</b>は「結合軌道」に、<b>伝導帯（空帯）</b>は「反結合軌道」に相当します（第1回スライド p.22）。'
+      }
+    ],
+    misconception: '×「原子が増えるとエネルギー幅が無限に広がる」 → ○ 離れた原子の影響は小さいため、最初に分かれた準位の「間」を埋めるように増えて連続的な帯（許容帯）になります。'
+  },
+  {
+    id: 'ec_conductor_insulator',
+    badge: '3.5節・毎年必出！',
+    title: '② なぜ導体は電流が流れやすく、充満帯の電子は動けないの？',
+    question: '「電流が流れる＝高い準位に上がれること」ってどういう意味？導体・半導体・絶縁体の違いは？',
+    interactiveType: 'band_types',
+    steps: [
+      {
+        heading: '大原則：「電流が流れる」＝「電子が加速して運動エネルギーが増える＝すぐ上の空席に上がれる」',
+        body: '電界をかけて電子が加速すると、電子の運動エネルギーが増えます。エネルギーバンド図で縦軸はエネルギーなので、<b>電子が動くためには、すぐ上に「空のエネルギー準位（空席）」が必要</b>です！'
+      },
+      {
+        heading: 'なぜ「充満帯」の電子は動けないの？（2024過去問・演習2問1②）',
+        body: '充満帯は電子で満席で、<b>すぐ上に禁制帯（電子が存在できない壁）がある</b>ため、小さな電界をかけても上の空の準位（伝導帯）に励起できず、電子は動けません。'
+      },
+      {
+        heading: 'なぜ「導体（金属）」は電流が流れやすいの？（2023過去問）',
+        body: '導体には電子が半分入った<b>「半満帯」</b>が存在します。最もエネルギーの高い電子（フェルミ準位 $E_f$）の<b>すぐ上に空のエネルギー準位が連続して存在する</b>ため、小さな電圧をかけるだけで容易に高い準位へ移って電流が流れます！'
+      },
+      {
+        heading: '「半導体」と「絶縁体」の違いは？（2023・2025過去問）',
+        body: 'どちらも半満帯がなく（満席の<b>価電子帯</b>と空の<b>伝導帯</b>に分かれ）、バンド構造自体は同じです。違いは<b>禁制帯幅（バンドギャップ $E_g$）の大きさ</b>！半導体は $E_g$ が比較的小さい（およそ $5\\,\\mathrm{eV}$ 以下、Siは $1.12\\,\\mathrm{eV}$）ため、<b>室温の熱エネルギーで価電子帯の電子の一部が伝導帯へ励起</b>され、伝導帯の電子と価電子帯の抜け穴（<b>正孔</b>）が動けるようになります。'
+      }
+    ],
+    misconception: '×「半導体は半満帯が少しだけある」 → ○ 半導体のバンド構造は絶縁体と同じで半満帯はありません！「禁制帯幅が比較的小さい絶縁体」と覚えるのが鉄則！'
+  },
+  {
+    id: 'ec_hole_doping',
+    badge: '3.5節・毎年必出！',
+    title: '③ 正孔が＋電荷に見える理由 ＆ n形・p形半導体（ドーピング）の仕組み',
+    question: 'なぜ価電子帯の抜け穴が「＋の粒子」になるの？PやAsでn形、BやGaでp形になる理由は？',
+    steps: [
+      {
+        heading: 'なぜ「正孔（ホール）」はプラス電荷の粒子として扱えるの？',
+        body: '満席の価電子帯から電子が1個抜けて空席（正孔）ができると、電界（例：右向き）をかけたとき、負電荷の電子は電界と逆（左向き）へ1つずつ空席を埋めるように移動します。すると<b>空席（正孔）自体は右向き＝電界と同じ向きに移動しているように見える</b>ため、＋の電荷を持つ粒子として扱えます！'
+      },
+      {
+        heading: 'なぜ「有効質量 $m^*$」を使うの？（第2回スライド p.13–16）',
+        body: '古典的な粒子なら $F = ma$ で「質量が小さいほど動きやすい」と表せます。固体中の電子や正孔は本来「波」ですが、その<b>動きやすさを質量に換算した見かけの質量</b>を<b>有効質量</b>と呼びます。これを使うことで電子・正孔を粒子として扱えるようになります（Siでは電子 $m_e^* = 0.19m_0$、正孔 $m_h^* = 0.5m_0$ と真空中の電子 $m_0$ より軽い！）。'
+      },
+      {
+        heading: 'なぜ P や As（V族）を Si（IV族）に混ぜると n形半導体になるの？',
+        body: 'Siは価電子数が<b>4</b>（共有結合の手が4本）でダイヤモンド構造を作ります。ここに価電子数<b>5</b>のV族原子（P, As）を置き換えると、4本はSiと結合して<b>価電子が1個余ります</b>。低温ではこの電子は伝導帯の底 $E_C$ のすぐ下の<b>ドナ準位</b>に束縛されて動けませんが、室温の小さな熱エネルギー（$kT \\cong 0.026\\,\\mathrm{eV}$）でほぼすべて伝導帯へ励起されて自由電子になるため、$n \\gg p$（$n \\cong N_D$、電子＝<b>多数キャリヤ</b>、正孔＝<b>少数キャリヤ</b>）の<b>n形半導体</b>になります。'
+      },
+      {
+        heading: 'なぜ B や Ga（III族）を Si に混ぜると p形半導体になるの？',
+        body: '価電子数<b>3</b>のIII族原子（B, Ga）で置き換えると、共有結合の<b>価電子が1個足りなくなります</b>。低温では価電子帯の頂上 $E_V$ のすぐ上に空の<b>アクセプタ準位</b>ができ、室温の小さな熱エネルギーで価電子帯の電子がここへ励起されて飛び込むことで価電子帯に<b>正孔</b>が生じるため、$p \\gg n$（$p \\cong N_A$、正孔＝<b>多数キャリヤ</b>、電子＝<b>少数キャリヤ</b>）の<b>p形半導体</b>になります。'
+      },
+      {
+        heading: 'なぜ水素原子模型でドナ・アクセプタのイオン化エネルギー $E_D, E_A$ が求まるの？（演習1・2023・2025過去問）',
+        body: 'Si結晶中で余った電子1個が正イオン（$\\mathrm{As}^+$ 等）の周りを回る様子は、<b>「真空の代わりに比誘電率 $\\varepsilon_S$ のSiの中にあり、質量が有効質量 $m^*$ に変わった水素原子」</b>と全く同じ！だから水素原子の基底状態 $E_1 = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2} = -13.6\\,\\mathrm{eV}$ の $\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、$m_0 \\to m^*$ に置き換えるだけで $$E_D = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_e^*}{m_0} \\times 13.6\\,[\\mathrm{eV}]$$ と計算できます！'
+      }
+    ],
+    misconception: '×「アクセプタのときも $m_e^*=0.19m_0$ を使う」 → ○ 2025年度(5)では<b>アクセプタ</b>が出題されました！アクセプタは<b>正孔の有効質量 $m_h^* = 0.5m_0$</b> を使います（問題文をよく確認！）。'
+  },
+  {
+    id: 'ec_fermi_level',
+    badge: '3.5節・2023＆2025必出！',
+    title: '④ なぜ真性・n形・p形でフェルミ準位 $E_f$ の位置が違うのか？（$f(E)$ グラフで完全理解）',
+    question: '「フェルミ・ディラック分布関数 $f(E)$ のグラフを描いて説明せよ」ってどう書けば満点？',
+    interactiveType: 'fermi_lab',
+    steps: [
+      {
+        heading: '基本ルール：$f(E)$ は「電子の占有確率」、$1 - f(E)$ は「正孔の占有確率」',
+        body: 'フェルミ・ディラック分布関数 $f(E)$ はエネルギー $E$ の準位に電子が入る確率を表し、$E = E_f$ でちょうど $f(E_f) = 0.5$ となる点対称のS字カーブです。電子がいない確率 $1 - f(E)$ がそのまま<b>正孔の占有確率</b>になります。'
+      },
+      {
+        heading: '真性半導体（$n = p$）：$E_f$ は禁制帯のほぼ中央',
+        body: '電子密度 $n$ と正孔密度 $p$ が等しいので、伝導帯側の赤い面積（$f(E)$）と価電子帯側の青い面積（$1-f(E)$）が等しくなるように、<b>$E_f$ は禁制帯のほぼ中央</b>に位置します。'
+      },
+      {
+        heading: 'n形半導体（$n \\gg p$）：$E_f$ は伝導帯の底 $E_C$ の近く',
+        body: '伝導帯の電子が圧倒的に多いため、$E_C$ での電子占有確率 $f(E)$ が大きくなるように、<b>$E_f$ は $E_C$ の近く</b>へ上に寄ります。'
+      },
+      {
+        heading: 'p形半導体（$n \\ll p$）：$E_f$ は価電子帯の頂上 $E_V$ の近く',
+        body: '価電子帯の正孔が圧倒的に多いため、$E_V$ での正孔占有確率 $1-f(E)$ が大きくなるように、<b>$E_f$ は $E_V$ の近く</b>へ下に寄ります。'
+      }
+    ],
+    misconception: '×「$E_f$ の横線だけ描いて $f(E)$ のカーブを描かない」 → ○ 試験問題に必ず「エネルギー $E$ と $f(E)$ のグラフを描いて説明すること」と指定があります！縦軸 $E$、横軸 $f(E)$（$0, 0.5, 1$）とS字カーブをセットで描きましょう！'
+  },
+  {
+    id: 'ec_conduction',
+    badge: '3.6節・演習2・2024過去問',
+    title: '⑤ 電気伝導：$v=\\mu E$ から $I=en\\mu ES$・抵抗 $R$・導電率 $\\sigma=en\\mu$ の導出のしくみ',
+    question: '真空中なら加速度運動するのに、なぜ物質中では等速 $v=\\mu E$ なの？$I=envS$ はどこから来るの？',
+    steps: [
+      {
+        heading: 'なぜ $v = \\mu E$（等速・電界に比例）になるの？',
+        body: '真空中では電荷は静電力で加速度運動しますが、固体中の電子は加速されてもすぐに<b>結晶格子と衝突して減速する</b>のを繰り返すため、時間平均の速度 $v$ は一定になり電界 $E$ に比例します（$v = \\mu E$、これ自体が物質の性質を含んだ<b>オームの法則</b>）。比例定数 $\\mu$ が動きやすさを表す<b>移動度</b>（単位：$[\\mathrm{m^2/V\\cdot s}]$）で、結晶欠陥や不純物が増えたり、金属で温度が上がって原子の熱振動が激しくなると衝突が増えて $\\mu$ が小さくなります。'
+      },
+      {
+        heading: 'なぜ電流は $I = envS = en\\mu ES$ になるの？（1秒間に通過する体積で考える！）',
+        body: '断面積 $S\\,[\\mathrm{m^2}]$ の導線中を電子が速さ $v\\,[\\mathrm{m/s}]$ で進むとき、<b>1秒間に断面を通過できるのは、断面から距離 $v\\,[\\mathrm{m}]$ の円柱（体積 $vS\\,[\\mathrm{m^3}]$）の中にいる電子だけ</b>！<br>電子密度が $n\\,[\\mathrm{m^{-3}}]$ なので、1秒間に通過する電子数は $nvS$ 個。1個の電荷は $e\\,[\\mathrm{C}]$ なので、1秒間の通過電荷量＝電流は $$I = envS = en\\mu ES$$ となります！'
+      },
+      {
+        heading: 'そこから抵抗 $R$ と導電率 $\\sigma$ を一気に導く！',
+        body: '一様な電界は $E = \\frac{V}{l}$ なので $I = en\\mu\\frac{V}{l}S$。オームの法則より抵抗は $R = \\frac{V}{I} = \\frac{l}{en\\mu S}$。<br>抵抗の定義 $R = \\rho\\frac{l}{S} = \\frac{l}{\\sigma S}$ と見比べるだけで、一発で <b>導電率 $\\sigma = en\\mu$、抵抗率 $\\rho = \\frac{1}{en\\mu}$</b> が求まります！半導体では電子と正孔の両方が運ぶので足し算して $\\sigma = e(n\\mu_n + p\\mu_p)$ になります。'
+      }
+    ],
+    misconception: '×「移動度の単位を丸暗記して忘れる」 → ○ $v = \\mu E \\implies \\mu = v/E$ から $[\\mathrm{m/s}]/[\\mathrm{V/m}] = [\\mathrm{m^2/(V\\cdot s)}]$ とその場で3秒で導けます！（第4回スライド p.17）'
+  },
+  {
+    id: 'ec_pn_junction',
+    badge: '4.1節・最重要・毎年必出！',
+    title: '⑥ pn接合：なぜ空乏層・障壁 $q\\phi_D$ ができ、なぜ $N_D l_n = N_A l_p$ になるのか？',
+    question: 'n形とp形をくっつけただけで、どうしてバンドが曲がるの？不純物が薄い方ほど空乏層が広い理由は？',
+    interactiveType: 'pn_lab',
+    steps: [
+      {
+        heading: 'ステップ1：拡散 → 再結合 → 不純物イオンが裸になって帯電！',
+        body: '① n形には電子が多くp形には正孔が多いため、接合すると<b>拡散</b>（濃い方から薄い方へ移動）が起きます。<br>② 相手側へ入ったキャリヤは多数キャリヤと<b>再結合して消滅</b>します。<br>③ もともと電気的に中性だったのに、n形側はマイナスの電子を失って固定された<b>ドナイオン（＋）</b>が残りプラス帯電、p形側はプラスの正孔を失って<b>アクセプタイオン（−）</b>が残りマイナス帯電します。'
+      },
+      {
+        heading: 'ステップ2：空間電荷の電界が拡散を押し戻し、熱平衡で $E_f$ が一直線に一致！',
+        body: 'この固定イオン（空間電荷）が作る電界（n→p向き）が拡散を妨げ、<b>拡散電流とドリフト電流（電界による電流）が釣り合って熱平衡</b>になります。熱平衡では熱力学・統計力学の原則により<b>フェルミ準位 $E_f$ が一直線に揃う</b>ため、接合界面付近（<b>空乏層＝空間電荷領域</b>、それ以外の帯電していない部分は<b>中性n領域・中性p領域</b>）のバンドが曲がり、高さ $q\\phi_D$（接合前の $E_f$ の差）の障壁ができます！<br><b>★ 試験でのバンド図の描き順（第5回 p.25・第7回 p.7）：</b>①まず $E_f$ を一点鎖線で直線に描く → ②中性n・中性pの $E_C, E_V$ を水平に描く → ③最後に空乏層の曲線を滑らかにつなぐ！'
+      },
+      {
+        heading: 'ステップ3：なぜ $N_D l_n = N_A l_p$（空乏層幅は不純物密度に反比例）なの？（2023過去問(7)）',
+        body: '接合前のn形・p形はどちらも電気的に中性だったので、接合後の<b>総電荷も必ずゼロ</b>です！<br>接合面積を $S$ とすると、n側空乏層のプラス電荷は $+e N_D l_n S$、p側空乏層のマイナス電荷は $-e N_A l_p S$。<br>合計ゼロより $+e N_D l_n S - e N_A l_p S = 0 \\implies \\mathbf{N_D l_n = N_A l_p} \\implies \\frac{l_p}{l_n} = \\frac{N_D}{N_A}$。<br>直感的には「同じ個数のイオンを出すのに、<b>密度が薄い側ほど広い体積（＝広い幅）が必要</b>だから」です！'
+      },
+      {
+        heading: 'ステップ4：なぜ電圧を印加すると「ほとんど空乏層にかかる」の？（2023＆2025過去問(6)）',
+        body: '空乏層には電気を運ぶキャリヤが存在しないため、<b>中性p領域・中性n領域に比べて抵抗が極めて高い</b>からです。直列接続された抵抗では $V_1 : V_2 : V_3 = R_1 : R_2 : R_3$ のように<b>抵抗が大きい部分に電圧が集中する</b>ため、印加電圧 $V$ はほとんど空乏層にかかり、中性領域のバンドは水平のまま（電界ゼロ）になります！'
+      }
+    ],
+    misconception: '×「空乏層幅の式で $l_p / l_n = N_A / N_D$ と比例にしてしまう」 → ○ <b>反比例</b>！$N_D l_n = N_A l_p$（同じ添字同士を掛ける！）と覚えれば絶対に間違えません！'
+  },
+  {
+    id: 'ec_diode_iv',
+    badge: '4.2.1節・2024過去問(8)',
+    title: '⑦ pn接合ダイオード：整流作用と理想式 $I = I_S\\{\\exp(\\frac{qv}{kT}) - 1\\}$ の導出',
+    question: '順バイアスでなぜ電流が急増し、逆バイアスでなぜ $-I_S$ で止まるの？4つの電流成分からどう導く？',
+    interactiveType: 'iv_lab',
+    steps: [
+      {
+        heading: '順バイアス（p側＋）vs 逆バイアス（p側−）のバンド図の違い',
+        body: '・<b>順バイアス</b>：障壁が $q(\\phi_D - v)$ と<b>低く</b>なり、空乏層幅は<b>狭く</b>なる → 障壁を越える<b>拡散電流</b>が指数関数的に急増！<br>・<b>逆バイアス</b>：障壁が $q(\\phi_D + v)$ と<b>高く</b>なり、空乏層幅は<b>広く</b>なる → 拡散電流はほぼゼロになり、少数キャリヤによる極小の<b>ドリフト電流</b>（$-I_S$）しか流れない！'
+      },
+      {
+        heading: '4つの電流成分から $I = I_S\\{\\exp(\\frac{qv}{kT})-1\\}$ を導く手順（第7回スライド p.9–18・2024過去問(8)）',
+        body: '<b>前提（電流の正の向き）：</b>左n形・右p形のバンド図で、順バイアスの電流方向（<b>右p→左n向き</b>）を<b>正</b>にとります。電子電流の向きは電子の移動方向と逆なので、<b>拡散による電子電流 $I_2$（電子は左→右、電流は右→左＝正）</b>と<b>拡散による正孔電流 $I_3$（正孔は右→左＝正）</b>が正、<b>電界による電子電流 $I_1$・正孔電流 $I_4$</b>（少数キャリヤのドリフト）は逆向き（負）です。<br>① <b>ゼロバイアス（$v=0$）のつり合い</b>：$I_1(0)+I_2(0)=0, I_3(0)+I_4(0)=0 \\implies I_1(0) = -I_2(0), I_4(0) = -I_3(0)$。<br>② <b>拡散電流は障壁高さのボルツマン分布で決まる</b>：障壁が $q(\\phi_D - v)$ に変わるため、$I_2(v) = C_2\\exp\\!\\left(-\\frac{q(\\phi_D-v)}{kT}\\right) = I_2(0)\\exp\\!\\left(\\frac{qv}{kT}\\right)$、$I_3(v) = I_3(0)\\exp\\!\\left(\\frac{qv}{kT}\\right)$。<br>③ <b>電界（ドリフト）電流は印加電圧 $v$ に無関係で一定</b>：少数キャリヤがたまたま空乏層に入り込む確率は障壁高さによらないため、$I_1(v) = I_1(0) = -I_2(0)$、$I_4(v) = I_4(0) = -I_3(0)$。<br>④ <b>4成分をすべて足す！</b> $$I(v) = I_1+I_2+I_3+I_4 = \\{I_2(0)+I_3(0)\\}\\left\\{\\exp\\!\\left(\\frac{qv}{kT}\\right) - 1\\right\\} = I_S\\left\\{\\exp\\!\\left(\\frac{qv}{kT}\\right) - 1\\right\\}$$'
+      },
+      {
+        heading: '空乏層容量 $C_d = \\frac{\\varepsilon S}{l_d}$ はなぜ可変容量になるの？',
+        body: '空乏層の両側に $+Q$（ドナイオン）と $-Q$（アクセプタイオン）が向き合う構造は<b>間隔 $l_d$ の平行平板コンデンサ</b>と同じ！印加電圧（特に逆バイアス）を変えると空乏層幅 $l_d$ が変わるため、電気的に静電容量を変えられる<b>可変容量（バラクタ）</b>として使えます。'
+      }
+    ],
+    misconception: '×「$I_S$ は逆方向飽和電流だから逆バイアスのときだけ関係する」 → ○ 式の先頭に掛かっているので、<b>順方向の電流の大きさを決めているのも $I_S$</b> です（第6回スライド p.10）。'
+  }
+];
+
+const FORMULAS_DATA = [
+  {
+    id: 'ef_band_mat',
+    category: '3.4–3.5節',
+    badge: '暗記・数値比較',
+    title: 'バンド構造・代表的な半導体の禁制帯幅 $E_g$・有効質量 $m^*$',
+    source: '第1〜3回スライド',
+    items: [
+      {
+        name: '導体・半導体・絶縁体のバンド構造の違い',
+        formula: '',
+        desc: '<b>導体</b>：半満帯が存在（フェルミ準位 $E_f$ のすぐ上に空準位があり容易に動ける）。<br><b>絶縁体・半導体</b>：半満帯なし（充満帯＝価電子帯、空帯＝伝導帯）。禁制帯幅 $E_g$ がおよそ <b>$5\\,\\mathrm{eV}$ 以下</b>が半導体（$\\mathrm{SiO}_2 \\cong 8.8\\,\\mathrm{eV}$ は代表的絶縁体）。'
+      },
+      {
+        name: '代表的材料の禁制帯幅 $E_g$ と用途（第3回スライド p.3–4）',
+        formula: String.raw`\text{元素(IV族)}:\; \mathrm{Si}(1.12),\;\mathrm{Ge}(0.66),\;\mathrm{C\text{ダイヤ}}(5.47)\;[\mathrm{eV}]`,
+        formula2: String.raw`\text{III-V族}:\; \mathrm{GaAs}(1.43),\;\mathrm{InP}(1.27),\;\mathrm{GaP}(2.25),\;\mathrm{GaN}(3.39)\;[\mathrm{eV}]`,
+        formula3: String.raw`\text{II-VI族}:\; \mathrm{CdTe}(1.5),\;\mathrm{CdS}(2.42),\;\mathrm{ZnSe}(2.67),\;\mathrm{ZnTe}(2.26)\;[\mathrm{eV}]`,
+        desc: 'Si（IV族・ダイヤモンド構造・共有結合の手4本・純度イレブンナイン）は光の吸収・放出が苦手。LED・レーザーには化合物半導体（GaAs：高速Tr/発光、GaN：青色LED、CdTe：太陽電池/放射線検出器）を使う。'
+      },
+      {
+        name: '電子・正孔の有効質量（真空中の電子質量 $m_0 = 9.1\\times 10^{-31}\\,\\mathrm{kg}$ より軽い！）',
+        formula: String.raw`\mathrm{Si}:\; m_e^*/m_0 = 0.19,\;\; m_h^*/m_0 = 0.5 \qquad \mathrm{GaAs}:\; m_e^*/m_0 = 0.068,\;\; m_h^*/m_0 = 0.5`,
+        desc: '波としての電子・正孔の動きやすさを質量に換算した見かけの質量。電子の方が正孔より軽く、GaAsはSiよりさらに軽い。'
+      }
+    ]
+  },
+  {
+    id: 'ef_doping_hydrogen',
+    category: '3.5節・演習(1)',
+    badge: '計算必出！',
+    title: '不純物半導体（n形・p形）と水素原子模型のイオン化エネルギー',
+    source: '第3〜4回スライド / 演習(1) / 2023・2025過去問',
+    items: [
+      {
+        name: '真性・n形・p形半導体のキャリヤ密度と不純物',
+        formula: String.raw`\text{真性}: n = p \qquad \text{n形（V族 P, As＝ドナ）}: n \gg p,\; n \cong N_D \qquad \text{p形（III族 B, Ga＝アクセプタ）}: n \ll p,\; p \cong N_A`,
+        desc: '室温の熱エネルギー $kT \\cong 0.026\\,\\mathrm{eV}$ で、浅いドナ準位・アクセプタ準位はほぼすべてイオン化する。'
+      },
+      {
+        name: '水素原子模型によるイオン化エネルギー $E_D, E_A$ と軌道半径 $r_D$',
+        formula: String.raw`E_n = -\frac{m_0 e^4}{8\varepsilon_0^2 h^2}\frac{1}{n^2} = -\frac{13.6}{n^2}\,[\mathrm{eV}] \implies E_D = \left(\frac{1}{\varepsilon_S}\right)^2\frac{m_e^*}{m_0}\times 13.6\,[\mathrm{eV}]`,
+        formula2: String.raw`\mathrm{Si}(\varepsilon_S = 11.8):\quad E_D = \frac{0.19}{11.8^2}\times 13.6 = 0.019\,\mathrm{eV},\qquad E_A = \frac{0.5}{11.8^2}\times 13.6 = 0.049\,\mathrm{eV}`,
+        formula3: String.raw`r_D = \varepsilon_S \frac{m_0}{m_e^*} r_0 = 11.8 \times \frac{1}{0.19} \times 0.522\times 10^{-10} = 32.4\times 10^{-10}\,\mathrm{m}`,
+        desc: '$n=1$（基底状態）のエネルギーの絶対値で、$\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、$m_0 \\to m^*$ に置き換えるだけ！',
+        tip: 'ドナは $m_e^* = 0.19m_0$（$0.019\\,\\mathrm{eV}$）、アクセプタは $m_h^* = 0.5m_0$（$0.049\\,\\mathrm{eV}$）！2023はドナ、2025はアクセプタが出題された！'
+      }
+    ]
+  },
+  {
+    id: 'ef_conduction',
+    category: '3.6節・演習(2)',
+    badge: '計算＆導出必出',
+    title: '電気伝導（移動度・電流密度・抵抗・抵抗率・導電率）',
+    source: '第4〜5回スライド / 演習(2) / 2024・2025過去問',
+    items: [
+      {
+        name: 'ドリフト速度と移動度 $\\mu$（オームの法則のミクロ表現）',
+        formula: String.raw`v = \mu E \implies \mu = \frac{v}{E}\,\left[\mathrm{m^2/(V\cdot s)}\right]`,
+        desc: '単位は必ず $[\\mathrm{m^2/(V\\cdot s)}]$（または $[\\mathrm{m^2/Vs}]$）を忘れずに書くこと！'
+      },
+      {
+        name: '電流・電流密度・抵抗・抵抗率・導電率（電子のみの場合）',
+        formula: String.raw`I = envS = en\mu ES, \qquad J = \frac{I}{S} = env = en\mu E = \sigma E \;\;(\text{オームの法則の微分形})`,
+        formula2: String.raw`E = \frac{V}{l} \implies R = \frac{V}{I} = \frac{l}{en\mu S} = \rho\frac{l}{S} = \frac{l}{\sigma S} \implies \sigma = en\mu\,[\mathrm{S/m}],\quad \rho = \frac{1}{en\mu}\,[\Omega\cdot\mathrm{m}]`,
+        desc: '1秒間に断面 $S$ を通過する電子数は $nvS$ 個。'
+      },
+      {
+        name: '半導体の場合（電子と正孔の両方が寄与：第4回スライド p.32–33）',
+        formula: String.raw`J_n = -en(-v_n) = en\mu_n E, \qquad J_p = epv_p = ep\mu_p E`,
+        formula2: String.raw`J = J_n + J_p = e(n\mu_n + p\mu_p)E, \qquad \sigma = e(n\mu_n + p\mu_p), \qquad R = \frac{l}{e(n\mu_n + p\mu_p)S}`,
+        desc: '電子は電界と逆向き（$-v_n$）に動くが電荷も負（$-e$）なので、マイナス×マイナス＝プラスで電流の向きは正孔と同じ電界方向になり、足し算になる。'
+      }
+    ]
+  },
+  {
+    id: 'ef_pn_formulas',
+    category: '4.1節・演習(3)',
+    badge: '超頻出・毎年出題！',
+    title: 'pn接合（拡散電位・内部電界・空乏層幅）',
+    source: '第5〜7回スライド / 演習(3) / 2023・2025過去問',
+    items: [
+      {
+        name: '拡散電位（内蔵電位）$\\phi_D$（または $V_{\\mathrm{bi}}$）',
+        formula: String.raw`q\phi_D = E_g - (E_{\mathrm{fp}} - E_V) - (E_C - E_{\mathrm{fn}})\,[\mathrm{eV}] \implies \phi_D\,[\mathrm{V}]`,
+        desc: '$q\\phi_D$ の単位が $[\\mathrm{eV}]$ なので、電気素量 $q$ で割っても<b>数値は変わらず単位が $[\\mathrm{V}]$ になるだけ</b>！（第7回スライド p.4）'
+      },
+      {
+        name: '平均の内部電界 $E$',
+        formula: String.raw`E = \frac{\phi_D}{l_d}\,[\mathrm{V/m}]`,
+        desc: '空乏層中の電界を平等電界（間隔 $l_d$ の平行平板コンデンサ）として扱う。$l_d$ は $[\\mu\\mathrm{m}]$ で与えられるので、必ず $1\\,\\mu\\mathrm{m} = 10^{-6}\\,\\mathrm{m}$ に換算して計算すること！'
+      },
+      {
+        name: '総電荷ゼロの条件と空乏層幅の配分',
+        formula: String.raw`N_D l_n = N_A l_p \implies \frac{l_p}{l_n} = \frac{N_D}{N_A}, \qquad l_d = l_n + l_p`,
+        formula2: String.raw`l_p = \frac{N_D}{N_A + N_D} l_d, \qquad l_n = \frac{N_A}{N_A + N_D} l_d`,
+        desc: '<b>不純物密度が小さい（薄い）側ほど空乏層幅は広く</b>なる！$l_n$ と $l_p$ を逆に求めないよう問題文を必ず確認すること。'
+      }
+    ]
+  },
+  {
+    id: 'ef_diode_cap',
+    category: '4.2.1節',
+    badge: '理論導出＆容量',
+    title: 'pn接合ダイオードの $I$-$V$ 特性と空乏層容量',
+    source: '第6〜7回スライド / 2024過去問(8)',
+    items: [
+      {
+        name: 'バイアスによる障壁高さと空乏層幅の変化',
+        formula: String.raw`\text{順バイアス（p側＋）}: q(\phi_D - v)\text{（障壁低・空乏層狭）} \qquad \text{逆バイアス（p側−）}: q(\phi_D + v)\text{（障壁高・空乏層広）}`,
+        desc: '順バイアスではp側のバンドが下がり（フェルミ準位が $qv$ 下がる）、逆バイアスではp側のバンドが上がる（フェルミ準位が $qv$ 上がる）。'
+      },
+      {
+        name: '理想ダイオードの電流−電圧特性の理論式',
+        formula: String.raw`I = I_S\left\{\exp\!\left(\frac{qv}{kT}\right) - 1\right\} \qquad \left(I_S = I_2(0) + I_3(0)\text{：逆方向飽和電流}\right)`,
+        desc: '$v \\to -\\infty$ で $I \\to -I_S$ に飽和。順方向の電流の大きさも $I_S$ が決めている点に注意。<br><span class="text-xs text-muted">（※5年生向け発展補足：温度 $T$ が上がると少数キャリヤが増えて $I_S$ 増 → $I$ 増。禁制帯幅 $E_g$ が大きいと $I_S$ 減 → $I$ 減。）</span>'
+      },
+      {
+        name: '空乏層容量 $C_d$（可変容量）',
+        formula: String.raw`C_d = \frac{\varepsilon S}{l_d}`,
+        desc: '平行平板コンデンサと同じ式（$\\varepsilon$：誘電率、$S$：接合面積、$l_d$：空乏層幅）。印加電圧で $l_d$ が変化するため可変容量として使える。'
+      }
+    ]
+  }
+];
+
+const FLASHCARDS_DATA = [
+  { id: 'efc_01', cat: '3.4 バンド形成', q: '水素分子 $\\mathrm{H}_2$ が水素原子 $\\mathrm{H}$ 2個より安定な理由は？', a: '2原子が近づくとパウリの原理で準位が結合軌道（低）と反結合軌道（高）に分裂し、2個の電子が両方エネルギーの低い結合軌道に入ることでエネルギーが下がり安定するため。' },
+  { id: 'efc_02', cat: '3.4 バンド形成', q: '固体中で電子が取り得る帯状のエネルギー範囲と、取れない範囲をそれぞれ何と呼ぶか？', a: '取り得る範囲：<b>許容帯</b> ／ 取れない範囲：<b>禁制帯（バンドギャップ）</b>' },
+  { id: 'efc_03', cat: '3.5 電気伝導性', q: 'エネルギーバンド構造における「導体」と「絶縁体」の決定的な違いは？', a: '導体には電子が半分入った<b>半満帯</b>が存在するが、絶縁体には半満帯が存在しない（空帯と充満帯のみ）。' },
+  { id: 'efc_04', cat: '3.5 電気伝導性', q: '充満帯の電子が動けない理由は？（演習2問1②・2024過去問）', a: '電界をかけて電子を高いエネルギー状態に励起しようとしても、上に禁制帯があり、大きな電界をかけない限り励起できないため。' },
+  { id: 'efc_05', cat: '3.5 電気伝導性', q: '導体中を電流が流れやすい理由は？（2023過去問）', a: '半満帯では最もエネルギーの高い電子（$E_f$）のすぐ上に空のエネルギー準位が存在するため、小さな電圧で容易に上の準位へ移って動けるため。' },
+  { id: 'efc_06', cat: '3.5 半導体', q: '半導体と絶縁体のバンド構造上の違いは？境界となる禁制帯幅の目安は？', a: 'バンド構造は絶縁体と同じだが、<b>禁制帯幅（バンドギャップ）が比較的小さい</b>（ほぼ <b>$5\\,\\mathrm{eV}$ 以下</b>）。そのため室温の熱エネルギーで電子が伝導帯へ励起される。' },
+  { id: 'efc_07', cat: '3.5 半導体', q: 'Si、Ge、GaAs、GaN、$\\mathrm{SiO}_2$ の禁制帯幅 $E_g$ の目安は？', a: 'Si：$1.12\\,\\mathrm{eV}$、Ge：$0.66\\,\\mathrm{eV}$、GaAs：$1.43\\,\\mathrm{eV}$、GaN：$3.39\\,\\mathrm{eV}$、$\\mathrm{SiO}_2$（絶縁体）：約 $8.8\\,\\mathrm{eV}$' },
+  { id: 'efc_08', cat: '3.5 結晶構造', q: 'Si の族（価電子数）と結晶構造の名称は？', a: '<b>IV族（価電子数 4）</b>、<b>ダイヤモンド構造</b>（4個のSiと電子を1個ずつ共有する共有結合結晶で、見かけ上 Ar と同じ安定配置）。' },
+  { id: 'efc_09', cat: '3.5 正孔・有効質量', q: '「有効質量」とは何か？また Si における電子と正孔の有効質量はどちらが軽いか？', a: '波としての電子や正孔の動きやすさを質量に換算した見かけの質量。Si では電子 $0.19m_0$、正孔 $0.5m_0$ で<b>電子の方が軽く</b>、どちらも真空中の電子 $m_0$ より軽い。' },
+  { id: 'efc_10', cat: '3.5 不純物', q: '真性半導体・n形半導体・p形半導体のキャリヤ密度 $n, p$ の関係は？', a: '真性：$n = p$ ／ n形：$n \\gg p$（$n \\cong N_D$） ／ p形：$n \\ll p$（$p \\cong N_A$）' },
+  { id: 'efc_30', cat: '3.5 不純物', q: 'n形半導体とp形半導体における「多数キャリヤ」と「少数キャリヤ」はそれぞれ何か？（第4回 p.13）', a: 'n形：多数キャリヤ＝<b>電子</b>、少数キャリヤ＝<b>正孔</b> ／ p形：多数キャリヤ＝<b>正孔</b>、少数キャリヤ＝<b>電子</b>' },
+  { id: 'efc_11', cat: '3.5 不純物', q: 'Si に P や As（V族）を添加すると何形になるか？その理由と不純物の名称は？', a: '<b>n形半導体</b>（不純物は<b>ドナ</b>）。価電子数が5なのでSiと置き換わると価電子が1個余り、小さな熱エネルギーで伝導帯の電子となるため。' },
+  { id: 'efc_12', cat: '3.5 不純物', q: 'Si に B や Ga（III族）を添加すると何形になるか？その理由と不純物の名称は？', a: '<b>p形半導体</b>（不純物は<b>アクセプタ</b>）。価電子数が3なのでSiと置き換わると価電子が1個足りず、小さな熱エネルギーで価電子帯の電子がアクセプタ準位に励起され正孔が生じるため。' },
+  { id: 'efc_13', cat: '3.5 不純物', q: 'ドナ準位とアクセプタ準位はそれぞれバンド図のどこに形成されるか？', a: 'ドナ準位：<b>伝導帯の底 $E_C$ の少し下</b> ／ アクセプタ準位：<b>価電子帯の頂上 $E_V$ の少し上</b>' },
+  { id: 'efc_14', cat: '3.5 不純物', q: '半導体に不純物を添加することを何というか？また母体 Si の超高純度（99.999999999%）の呼び方は？', a: '<b>ドーピング</b>（ドープする） ／ 純度：<b>イレブンナイン</b>' },
+  { id: 'efc_15', cat: '演習(1) 水素模型', q: '水素原子模型によるSi中のドナ($E_D$)・アクセプタ($E_A$)のイオン化エネルギーの式と値は？', a: '$E_D = \\frac{0.19}{11.8^2}\\times 13.6 = 0.019\\,\\mathrm{eV}$、$E_A = \\frac{0.5}{11.8^2}\\times 13.6 = 0.049\\,\\mathrm{eV}$（室温 $kT \\cong 0.026\\,\\mathrm{eV}$ 程度なので室温でほぼ励起）。' },
+  { id: 'efc_16', cat: '3.5 フェルミ準位', q: '真性・n形・p形半導体のフェルミ準位 $E_f$ の位置はそれぞれどこか？', a: '真性：<b>禁制帯のほぼ中央</b> ／ n形：<b>$E_C$ の近く</b> ／ p形：<b>$E_V$ の近く</b>（$E_f$ は一点鎖線で描く）。' },
+  { id: 'efc_17', cat: '3.5 フェルミ準位', q: 'フェルミ・ディラック分布関数 $f(E)$ と $1 - f(E)$ はそれぞれ何を表すか？また $E = E_f$ での値は？', a: '$f(E)$：電子の占有確率 ／ $1 - f(E)$：正孔の占有確率 ／ $E = E_f$ で $f(E_f) = 0.5$' },
+  { id: 'efc_18', cat: '3.6 電気伝導', q: '物質中の電子の速度 $v$ と電界 $E$ の関係式、および移動度 $\\mu$ の単位は？', a: '$v = \\mu E$、移動度 $\\mu$ の単位は <b>$[\\mathrm{m^2/(V\\cdot s)}]$</b>（または $[\\mathrm{m^2/Vs}]$）。' },
+  { id: 'efc_19', cat: '3.6 電気伝導', q: '金属で温度が上がると抵抗が大きくなる理由は？', a: '温度上昇により原子の振動が激しくなって電子が衝突しやすく（移動しにくく）なり、移動度 $\\mu$ が小さくなるため。' },
+  { id: 'efc_20', cat: '3.6 電気伝導', q: '電流 $I$・電流密度 $J$・抵抗 $R$・導電率 $\\sigma$・抵抗率 $\\rho$ の公式（電子のみ／半導体両方）は？', a: '電子のみ：$I=en\\mu ES$、$J=\\sigma E$、$R=\\frac{l}{en\\mu S}$、$\\sigma=en\\mu$、$\\rho=\\frac{1}{en\\mu}$。<br>半導体：$J=e(n\\mu_n+p\\mu_p)E$、$\\sigma=e(n\\mu_n+p\\mu_p)$。' },
+  { id: 'efc_21', cat: '4.1 pn接合', q: '「拡散」とは物理学ではどのような現象か？また「再結合」とは？', a: '拡散：物質が密度の高い方から低い方へ移動し均一な密度になろうとする現象。<br>再結合：電子と正孔が結びついて（伝導帯の電子が価電子帯の空席に遷移して）消滅する現象。' },
+  { id: 'efc_22', cat: '4.1 pn接合', q: 'pn接合の空乏層中において、n形側とp形側はそれぞれ何イオンによって何極に帯電しているか？', a: 'n形側：<b>ドナイオン</b>により<b>プラス（＋）</b>帯電 ／ p形側：<b>アクセプタイオン</b>により<b>マイナス（−）</b>帯電。' },
+  { id: 'efc_31', cat: '4.1 pn接合', q: 'pn接合で「空乏層」の別名と、空乏層以外の帯電していない領域の名称は？（第5回 p.20）', a: '空乏層の別名：<b>空間電荷領域</b> ／ 空乏層以外の領域：<b>中性n領域</b>・<b>中性p領域</b>' },
+  { id: 'efc_23', cat: '4.1 pn接合', q: 'pn接合が熱平衡状態に達したとき、フェルミ準位 $E_f$ はどうなるか？また $q\\phi_D$ は接合前の何に相当するか？', a: '熱平衡状態では<b>フェルミ準位 $E_f$ が一直線に一致</b>する。障壁高さ $q\\phi_D$ は<b>接合前の n形と p形のフェルミ準位のエネルギー差</b>に相当する。' },
+  { id: 'efc_24', cat: '4.1 pn接合', q: '空乏層幅と不純物密度の関係式、およびその理由（なぜ成り立つか）は？', a: '$N_D l_n = N_A l_p$（$\\frac{l_p}{l_n} = \\frac{N_D}{N_A}$、反比例）。理由：pn接合全体の総電荷はゼロ（$+eN_D l_n S - eN_A l_p S = 0$）でなければならないため。' },
+  { id: 'efc_25', cat: '4.2 ダイオード', q: 'pn接合に電圧を印加すると、ほとんどが空乏層にかかる理由は？（2023・2025過去問）', a: '空乏層はキャリヤがなく中性領域より抵抗が極めて高いため、直列抵抗の分圧と同じく抵抗の高い空乏層にほとんどの電圧がかかる。' },
+  { id: 'efc_26', cat: '4.2 ダイオード', q: '順バイアス（p側＋）のとき、障壁高さ・空乏層幅・支配的な電流はどうなるか？', a: '障壁高さ：$q(\\phi_D - v)$ に<b>減少</b> ／ 空乏層幅：<b>狭く</b>なる ／ <b>拡散電流</b>が大きく流れる。' },
+  { id: 'efc_27', cat: '4.2 ダイオード', q: '逆バイアス（p側−）のとき、障壁高さ・空乏層幅・支配的な電流はどうなるか？', a: '障壁高さ：$q(\\phi_D + v)$ に<b>増加</b> ／ 空乏層幅：<b>広く</b>なる ／ 少数キャリヤによる極小の<b>ドリフト電流</b>のみ流れる。' },
+  { id: 'efc_28', cat: '4.2 ダイオード', q: '理想的なpn接合ダイオードの電流−電圧特性の理論式と、$I_S$ の名称は？', a: '$I = I_S\\left\\{\\exp\\!\\left(\\frac{qv}{kT}\\right) - 1\\right\\}$、$I_S$ は<b>逆方向飽和電流</b>（$v \\to -\\infty$ で $I \\to -I_S$ に飽和）。' },
+  { id: 'efc_29', cat: '4.2 ダイオード', q: '空乏層容量 $C_d$ の公式と、その応用（何として使えるか）は？', a: '$C_d = \\frac{\\varepsilon S}{l_d}$（平行平板コンデンサと同じ）。印加電圧で空乏層幅 $l_d$ が変わるため、電気的に制御できる<b>可変容量</b>として使える。' }
+];
+
+// =========================================================================
+// 電子工学Ⅱ（E3・岡本先生）演習問題(1)〜(3) ＆ 過去問(2025・2024・2023)
+// 範囲：3.4節〜4.2.1節 ／ 答えだけでなく計算過程と単位まで完全収録
+// =========================================================================
+
+const EXERCISES_PROBLEMS = [
+  {
+    id: 'ex1',
+    unit: 'hydrogen',
+    badge: '演習問題(1)・必出計算',
+    title: '演習問題(1)：水素原子模型によるSi中のドナのイオン化エネルギー $E_D$',
+    source: '第3回スライド p.28 / 第4回解答 p.4–6',
+    formulaId: 'ef_doping_hydrogen',
+    conceptId: 'ec_hole_doping',
+    prompt: `水素原子模型を用いて Si 中のドナのイオン化エネルギー $E_D$ を求めよ。<br>
+ただし、電子の有効質量を $m_e^* = 0.19m_0$（$m_0$ は電子の質量）、Si の比誘電率を $\\varepsilon_S = 11.8$ とする。<br>
+<span class="text-xs text-sub">【ヒント】水素原子のエネルギー準位は $E_n = -\\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\dfrac{1}{n^2} = -\\dfrac{13.6}{n^2}\\,[\\mathrm{eV}]$ である。</span>`,
+    choices: [
+      '$E_D = 0.019\\,\\mathrm{eV}$',
+      '$E_D = 0.049\\,\\mathrm{eV}$',
+      '$E_D = 0.22\\,\\mathrm{eV}$',
+      '$E_D = 1.12\\,\\mathrm{eV}$'
+    ],
+    correctIndex: 0,
+    answer: '$E_D = 0.019\\,\\mathrm{eV}$',
+    steps: `
+      1. 水素原子の基底状態（$n=1$）のイオン化エネルギーは $|E_1| = \\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2} = 13.6\\,[\\mathrm{eV}]$。<br>
+      2. Si 結晶中のドナ電子は、真空の誘電率 $\\varepsilon_0 \\to \\varepsilon_S \\varepsilon_0$、電子質量 $m_0 \\to m_e^*$ に置き換えられるため、<br>
+      $$E_D = \\frac{m_e^* e^4}{8(\\varepsilon_S \\varepsilon_0)^2 h^2} = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_e^*}{m_0} \\times 13.6$$
+      3. 数値を代入（$\\varepsilon_S = 11.8$、$m_e^*/m_0 = 0.19$）：<br>
+      $$E_D = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.19 \\times 13.6 = \\frac{0.19 \\times 13.6}{139.24} \\cong 0.01856 \\cong \\mathbf{0.019\\,\\mathrm{eV}}$$
+      <div class="mt-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+        <b>【補足・物理的意味】</b> Si の禁制帯幅 $E_g = 1.12\\,\\mathrm{eV}$ のわずか <b>2%弱</b> であり、室温の熱エネルギー $kT \\cong 0.026\\,\\mathrm{eV}$ と同程度以下なので、室温ではほぼすべてのドナ電子が伝導帯へ励起される。<br>
+        （参考：ドナ電子の軌道半径 $r_D = \\varepsilon_S \\dfrac{m_0}{m_e^*} r_0 = 11.8 \\times \\dfrac{1}{0.19} \\times 0.522\\times 10^{-10} = 32.4\\times 10^{-10}\\,\\mathrm{m}$）
+      </div>
+    `,
+    tip: '試験では「答えだけでなく途中の代入式・単位 $[\\mathrm{eV}]$」まで必ず書くこと！アクセプタ（$m_h^* = 0.5m_0$）なら $0.049\\,\\mathrm{eV}$ になる（2025年度に出題）。'
+  },
+  {
+    id: 'ex2_1',
+    unit: 'band_doping',
+    badge: '演習問題(2) 問1・毎年出題',
+    title: '演習問題(2) 問1：導体と絶縁体・充満帯の電子・P添加でn形になる理由',
+    source: '第4回スライド p.35 / 第5回解答 p.5–7',
+    formulaId: 'ef_band_mat',
+    conceptId: 'ec_conductor_insulator',
+    prompt: `次の各問いに答えよ。<br>
+① 導体と絶縁体の違いをエネルギーバンドを用いて説明せよ。<br>
+② エネルギーバンドで充満帯の電子が動けない理由を説明せよ。<br>
+③ P（リン）を Si 中に添加した場合、n形半導体となる。その理由を説明せよ。`,
+    choices: [
+      '導体は半満帯があり、充満帯の上には禁制帯があるため動けず、Pは価電子5個で1個余る',
+      '導体は禁制帯が広く、充満帯は電子が少ないため動けず、Pは価電子3個で1個足りない',
+      '絶縁体は半満帯があり、充満帯は正孔が多いため動けず、Pは価電子4個である',
+      '導体と絶縁体はバンド構造が同じで、Pはアクセプタとなる'
+    ],
+    correctIndex: 0,
+    answer: '① 導体は<b>半満帯</b>が存在し、絶縁体は半満帯が存在しない。 ／ ② 充満帯の<b>上に禁制帯がある</b>ため小さな電界では励起できない。 ／ ③ Pは<b>価電子数が5</b>でSi（価電子数4）と置換すると価電子が1個余り、小さな熱エネルギーで伝導帯の電子となるため。',
+    steps: `
+      <b>① 導体と絶縁体の違い：</b><br>
+      ・導体は電子が半分程度詰まった<b>半満帯</b>が存在する（フェルミ準位 $E_f$ のすぐ上に空準位があるため容易に動ける）。<br>
+      ・絶縁体は<b>半満帯が存在しない</b>（電子が満杯の充満帯と空の空帯が禁制帯を隔てて分かれている）。<br><br>
+      <b>② 充満帯の電子が動けない理由：</b><br>
+      ・電子に運動エネルギーを与えて動かすには、電界をかけてより高い空のエネルギー状態へ励起する必要がある。<br>
+      ・しかし充満帯は電子で満席であり、<b>すぐ上に禁制帯がある</b>ため、非常に大きな電界をかけない限り上の空帯へ励起できず動けない。<br><br>
+      <b>③ PをSiに添加するとn形になる理由：</b><br>
+      ・P原子はV族で<b>価電子数が5</b>であるため、Si原子（IV族・<b>価電子数4</b>）と置き換わると共有結合に使われない<b>価電子が1個余る</b>。<br>
+      ・この余った電子は伝導帯のすぐ下のドナ準位に入り、室温の<b>小さな熱エネルギーにより容易に伝導帯の自由電子となる</b>ため、電子が多数キャリヤのn形半導体となる。
+    `,
+    svgDiagram: 'svg_band_compare',
+    tip: 'この3問はそのまま 2024年度(2)(3)(4) に出題されています！キーワード「半満帯」「上に禁制帯」「価電子数5・1個余り・小さな熱エネルギーで伝導帯へ」を確実に書けるように！'
+  },
+  {
+    id: 'ex2_2',
+    unit: 'conduction',
+    badge: '演習問題(2) 問2・2024完全同一',
+    title: '演習問題(2) 問2：全電流 $I$・抵抗 $R$・導電率 $\\sigma$ の導出',
+    source: '第4回スライド p.36 / 第5回解答 p.8',
+    formulaId: 'ef_conduction',
+    conceptId: 'ec_conduction',
+    prompt: `電子密度 $n\\,[\\mathrm{m^{-3}}]$、電子の移動度 $\\mu\\,[\\mathrm{m^2/(V\\cdot s)}]$ の物質（断面積 $S\\,[\\mathrm{m^2}]$、長さ $l\\,[\\mathrm{m}]$）に電圧 $V\\,[\\mathrm{V}]$ を印加した。物質内の電界は一定で $E\\,[\\mathrm{V/m}]$ とし、電気素量を $e\\,[\\mathrm{C}]$ とする。<br>
+① この物質に流れる全電流 $I\\,[\\mathrm{A}]$ を求めよ（電子の速度 $v$ を含まない式で表すこと）。<br>
+② この物質の抵抗 $R\\,[\\Omega]$ を求めよ（$R = V/I$）。<br>
+③ この物質の導電率 $\\sigma\\,[\\mathrm{S/m}]$ を求めよ。`,
+    choices: [
+      '① $I = en\\mu ES$、② $R = \\dfrac{l}{en\\mu S}$、③ $\\sigma = en\\mu$',
+      '① $I = en\\mu E / S$、② $R = \\dfrac{en\\mu S}{l}$、③ $\\sigma = \\dfrac{1}{en\\mu}$',
+      '① $I = \\dfrac{e\\mu E S}{n}$、② $R = \\dfrac{nl}{e\\mu S}$、③ $\\sigma = \\dfrac{e\\mu}{n}$',
+      '① $I = envS$、② $R = \\dfrac{V}{envS}$、③ $\\sigma = env$'
+    ],
+    correctIndex: 0,
+    answer: '① $I = en\\mu ES\\,[\\mathrm{A}]$　② $R = \\dfrac{l}{en\\mu S}\\,[\\Omega]$　③ $\\sigma = en\\mu\\,[\\mathrm{S/m}]$',
+    steps: `
+      <b>① 全電流 $I$：</b><br>
+      電子の移動速度は $v = \\mu E\\,[\\mathrm{m/s}]$。1秒間に断面 $S$ を通過する電子は、長さ $v$ の領域（体積 $vS$）の中にある電子なので、その個数は $nvS$ 個。<br>
+      電子1個の電荷は $e$ なので、1秒間に通過する全電荷量＝電流は<br>
+      $$I = envS = \\mathbf{en\\mu ES\\,[\\mathrm{A}]}$$
+      <b>② 抵抗 $R$：</b><br>
+      物質内の電界は一定なので $E = \\dfrac{V}{l}$。これを①に代入すると $I = en\\mu \\dfrac{V}{l} S$。<br>
+      したがってオームの法則より<br>
+      $$R = \\frac{V}{I} = \\mathbf{\\frac{l}{en\\mu S}\\,[\\Omega]}$$
+      <b>③ 導電率 $\\sigma$：</b><br>
+      抵抗率 $\\rho$・導電率 $\\sigma$ と抵抗 $R$ の関係は $R = \\rho\\dfrac{l}{S} = \\dfrac{l}{\\sigma S}$ なので、②と比較（または $\\sigma = \\dfrac{l}{RS}$）して<br>
+      $$\\sigma = \\frac{l}{RS} = \\mathbf{en\\mu\\,[\\mathrm{S/m}]}$$
+    `,
+    svgDiagram: 'svg_conductor_block',
+    tip: '2024年度(6)に一言一句同じ問題が出題されています！「$v$ を含まない式で表す」指示を見落とさず、必ず $v = \\mu E$ を代入すること。'
+  },
+  {
+    id: 'ex3',
+    unit: 'pn',
+    badge: '演習問題(3)・毎年最頻出パターン！',
+    title: '演習問題(3)：pn接合の拡散電位 $\\phi_D$・内部電界 $E$・空乏層幅 $l_p$・バンド図',
+    source: '第6回スライド p.15 / 第7回解答 p.4–7',
+    formulaId: 'ef_pn_formulas',
+    conceptId: 'ec_pn_junction',
+    prompt: `ある pn 接合において、$E_{\\mathrm{fp}} - E_V = 0.06\\,\\mathrm{eV}$、$E_C - E_{\\mathrm{fn}} = 0.07\\,\\mathrm{eV}$、空乏層幅 $l_d = 2.5\\,\\mu\\mathrm{m}$、禁制帯幅 $E_g = 1.12\\,\\mathrm{eV}$ であった。<br>
+① 内蔵電位（拡散電位）$\\phi_D$ を求めよ。<br>
+② 平均の内部電界の大きさ $E$ を求めよ。<br>
+③ p形領域のアクセプタ密度 $N_A = 3\\times 10^{15}\\,\\mathrm{cm^{-3}}$、n形領域のドナ密度 $N_D = 1\\times 10^{15}\\,\\mathrm{cm^{-3}}$ のとき、p形領域の空乏層幅 $l_p$ を求めよ。<br>
+④ ゼロバイアス時のバンド図を描け。`,
+    choices: [
+      '① $0.99\\,\\mathrm{V}$、② $3.96\\times 10^5\\,\\mathrm{V/m}$、③ $l_p = 0.625\\,\\mu\\mathrm{m}$',
+      '① $0.99\\,\\mathrm{V}$、② $3.96\\times 10^5\\,\\mathrm{V/m}$、③ $l_p = 1.875\\,\\mu\\mathrm{m}$',
+      '① $1.25\\,\\mathrm{V}$、② $5.0\\times 10^5\\,\\mathrm{V/m}$、③ $l_p = 0.625\\,\\mu\\mathrm{m}$',
+      '① $0.99\\,\\mathrm{V}$、② $0.396\\,\\mathrm{V/m}$、③ $l_p = 0.833\\,\\mu\\mathrm{m}$'
+    ],
+    correctIndex: 0,
+    answer: '① $\\phi_D = 0.99\\,\\mathrm{V}$　② $E = 3.96\\times 10^5\\,\\mathrm{V/m}$　③ $l_p = 0.625\\,\\mu\\mathrm{m}$（参考：$l_n = 1.875\\,\\mu\\mathrm{m}$）　④ 下図参照',
+    steps: `
+      <b>① 内蔵電位（拡散電位）$\\phi_D$：</b><br>
+      $$q\\phi_D = E_g - (E_{\\mathrm{fp}} - E_V) - (E_C - E_{\\mathrm{fn}}) = 1.12 - 0.06 - 0.07 = 0.99\\,\\mathrm{eV}$$
+      電気素量 $q$ で割ると単位が $[\\mathrm{eV}] \\to [\\mathrm{V}]$ に変わるだけなので、$\\mathbf{\\phi_D = 0.99\\,\\mathrm{V}}$。<br><br>
+      <b>② 平均の内部電界 $E$：</b><br>
+      空乏層中の電界を平等電界（間隔 $l_d$ の平行平板コンデンサ）として扱い、$l_d = 2.5\\,\\mu\\mathrm{m} = 2.5\\times 10^{-6}\\,\\mathrm{m}$ に単位換算して：<br>
+      $$E = \\frac{\\phi_D}{l_d} = \\frac{0.99}{2.5\\times 10^{-6}} = 0.396\\times 10^6 = \\mathbf{3.96\\times 10^5\\,\\mathrm{V/m}}$$
+      <b>③ p形領域の空乏層幅 $l_p$：</b><br>
+      総電荷ゼロの条件 $N_D l_n = N_A l_p$ より、<br>
+      $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{3\\times 10^{15}}{1\\times 10^{15}} = 3 \\implies l_n = 3l_p$$
+      $l_d = l_n + l_p = 3l_p + l_p = 4l_p = 2.5\\,\\mu\\mathrm{m}$ より、<br>
+      $$l_p = \\frac{2.5}{4} = \\mathbf{0.625\\,\\mu\\mathrm{m}} \\quad (l_n = 1.875\\,\\mu\\mathrm{m})$$
+      <b>④ バンド図を描くときの減点防止チェック：</b><br>
+      ・フェルミ準位 $E_f$ は<b>一点鎖線で水平一直線</b>に描く。<br>
+      ・$N_D < N_A$ なので空乏層は <b>n側の方が3倍広い（$l_n > l_p$）</b>ように描く！<br>
+      ・$E_C, E_V, E_f, E_g=1.12\\,\\mathrm{eV}, q\\phi_D=0.99\\,\\mathrm{eV}, 0.07\\,\\mathrm{eV}, 0.06\\,\\mathrm{eV}, l_d=2.5\\,\\mu\\mathrm{m}$ を記入する。
+    `,
+    svgDiagram: 'svg_pn_zero_ex3',
+    tip: '2023年度(8)も2025年度(7)もこの問題の数値替えです！特に③で「$l_p$ か $l_n$ か」を問題文で必ず確認してください（2025年度は $l_n$ を聞いています！）。'
+  }
+];
+
+const PAST_EXAMS = {
+  '2025': [
+    {
+      id: 'p25_1',
+      unit: 'band_doping',
+      badge: '2025年度 (1)',
+      title: '2025年度 (1)：導体・半導体・絶縁体のバンド構造の違い',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_conductor_insulator',
+      prompt: 'エネルギーバンド構造において、導体、半導体、絶縁体の違いを説明せよ。',
+      choices: [
+        '導体は半満帯がある。絶縁体と半導体は半満帯がなく、半導体は禁制帯幅が比較的小さい（約 $5\\,\\mathrm{eV}$ 以下）',
+        '導体・半導体は半満帯があり、絶縁体のみ半満帯がない',
+        '導体は禁制帯が最も広く、半導体は中くらい、絶縁体は禁制帯がない',
+        '半導体は充満帯がなく、空帯だけで構成されている'
+      ],
+      correctIndex: 0,
+      answer: '・<b>導体</b>：電子が半分入った<b>半満帯</b>が存在し、フェルミ準位のすぐ上に空準位があるため容易に電流が流れる。<br>・<b>絶縁体</b>：<b>半満帯が存在せず</b>、充満帯と空帯の間の<b>禁制帯幅（バンドギャップ）が大きい</b>。<br>・<b>半導体</b>：バンド構造は絶縁体と同じ（半満帯なし）だが、<b>禁制帯幅が比較的小さい（およそ $5\\,\\mathrm{eV}$ 以下）</b>ため、室温の熱エネルギーで一部の電子が伝導帯へ励起され電気伝導に寄与する。',
+      steps: 'バンド図（空帯・半満帯・充満帯・禁制帯・$E_f$）も併せて描くと完璧です！<br>「導体＝半満帯あり」「絶縁体・半導体＝半満帯なし、違いは禁制帯幅 $E_g$ の大きさ（目安 $5\\,\\mathrm{eV}$ 以下が半導体）」の2軸で明確に書き分けましょう。',
+      svgDiagram: 'svg_band_compare',
+      tip: '半導体を「少しだけ半満帯がある」と誤答する人が多いので注意！バンド構造は絶縁体と同じです。'
+    },
+    {
+      id: 'p25_2',
+      unit: 'fermi',
+      badge: '2025年度 (2)・必出作図',
+      title: '2025年度 (2)：真性・n形・p形半導体のフェルミ準位 $E_f$ と $f(E)$ グラフ',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_fermi_level',
+      prompt: '真性半導体、n形半導体、p形半導体のフェルミ準位 $E_f$ の位置を解答用紙のバンド図中に示せ。また、その理由をフェルミ・ディラック分布関数を用いて説明せよ。ただし、エネルギー $E$ とフェルミ・ディラック分布関数 $f(E)$（試験問題原文は $f(x)$ 表記）の関係のグラフを解答用紙に描いて説明すること。なお、$E_C$ は伝導帯の底のエネルギー、$E_V$ は価電子帯の頂上のエネルギーを示している。',
+      choices: [
+        '真性：禁制帯のほぼ中央 ／ n形：$E_C$ 付近 ／ p形：$E_V$ 付近',
+        '真性：$E_C$ 付近 ／ n形：中央 ／ p形：$E_V$ 付近',
+        '真性：禁制帯のほぼ中央 ／ n形：$E_V$ 付近 ／ p形：$E_C$ 付近',
+        '3種類ともすべて禁制帯の中央に一致する'
+      ],
+      correctIndex: 0,
+      answer: '・<b>真性半導体（$n = p$）</b>：$E_f$ は禁制帯の<b>ほぼ中央</b>。<br>・<b>n形半導体（$n \\gg p$）</b>：$E_f$ は伝導帯の底 <b>$E_C$ の近く</b>。<br>・<b>p形半導体（$n \\ll p$）</b>：$E_f$ は価電子帯の頂上 <b>$E_V$ の近く</b>。',
+      steps: `
+        1. フェルミ・ディラック分布関数 $f(E)$ は<b>電子の占有確率</b>、$1 - f(E)$ は<b>正孔の占有確率</b>を表し、$E = E_f$ で $f(E_f) = 0.5$ となるS字カーブを描く。<br>
+        2. <b>真性半導体</b>は電子と正孔の数が等しい（$n = p$）ため、伝導帯側の電子占有確率 $f(E)$ と価電子帯側の正孔占有確率 $1-f(E)$ が等しくなる<b>禁制帯のほぼ中央</b>に $E_f$ が位置する。<br>
+        3. <b>n形半導体</b>は電子密度が圧倒的に大きい（$n \\gg p$）ため、伝導帯側で $f(E)$ が大きくなるように $E_f$ は <b>$E_C$ 付近</b>へ上に寄る。<br>
+        4. <b>p形半導体</b>は正孔密度が圧倒的に大きい（$n \\ll p$）ため、価電子帯側で $1 - f(E)$ が大きくなるように $E_f$ は <b>$E_V$ 付近</b>へ下に寄る。
+      `,
+      svgDiagram: 'svg_fermi_all',
+      tip: '2023年度(3)にも全く同じ問題が出題！グラフの縦軸 $E$、横軸 $f(E)$（$0, 0.5, 1$）、一点鎖線の $E_f$、赤（電子 $f(E)$）・青（正孔 $1-f(E)$）の領域を必ずセットで描こう！'
+    },
+    {
+      id: 'p25_3',
+      unit: 'band_doping',
+      badge: '2025年度 (3)',
+      title: '2025年度 (3)：Si の価電子数と P・Ga のドーピング',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_doping_hydrogen',
+      conceptId: 'ec_hole_doping',
+      prompt: `次の各問いに答えよ。<br>
+① Si（ケイ素）の価電子数はいくつか。<br>
+② P（リン）を Si 中に添加した場合、何形半導体となるか。<br>
+③ ②の理由を説明せよ。<br>
+④ Ga（ガリウム）を Si 中に添加した場合、何形半導体となるか。<br>
+⑤ ④の理由を説明せよ。`,
+      choices: [
+        '① 4個、② n形半導体、④ p形半導体',
+        '① 4個、② p形半導体、④ n形半導体',
+        '① 5個、② n形半導体、④ p形半導体',
+        '① 3個、② p形半導体、④ n形半導体'
+      ],
+      correctIndex: 0,
+      answer: '① <b>4</b>　② <b>n形半導体</b>　④ <b>p形半導体</b>',
+      steps: `
+        ① Si は IV 族元素なので、価電子数は <b>4</b>。<br>
+        ②③ P は V 族（<b>価電子数 5</b>）なので、Si（価電子数 4）と置き換わると共有結合に使われない<b>価電子が1個余る</b>。この余った電子が小さな熱エネルギーで伝導帯へ励起されて自由電子になるため、<b>n形半導体</b>となる。<br>
+        ④⑤ Ga は III 族（<b>価電子数 3</b>）なので、Si（価電子数 4）と置き換わると共有結合の<b>価電子が1個足りない</b>（空席＝アクセプタ準位ができる）。小さな熱エネルギーで価電子帯の電子がここに励起され、価電子帯に<b>正孔</b>が生じるため、<b>p形半導体</b>となる。
+      `,
+      tip: '周期表の語呂合わせ：III族（p形・アクセプタ）＝ B, Al, Ga, In ／ IV族（母体）＝ Si, Ge ／ V族（n形・ドナ）＝ P, As, Sb！2023年度は B と As が出ました。'
+    },
+    {
+      id: 'p25_4',
+      unit: 'conduction',
+      badge: '2025年度 (4)・計算',
+      title: '2025年度 (4)：電子の移動度 $\\mu$ の計算',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_conduction',
+      conceptId: 'ec_conduction',
+      prompt: 'n形 Si に $E = 3\\times 10^2\\,\\mathrm{V/m}$ の電界を加えたところ、電子の速度が $v = 45\\,\\mathrm{m/s}$ となった。このときの電子の移動度 $\\mu$ を求めよ。',
+      choices: [
+        '$\\mu = 0.15\\,\\mathrm{m^2/(V\\cdot s)}$',
+        '$\\mu = 1.5\\,\\mathrm{m^2/(V\\cdot s)}$',
+        '$\\mu = 6.67\\,\\mathrm{m^2/(V\\cdot s)}$',
+        '$\\mu = 1.35\\times 10^4\\,\\mathrm{m^2/(V\\cdot s)}$'
+      ],
+      correctIndex: 0,
+      answer: '$\\mu = 0.15\\,\\mathrm{m^2/(V\\cdot s)}$（または $1.5\\times 10^{-1}\\,\\mathrm{m^2/(V\\cdot s)}$）',
+      steps: `
+        ドリフト速度と電界の関係式 $v = \\mu E$ より、<br>
+        $$\\mu = \\frac{v}{E} = \\frac{45\\,[\\mathrm{m/s}]}{3\\times 10^2\\,[\\mathrm{V/m}]} = \\frac{45}{300} = \\mathbf{0.15\\,\\mathrm{m^2/(V\\cdot s)}}$$
+        <span class="text-xs text-sub">（参考：室温の Si の電子移動度の実測値もまさに約 $0.14\\sim 0.15\\,\\mathrm{m^2/(V\\cdot s)}$ ！）</span>
+      `,
+      tip: '単位の書き忘れで減点されやすい問題！$\\dfrac{[\\mathrm{m/s}]}{[\\mathrm{V/m}]} = [\\mathrm{m^2/(V\\cdot s)}]$ を確実に書こう。'
+    },
+    {
+      id: 'p25_5',
+      unit: 'hydrogen',
+      badge: '2025年度 (5)・要注意！アクセプタ',
+      title: '2025年度 (5)：水素原子模型によるSi中のアクセプタのイオン化エネルギー $E_A$',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_doping_hydrogen',
+      conceptId: 'ec_hole_doping',
+      prompt: `水素原子模型を用いて Si 中の<b>アクセプタ</b>のイオン化エネルギー $E_A$ を求めよ。<br>
+ただし、Si 中での正孔の有効質量を $m_h^* = 0.5m_0$（$m_0$：真空中での電子の静止質量）、Si の比誘電率を $\\varepsilon_S = 11.8$ とする。なお、水素原子中の電子のエネルギーは
+$$E_n = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\frac{1}{n^2} = -\\frac{13.6}{n^2}\\,[\\mathrm{eV}] \\quad (n = 1, 2, 3, \\cdots)$$
+である（$h$：プランク定数、$\\varepsilon_0$：真空の誘電率、$e$：電気素量）。`,
+      choices: [
+        '$E_A = 0.049\\,\\mathrm{eV}$',
+        '$E_A = 0.019\\,\\mathrm{eV}$',
+        '$E_A = 0.58\\,\\mathrm{eV}$',
+        '$E_A = 6.8\\,\\mathrm{eV}$'
+      ],
+      correctIndex: 0,
+      answer: '$E_A \\cong 0.049\\,\\mathrm{eV}$（詳細値：$0.0488\\,\\mathrm{eV}$）',
+      steps: `
+        水素原子の基底状態（$n=1$）のイオン化エネルギー $13.6\\,\\mathrm{eV}$ において、誘電率を $\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、質量を $m_0 \\to m_h^*$ に置き換える：<br>
+        $$E_A = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_h^*}{m_0} \\times 13.6 = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.5 \\times 13.6$$
+        $$= \\frac{6.8}{139.24} = 0.048836\\dots \\cong \\mathbf{0.049\\,\\mathrm{eV}}$$
+      `,
+      tip: '演習(1)と2023年度は「ドナ（$0.19m_0 \\to 0.019\\,\\mathrm{eV}$）」でしたが、2025年度は「アクセプタ（$0.5m_0 \\to 0.049\\,\\mathrm{eV}$）」に変わっています！$0.019$ を丸暗記して書かないように注意！'
+    },
+    {
+      id: 'p25_6',
+      unit: 'pn',
+      badge: '2025年度 (6)・定番記述',
+      title: '2025年度 (6)：印加電圧がほとんど空乏層にかかる理由',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: 'pn 接合に電圧を印加すると、その電圧はほとんど空乏層にかかる。その理由を説明せよ。',
+      choices: [
+        '空乏層はキャリヤがなく中性領域より抵抗が極めて高いため、直列抵抗の分圧と同じく高抵抗の空乏層に電圧が集中する',
+        '空乏層はキャリヤが密集しており抵抗が最も低いため、電圧が集中する',
+        '空乏層は金属と同じ半満帯を持つためである',
+        '中性p領域と中性n領域は絶縁体であるためである'
+      ],
+      correctIndex: 0,
+      answer: '空乏層には電気を運ぶキャリヤが存在しないため、中性p領域・中性n領域に比べて<b>抵抗が極めて高い</b>。pn接合は3つの抵抗が直列につながった構造と見なせるため、直列抵抗の分圧の原理より、<b>抵抗が非常に大きい空乏層にほとんどの電圧がかかる</b>。',
+      steps: '中性n領域（低抵抗 $R_n$）― 空乏層（超高抵抗 $R_d \\gg R_n, R_p$）― 中性p領域（低抵抗 $R_p$）の直列回路をイメージしよう。分圧 $V_d = \\dfrac{R_d}{R_n + R_d + R_p} V \\cong V$ となるため、ほぼ全電圧が空乏層に加わる。',
+      tip: '2023年度(6)と完全同一の記述問題！「キャリヤがない → 抵抗が極めて高い → 抵抗の大きい部分に電圧がかかる」の3ステップで満点！'
+    },
+    {
+      id: 'p25_7',
+      unit: 'pn',
+      badge: '2025年度 (7)・最重要大問',
+      title: '2025年度 (7)：pn接合の拡散電位・内部電界・$l_n$・ゼロ/順バイアスバンド図',
+      source: '2025年度 後期中間試験 (25/12/1)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: `ある pn 接合において、$E_{\\mathrm{fp}} - E_V = 0.08\\,\\mathrm{eV}$、$E_C - E_{\\mathrm{fn}} = 0.07\\,\\mathrm{eV}$、ゼロバイアス時の空乏層幅 $l_d = 0.8\\,\\mu\\mathrm{m}$、禁制帯幅 $E_g = 1.12\\,\\mathrm{eV}$ であった。<br>
+① 拡散電位 $\\phi_D$ を求めよ。<br>
+② 平均の内部電界の大きさ $E$ を求めよ。<br>
+③ p形領域のアクセプタ密度 $N_A = 1.2\\times 10^{15}\\,\\mathrm{cm^{-3}}$、n形領域のドナ密度 $N_D = 4.0\\times 10^{14}\\,\\mathrm{cm^{-3}}$ のとき、<b>n形領域のゼロバイアス時の空乏層幅 $l_n$</b> を求めよ。<br>
+④ ゼロバイアス時のバンド図を描け。<br>
+⑤ 順バイアス時のバンド図を描け。`,
+      choices: [
+        '① $0.97\\,\\mathrm{V}$、② $1.21\\times 10^6\\,\\mathrm{V/m}$、③ $l_n = 0.60\\,\\mu\\mathrm{m}$',
+        '① $0.97\\,\\mathrm{V}$、② $1.21\\times 10^6\\,\\mathrm{V/m}$、③ $l_n = 0.20\\,\\mu\\mathrm{m}$',
+        '① $1.00\\,\\mathrm{V}$、② $1.25\\times 10^6\\,\\mathrm{V/m}$、③ $l_n = 0.60\\,\\mu\\mathrm{m}$',
+        '① $0.97\\,\\mathrm{V}$、② $1.21\\times 10^5\\,\\mathrm{V/m}$、③ $l_n = 0.40\\,\\mu\\mathrm{m}$'
+      ],
+      correctIndex: 0,
+      answer: '① $\\phi_D = 0.97\\,\\mathrm{V}$　② $E \\cong 1.21\\times 10^6\\,\\mathrm{V/m}$　③ $l_n = 0.60\\,\\mu\\mathrm{m}$（参考：$l_p = 0.20\\,\\mu\\mathrm{m}$）　④⑤ 下図参照',
+      steps: `
+        <b>① 拡散電位 $\\phi_D$：</b><br>
+        $$q\\phi_D = 1.12 - 0.08 - 0.07 = 0.97\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 0.97\\,\\mathrm{V}}$$
+        <b>② 平均の内部電界 $E$：</b><br>
+        $$E = \\frac{\\phi_D}{l_d} = \\frac{0.97}{0.8\\times 10^{-6}} = 1.2125\\times 10^6 \\cong \\mathbf{1.21\\times 10^6\\,\\mathrm{V/m}}$$
+        <b>③ n形領域の空乏層幅 $l_n$（※$l_p$ ではなく $l_n$！）：</b><br>
+        $N_D l_n = N_A l_p$ より、<br>
+        $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{1.2\\times 10^{15}}{4.0\\times 10^{14}} = 3 \\implies l_n = 3l_p$$
+        $l_d = l_n + l_p = 4l_p = 0.8\\,\\mu\\mathrm{m}$ より $l_p = 0.20\\,\\mu\\mathrm{m}$、よって<br>
+        $$l_n = 3\\times 0.20 = \\mathbf{0.60\\,\\mu\\mathrm{m}}$$
+        <b>④ ゼロバイアス時 / ⑤ 順バイアス時のバンド図：</b><br>
+        ・④ ゼロバイアス：$E_f$ は一直線、障壁 $q\\phi_D = 0.97\\,\\mathrm{eV}$、$l_n = 0.60\\,\\mu\\mathrm{m} > l_p = 0.20\\,\\mu\\mathrm{m}$。<br>
+        ・⑤ 順バイアス：p側が $qV$ 下がり、障壁高さが $q(\\phi_D - V)$ に低くなり、空乏層幅が狭くなる（n側とp側で $E_f$ が $qV$ ずれる）。
+      `,
+      svgDiagram: 'svg_pn_zero_and_fwd_25',
+      tip: '③は $1.2\\times 10^{15}$ と $4.0\\times 10^{14}$ で指数（$10^{15}$ と $10^{14}$）が違う引っ掛け＋求めるのが $l_n$ である点に要注意！'
+    }
+  ],
+
+  '2024': [
+    {
+      id: 'p24_1',
+      unit: 'band_doping',
+      badge: '2024年度 (1)',
+      title: '2024年度 (1)：水素分子 $\\mathrm{H}_2$ が水素原子 $\\mathrm{H}$ より安定な理由',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_h2_band',
+      prompt: '水素分子（$\\mathrm{H}_2$）が水素原子（$\\mathrm{H}$）よりも安定な理由をエネルギー準位を用いて説明せよ。',
+      choices: [
+        '2原子が近づくとパウリの原理で結合軌道（低）と反結合軌道（高）に分裂し、2電子とも下の結合軌道に入ることでエネルギーが下がるため',
+        '2原子が近づくと準位が上に移動し、高いエネルギー状態の方が安定するため',
+        '水素分子になると電子がすべて反結合軌道へ移るため',
+        '水素原子の $n=1$ 準位には電子が4個まで入れるため'
+      ],
+      correctIndex: 0,
+      answer: '2つの水素原子が近づくと、<b>パウリの排他原理</b>により元の $n=1$ 準位がエネルギーの低い<b>結合軌道</b>と高い<b>反結合軌道</b>の2つに分裂する。2個の電子は両方ともエネルギーの低い結合軌道に入るため、孤立した水素原子2個の状態よりも<b>全体のエネルギーが低くなり安定する</b>。',
+      steps: 'エネルギー図を描き、左に孤立H原子（$n=1$、電子1個ずつ）、右に分裂した2準位（下の結合軌道に上向き・下向きスピンの電子2個、上の反結合軌道は空）を示すと極めて分かりやすく減点されません。',
+      svgDiagram: 'svg_h2_split',
+      tip: '「パウリの原理で2つに分裂」「エネルギーの低い結合軌道に2個とも入る」「エネルギーが低いほど安定」の3要素を入れよう！'
+    },
+    {
+      id: 'p24_2',
+      unit: 'band_doping',
+      badge: '2024年度 (2)',
+      title: '2024年度 (2)：導体と絶縁体の違い（エネルギーバンド）',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_conductor_insulator',
+      prompt: '導体と絶縁体の違いをエネルギーバンドを用いて説明せよ。',
+      choices: [
+        '導体には半満帯が存在するが、絶縁体には半満帯が存在しない',
+        '導体には禁制帯しかなく、絶縁体には許容帯しかない',
+        '導体は充満帯のみで、絶縁体は空帯のみである',
+        '導体も絶縁体も半満帯が存在する'
+      ],
+      correctIndex: 0,
+      answer: '<b>導体</b>には電子が途中まで詰まった<b>半満帯</b>が存在する（フェルミ準位のすぐ上に空準位があり、小さな電界で電子が動ける）。一方、<b>絶縁体</b>には<b>半満帯が存在せず</b>、電子で満たされた充満帯と空の空帯が広い禁制帯で隔てられている。',
+      steps: '演習問題(2)問1①と完全同一です！バンド図（半満帯 vs 空帯・禁制帯・充満帯）を添えましょう。',
+      svgDiagram: 'svg_band_compare',
+      tip: '演習問題(2)からのそのまま出題！'
+    },
+    {
+      id: 'p24_3',
+      unit: 'band_doping',
+      badge: '2024年度 (3)',
+      title: '2024年度 (3)：充満帯の電子が動けない理由',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_conductor_insulator',
+      prompt: 'エネルギーバンドで充満帯の電子が動けない理由を説明せよ。',
+      choices: [
+        '電界をかけて高いエネルギー状態へ励起しようとしても、上に禁制帯があり大きな電界をかけない限り励起できないため',
+        '充満帯の電子は質量が無限大になるため',
+        '充満帯には正孔しか存在しないため',
+        '充満帯の電子は電荷を持たないため'
+      ],
+      correctIndex: 0,
+      answer: '電界をかけて電子を加速（高いエネルギー状態に励起）しようとしても、充満帯は電子で満席であり、<b>すぐ上に禁制帯が存在する</b>ため、非常に大きな電界をかけない限り上の空帯へ励起できず動けない。',
+      steps: '演習問題(2)問1②と完全同一です！「動く＝運動エネルギーが増えてすぐ上の空準位へ移ること」が根本理由。',
+      tip: '「上に禁制帯がある」「励起できない」が必須キーワード！'
+    },
+    {
+      id: 'p24_4',
+      unit: 'band_doping',
+      badge: '2024年度 (4)',
+      title: '2024年度 (4)：P を Si に添加すると n形半導体になる理由',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_doping_hydrogen',
+      conceptId: 'ec_hole_doping',
+      prompt: 'P を Si 中に添加した場合、n形半導体となる。その理由を説明せよ。',
+      choices: [
+        'Pは価電子数が5なのでSi（価電子数4）と置換すると価電子が1個余り、小さな熱エネルギーで伝導帯の電子となるため',
+        'Pは価電子数が3なので価電子が1個足りず正孔が生じるため',
+        'Pは絶縁体なので禁制帯幅が広がるため',
+        'PはSiの2倍の質量を持つため'
+      ],
+      correctIndex: 0,
+      answer: 'P原子は<b>価電子数が5</b>であるため、Si原子（<b>価電子数4</b>）と置き換わると共有結合に使われない<b>価電子が1個余る</b>。この余った電子は小さな熱エネルギーにより容易に<b>伝導帯の電子</b>（多数キャリヤ）となるため、n形半導体となる。',
+      steps: '演習問題(2)問1③と完全同一です！',
+      tip: 'Siの価電子数4・Pの価電子数5・1個余る・小さな熱エネルギーで伝導帯へ、の4点をセットで記述！'
+    },
+    {
+      id: 'p24_5',
+      unit: 'pn',
+      badge: '2024年度 (5)・重要記述',
+      title: '2024年度 (5)：pn接合を作製すると界面に空乏層が形成される理由',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: 'pn 接合を作製すると、界面に空乏層が形成される。その理由を説明せよ。',
+      choices: [
+        '電子と正孔が互いに拡散・再結合して消滅し、残った固定ドナイオン(＋)とアクセプタイオン(−)の空間電荷が電界を作って拡散と釣り合うため',
+        'p形とn形の間に空気の隙間ができて絶縁されるため',
+        '接合すると不純物原子が界面から外へ逃げ出すため',
+        '外部から高い電圧をかけないと空乏層はできない'
+      ],
+      correctIndex: 0,
+      answer: '① n形に多い電子はp側へ、p形に多い正孔はn側へ<b>拡散</b>し、接合界面付近で<b>再結合して消滅</b>する。<br>② その結果、n側には正に帯電した<b>ドナイオン（＋）</b>、p側には負に帯電した<b>アクセプタイオン（−）</b>が固定電荷（空間電荷）として残る。<br>③ これらの空間電荷が作る内部電界（n→p向き）が拡散を妨げ、やがて拡散と電界による移動（ドリフト）が<b>釣り合って熱平衡</b>となり、界面付近にキャリヤの存在しない<b>空乏層</b>が形成される。',
+      steps: '「拡散 → 再結合でキャリヤ消滅 → 固定イオン（空間電荷）が露出 → 内部電界が拡散とつり合う → キャリヤのない空乏層が完成」という因果の連鎖を順序よく説明できれば満点です！',
+      tip: '根本理解タブの「⑥ pn接合体験ラボ」でイオンの帯電と電界の向きを確認しておこう。'
+    },
+    {
+      id: 'p24_6',
+      unit: 'conduction',
+      badge: '2024年度 (6)・演習2問2同一',
+      title: '2024年度 (6)：全電流 $I$・抵抗 $R$・導電率 $\\sigma$ の導出',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_conduction',
+      conceptId: 'ec_conduction',
+      prompt: `電子密度 $n\\,[\\mathrm{m^{-3}}]$、電子の移動度 $\\mu\\,[\\mathrm{m^2/(V\\cdot s)}]$ の物質（断面積 $S\\,[\\mathrm{m^2}]$、長さ $l\\,[\\mathrm{m}]$）に電圧 $V\\,[\\mathrm{V}]$ を印加した（電界一定 $E\\,[\\mathrm{V/m}]$、電気素量 $e\\,[\\mathrm{C}]$）。<br>
+① 全電流 $I\\,[\\mathrm{A}]$ を求めよ（速度 $v$ を含まない式）。<br>
+② 抵抗 $R\\,[\\Omega]$ を求めよ（$R = V/I$）。<br>
+③ 導電率 $\\sigma\\,[\\mathrm{S/m}]$ を求めよ。`,
+      choices: [
+        '① $I = en\\mu ES$、② $R = \\dfrac{l}{en\\mu S}$、③ $\\sigma = en\\mu$',
+        '① $I = en\\mu VS$、② $R = \\dfrac{1}{en\\mu S}$、③ $\\sigma = \\dfrac{en\\mu}{l}$',
+        '① $I = \\dfrac{en\\mu E}{S}$、② $R = \\dfrac{lS}{en\\mu}$、③ $\\sigma = \\dfrac{1}{en\\mu}$',
+        '① $I = envS$、② $R = \\dfrac{l}{envS}$、③ $\\sigma = env$'
+      ],
+      correctIndex: 0,
+      answer: '① $I = en\\mu ES\\,[\\mathrm{A}]$　② $R = \\dfrac{l}{en\\mu S}\\,[\\Omega]$　③ $\\sigma = en\\mu\\,[\\mathrm{S/m}]$',
+      steps: `
+        ① $v = \\mu E$、1秒間の通過電子数 $nvS$ より、$I = envS = \\mathbf{en\\mu ES\\,[\\mathrm{A}]}$。<br>
+        ② $E = \\dfrac{V}{l}$ より $I = en\\mu \\dfrac{V}{l} S \\implies R = \\dfrac{V}{I} = \\mathbf{\\dfrac{l}{en\\mu S}\\,[\\Omega]}$。<br>
+        ③ $R = \\dfrac{l}{\\sigma S}$ より $\\sigma = \\dfrac{l}{RS} = \\mathbf{en\\mu\\,[\\mathrm{S/m}]}$。
+      `,
+      svgDiagram: 'svg_conductor_block',
+      tip: '演習問題(2)問2と完全同一問題！確実に満点を取れるボーナス問題です。'
+    },
+    {
+      id: 'p24_7',
+      unit: 'diode',
+      badge: '2024年度 (7)・作図問題',
+      title: '2024年度 (7)：順バイアス時の pn 接合バンド図',
+      source: '2024年度 後期中間試験 (24/11/28)',
+      formulaId: 'ef_diode_cap',
+      conceptId: 'ec_diode_iv',
+      prompt: '順バイアス時の pn 接合のバンド図を描け。ただし、$E_C$ を伝導帯の底のエネルギー、$E_V$ を価電子帯の頂上のエネルギー、$E_f$ をフェルミ準位、$e$ を電気素量、$\\Phi_D$ を内蔵電位、$V$ を印加電圧とし、これらの記号をバンド図中に示すこと。',
+      choices: [
+        'p側のバンドと $E_f$ が $eV$ 下がり、障壁高さが $e(\\Phi_D - V)$ に低くなり、空乏層幅が狭くなる',
+        'p側のバンドと $E_f$ が $eV$ 上がり、障壁高さが $e(\\Phi_D + V)$ に高くなり、空乏層幅が広くなる',
+        '$E_f$ は一直線のままで、障壁高さは $e\\Phi_D$ のまま変化しない',
+        'n側とp側のバンドの上下が完全に逆転する'
+      ],
+      correctIndex: 0,
+      answer: 'p側（＋印加）の電子エネルギーが $eV$ 下がるため、① 障壁高さは <b>$e(\\Phi_D - V)$</b>、② n側とp側のフェルミ準位 $E_f$ の差が <b>$eV$</b>、③ 空乏層幅がゼロバイアス時より狭くなる（下図参照）。',
+      steps: `
+        <b>作図の必須チェック（指定記号すべて記入！）：</b><br>
+        1. 左を n形、右を p形とする（逆でも可だが講義スライドと同じ左n・右pが書きやすい）。<br>
+        2. 伝導帯の底 $E_C$、価電子帯の頂上 $E_V$、一点鎖線で n側・p側それぞれのフェルミ準位 $E_f$ を描く。<br>
+        3. p側の $E_f$ は n側の $E_f$ より <b>$eV$ だけ下</b>に位置するように描く（縦の矢印で $eV$ を明記）。<br>
+        4. 空乏層を挟んだ $E_C$（または $E_V$）の段差（障壁高さ）を <b>$e(\\Phi_D - V)$</b> と明記する！
+      `,
+      svgDiagram: 'svg_pn_fwd_24',
+      tip: '問題文で「$e, \\Phi_D, V$ を示すこと」と指定されているため、記号を問題文に合わせて <b>$e(\\Phi_D - V)$・$eV$</b> と大文字 $\\Phi_D$・$e$ で書くのが丁寧！'
+    },
+    {
+      id: 'p24_8',
+      unit: 'diode',
+      badge: '2024年度 (8)・差がつく理論導出！',
+      title: '2024年度 (8)：ダイオードの理論式 $I = I_S\\{\\exp(\\frac{eV}{kT}) - 1\\}$ の導出',
+      source: '2024年度 後期中間試験 (24/11/28) / 第7回スライド',
+      formulaId: 'ef_diode_cap',
+      conceptId: 'ec_diode_iv',
+      prompt: `電圧 $V$ を印加したとき、pn 接合における電子の拡散電流 $I_{Dn}(V)$ と正孔の拡散電流 $I_{Dp}(V)$ は、比例定数 $C_n, C_p$、拡散電位 $V_d$、電気素量 $e$、ボルツマン定数 $k$、絶対温度 $T$ を用いて次のように表される。<br>
+$$I_{Dn}(V) = C_n \\exp\\!\\left\\{-\\frac{e(V_d - V)}{kT}\\right\\}, \\qquad I_{Dp}(V) = C_p \\exp\\!\\left\\{-\\frac{e(V_d - V)}{kT}\\right\\}$$
+これらを用いて、電圧 $V$ を印加したとき pn 接合に流れる全電流 $I$ を求めよ。`,
+      choices: [
+        '$I = I_S\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) - 1\\right\\}$　（ただし $I_S = I_{Dn}(0) + I_{Dp}(0)$）',
+        '$I = I_S\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) + 1\\right\\}$',
+        '$I = (C_n + C_p)\\exp\\!\\left(\\dfrac{eV}{kT}\\right)$',
+        '$I = I_S\\left\\{1 - \\exp\\!\\left(-\\dfrac{eV}{kT}\\right)\\right\\}$'
+      ],
+      correctIndex: 0,
+      answer: '$I = \\{I_{Dn}(0) + I_{Dp}(0)\\}\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) - 1\\right\\} = I_S\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) - 1\\right\\}$',
+      steps: `
+        <b>1. ゼロバイアス（$V = 0$）での拡散電流とつり合い：</b><br>
+        $V = 0$ を代入すると、$I_{Dn}(0) = C_n \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$、$I_{Dp}(0) = C_p \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$。<br>
+        よって指数法則より、任意の電圧 $V$ の拡散電流は次のように書ける：<br>
+        $$I_{Dn}(V) = I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right), \\qquad I_{Dp}(V) = I_{Dp}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right)$$
+        <b>2. 電界（ドリフト）電流を定義して求める：</b><br>
+        電界による電子電流を $I_{En}(V)$、電界による正孔電流を $I_{Ep}(V)$ とおく（順バイアス方向を正）。ゼロバイアス（$V=0$）では熱平衡で電子・正孔それぞれの正味の電流が $0$ なので、<br>
+        $$I_{En}(0) + I_{Dn}(0) = 0 \\implies I_{En}(0) = -I_{Dn}(0), \\qquad I_{Ep}(0) + I_{Dp}(0) = 0 \\implies I_{Ep}(0) = -I_{Dp}(0)$$
+        電界電流は少数キャリヤがたまたま空乏層に入り込んで生じる電流であり、障壁高さすなわち<b>印加電圧 $V$ に無関係で一定</b>であるため、<br>
+        $$I_{En}(V) = I_{En}(0) = -I_{Dn}(0), \\qquad I_{Ep}(V) = I_{Ep}(0) = -I_{Dp}(0)$$
+        <b>3. 4つの電流をすべて足し合わせる：</b><br>
+        $$I = I_{Dn}(V) + I_{Dp}(V) + I_{En}(V) + I_{Ep}(V)$$
+        $$= I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) + I_{Dp}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) - I_{Dn}(0) - I_{Dp}(0)$$
+        $$= \\{I_{Dn}(0) + I_{Dp}(0)\\}\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\} = \\mathbf{I_S\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\}}$$
+        （ここで $I_S = I_{Dn}(0) + I_{Dp}(0)$ は逆方向飽和電流）
+      `,
+      tip: '最大のキモは「① $V=0$ でつり合い $I_E(0) = -I_D(0)$」「② 電界電流 $I_E(V)$ は電圧 $V$ によらず一定」の2文を明記すること！第7回スライド p.8–14 の流れそのものです。'
+    }
+  ],
+
+  '2023': [
+    {
+      id: 'p23_1',
+      unit: 'band_doping',
+      badge: '2023年度 (1)',
+      title: '2023年度 (1)：半導体と絶縁体の違い（バンド図）',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_conductor_insulator',
+      prompt: '半導体と絶縁体の違いをバンド図を用いて説明せよ。',
+      choices: [
+        'バンド構造は同じ（半満帯なし）だが、半導体は禁制帯幅 $E_g$ が比較的小さい（約 $5\\,\\mathrm{eV}$ 以下）ため室温の熱エネルギーで電子が伝導帯へ励起される',
+        '半導体には半満帯が存在するが、絶縁体には存在しない',
+        '絶縁体には禁制帯が存在しないが、半導体には存在する',
+        '半導体は絶対零度でも大量の自由電子が伝導帯に存在する'
+      ],
+      correctIndex: 0,
+      answer: '半導体と絶縁体はどちらも半満帯を持たない同じバンド構造だが、<b>半導体は禁制帯幅（バンドギャップ $E_g$）が比較的小さい（およそ $5\\,\\mathrm{eV}$ 以下）</b>ため、室温の熱エネルギーによって価電子帯の電子の一部が伝導帯へ励起され電気伝導に寄与する。',
+      steps: '絶縁体（$E_g$ が広い、例：$\\mathrm{SiO}_2 \\cong 8.8\\,\\mathrm{eV}$）と半導体（$E_g$ が狭い、例：$\\mathrm{Si} = 1.12\\,\\mathrm{eV}$）の2つのバンド図を並べて禁制帯幅の差を示すと完璧です！',
+      svgDiagram: 'svg_band_compare',
+      tip: '「バンド構造は同じ」「禁制帯幅が比較的小さい（$5\\,\\mathrm{eV}$ 以下）」「室温の熱エネルギーで励起」がポイント。'
+    },
+    {
+      id: 'p23_2',
+      unit: 'band_doping',
+      badge: '2023年度 (2)',
+      title: '2023年度 (2)：導体中を電流が流れやすい理由（バンド図）',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_conductor_insulator',
+      prompt: '導体中を電流が流れやすい理由をバンド図を用いて説明せよ。',
+      choices: [
+        '半満帯が存在し、最もエネルギーの高い電子（$E_f$）のすぐ上に空のエネルギー準位があるため、小さな電圧で容易に高い準位へ移って動けるため',
+        '充満帯の電子が禁制帯の中を自由に移動できるため',
+        '導体は価電子帯と伝導帯の禁制帯幅が非常に大きいため',
+        '導体中には正孔しか存在しないため'
+      ],
+      correctIndex: 0,
+      answer: '導体には電子が半分程度詰まった<b>半満帯</b>が存在し、最もエネルギーの高い電子（フェルミ準位 $E_f$）の<b>すぐ上に空のエネルギー準位が連続して存在する</b>ため、小さな電界（電圧）をかけるだけで電子が容易に高いエネルギー状態へ移って加速され、電流が流れやすい。',
+      steps: '半満帯のバンド図（下半分が電子で埋まり、上半分が空、境界が一点鎖線の $E_f$）を描き、すぐ上の空準位へ容易に移れることを矢印で示すと満点です！',
+      svgDiagram: 'svg_band_compare',
+      tip: '「半満帯」「すぐ上に空のエネルギー準位」「小さな電圧で容易に移れる」の3点セット！'
+    },
+    {
+      id: 'p23_3',
+      unit: 'fermi',
+      badge: '2023年度 (3)・2025と同一',
+      title: '2023年度 (3)：真性・n形・p形半導体のフェルミ準位 $E_f$ と $f(E)$ グラフ',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_band_mat',
+      conceptId: 'ec_fermi_level',
+      prompt: '真性半導体、n形半導体、p形半導体のフェルミ準位 $E_f$ の位置を解答用紙のバンド図中に示せ。また、その理由をフェルミ・ディラック分布関数を用いて説明せよ。ただし、エネルギー $E$ とフェルミ・ディラック分布関数 $f(E)$（試験問題原文は $f(x)$ 表記）の関係のグラフを解答用紙に描いて説明すること。',
+      choices: [
+        '真性：禁制帯のほぼ中央（$n=p$） ／ n形：$E_C$ 付近（$n \\gg p$） ／ p形：$E_V$ 付近（$n \\ll p$）',
+        '真性：禁制帯のほぼ中央 ／ n形：$E_V$ 付近 ／ p形：$E_C$ 付近',
+        'すべて伝導帯の内部にある',
+        '真性のみ $f(E_f)=0.5$ で、n形とp形は $f(E_f)=1$ となる'
+      ],
+      correctIndex: 0,
+      answer: '真性：禁制帯のほぼ中央 ／ n形：$E_C$ 付近 ／ p形：$E_V$ 付近（2025年度(2)と同一。下図参照）。',
+      steps: '$f(E)$ は電子占有確率、$1-f(E)$ は正孔占有確率で $E=E_f$ のとき $f(E_f)=0.5$。真性（$n=p$）では両側の面積が等しく中央、n形（$n \\gg p$）では伝導帯側の $f(E)$ が大きくなるよう $E_C$ 付近、p形（$n \\ll p$）では価電子帯側の $1-f(E)$ が大きくなるよう $E_V$ 付近になる。',
+      svgDiagram: 'svg_fermi_all',
+      tip: '2023年・2025年ともに同じ出題！確実に白紙から3つ並べて描けるように練習しよう。'
+    },
+    {
+      id: 'p23_4',
+      unit: 'band_doping',
+      badge: '2023年度 (4)',
+      title: '2023年度 (4)：Si の価電子数と B・As のドーピング',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_doping_hydrogen',
+      conceptId: 'ec_hole_doping',
+      prompt: `次の各問いに答えよ。<br>
+① Si（ケイ素）の価電子数はいくつか。<br>
+② B（ホウ素）を Si 中に添加した場合、何形半導体となるか。<br>
+③ ②の理由を説明せよ。<br>
+④ As（ヒ素）を Si 中に添加した場合、何形半導体となるか。<br>
+⑤ ④の理由を説明せよ。`,
+      choices: [
+        '① 4個、② p形半導体、④ n形半導体',
+        '① 4個、② n形半導体、④ p形半導体',
+        '① 3個、② p形半導体、④ n形半導体',
+        '① 5個、② n形半導体、④ p形半導体'
+      ],
+      correctIndex: 0,
+      answer: '① <b>4</b>　② <b>p形半導体</b>　④ <b>n形半導体</b>',
+      steps: `
+        ① Si は IV 族元素なので価電子数は <b>4</b>。<br>
+        ②③ B（ホウ素）は III 族（<b>価電子数 3</b>）なので、Si と置き換わると共有結合の<b>価電子が1個足りなくなり</b>、小さな熱エネルギーで価電子帯の電子がアクセプタ準位に励起されて<b>正孔</b>が生じるため、<b>p形半導体</b>となる。<br>
+        ④⑤ As（ヒ素）は V 族（<b>価電子数 5</b>）なので、Si と置き換わると共有結合の<b>価電子が1個余り</b>、小さな熱エネルギーでドナ準位から伝導帯の自由電子となるため、<b>n形半導体</b>となる。
+      `,
+      tip: '2025年度は「P（n形）とGa（p形）」、2023年度は「B（p形）とAs（n形）」で順番も逆！元素の族（III族：B, Ga ／ V族：P, As）を必ず区別しよう！'
+    },
+    {
+      id: 'p23_5',
+      unit: 'hydrogen',
+      badge: '2023年度 (5)・演習1同一',
+      title: '2023年度 (5)：水素原子模型によるSi中のドナのイオン化エネルギー $E_D$',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_doping_hydrogen',
+      conceptId: 'ec_hole_doping',
+      prompt: `水素原子模型を用いて Si 中の<b>ドナ</b>のイオン化エネルギー $E_D$ を求めよ。<br>
+ただし、Si 中での電子の有効質量を $m_e^* = 0.19m_0$（$m_0$：真空中での電子の静止質量）、Si の比誘電率を $\\varepsilon_S = 11.8$ とする。なお、水素原子中の電子のエネルギーは
+$$E_n = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\frac{1}{n^2} = -\\frac{13.6}{n^2}\\,[\\mathrm{eV}] \\quad (n = 1, 2, 3, \\cdots)$$
+である（$h$：プランク定数、$\\varepsilon_0$：真空の誘電率、$e$：電気素量）。`,
+      choices: [
+        '$E_D = 0.019\\,\\mathrm{eV}$',
+        '$E_D = 0.049\\,\\mathrm{eV}$',
+        '$E_D = 0.22\\,\\mathrm{eV}$',
+        '$E_D = 2.58\\,\\mathrm{eV}$'
+      ],
+      correctIndex: 0,
+      answer: '$E_D \\cong 0.019\\,\\mathrm{eV}$',
+      steps: `
+        水素原子の基底状態 $|E_1| = 13.6\\,\\mathrm{eV}$ で $\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、$m_0 \\to m_e^*$ に置換：<br>
+        $$E_D = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.19 \\times 13.6 = \\frac{2.584}{139.24} \\cong \\mathbf{0.019\\,\\mathrm{eV}}$$
+      `,
+      tip: '演習問題(1)と完全同一！途中式と単位 $[\\mathrm{eV}]$ を忘れずに。'
+    },
+    {
+      id: 'p23_6',
+      unit: 'pn',
+      badge: '2023年度 (6)・2025と同一',
+      title: '2023年度 (6)：印加電圧がほとんど空乏層にかかる理由',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: 'pn 接合に電圧を印加すると、その電圧はほとんど空乏層にかかる。その理由を説明せよ。',
+      choices: [
+        '空乏層はキャリヤがなく中性領域より抵抗が極めて高いため、高抵抗部分に電圧が集中する',
+        '空乏層は抵抗がゼロの超伝導状態になるため',
+        '中性領域には電界しか存在しないため',
+        '拡散電位が常にゼロになるため'
+      ],
+      correctIndex: 0,
+      answer: '空乏層にはキャリヤが存在しないため、中性領域に比べて<b>抵抗が極めて高い</b>。直列接続された抵抗では抵抗の大きい部分に電圧が集中するため、印加電圧はほとんど空乏層にかかる。',
+      steps: '2025年度(6)と完全同一！毎年狙われる超頻出記述です。',
+      tip: '短く簡潔に「キャリヤがない → 抵抗が極めて高い → 抵抗の高い空乏層に電圧が集中」と書けばOK！'
+    },
+    {
+      id: 'p23_7',
+      unit: 'pn',
+      badge: '2023年度 (7)・原理記述',
+      title: '2023年度 (7)：$N_D l_n = N_A l_p$ が成り立つ理由',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: 'pn 接合の空乏層幅と不純物密度の間には $N_D l_n = N_A l_p$ の関係が成り立つ。その理由を説明せよ。',
+      choices: [
+        '接合前の中性状態から総電荷はゼロでなければならず、n側空乏層の正電荷 $+eN_D l_n S$ とp側空乏層の負電荷 $-eN_A l_p S$ の和が $0$ になるため',
+        'n側とp側の空乏層幅が常に等しくなるように調整されるため',
+        'ドナとアクセプタの質量が等しいため',
+        '不純物密度が大きいほど空乏層が広くなる比例則があるため'
+      ],
+      correctIndex: 0,
+      answer: '接合前のn形・p形半導体はともに電気的に中性であったため、接合後の pn 接合全体の<b>総電荷もゼロ</b>でなければならない。接合面積を $S$ とすると、n側空乏層の正電荷 $+eN_D l_n S$ と p側空乏層の負電荷 $-eN_A l_p S$ の和が $0$ となるため、$$+eN_D l_n S - eN_A l_p S = 0 \\implies N_D l_n = N_A l_p$$ が成り立つ。',
+      steps: '電荷中性条件（総電荷 $= 0$）を式で $+eN_D l_n S - eN_A l_p S = 0$ と書いて両辺を $eS$ で割る流れを示せば完璧に満点です！',
+      tip: '「面積 $S$」と「電気素量 $e$」を自分で定義して $+eN_D l_n S - eN_A l_p S = 0$ を書くと採点官に一発で伝わります。'
+    },
+    {
+      id: 'p23_8',
+      unit: 'pn',
+      badge: '2023年度 (8)・定番大問',
+      title: '2023年度 (8)：pn接合の拡散電位・内部電界・$l_p$・バンド図',
+      source: '2023年度 後期中間試験 (23/11/27)',
+      formulaId: 'ef_pn_formulas',
+      conceptId: 'ec_pn_junction',
+      prompt: `ある pn 接合において、$E_{\\mathrm{fp}} - E_V = 0.05\\,\\mathrm{eV}$、$E_C - E_{\\mathrm{fn}} = 0.07\\,\\mathrm{eV}$、空乏層幅 $l_d = 1.0\\,\\mu\\mathrm{m}$、禁制帯幅 $E_g = 1.12\\,\\mathrm{eV}$ であった。<br>
+① 拡散電位 $\\phi_D$ を求めよ。<br>
+② 平均の内部電界の大きさ $E$ を求めよ。<br>
+③ p形領域のアクセプタ密度 $N_A = 1.6\\times 10^{15}\\,\\mathrm{cm^{-3}}$、n形領域のドナ密度 $N_D = 4.0\\times 10^{14}\\,\\mathrm{cm^{-3}}$ のとき、<b>p形領域の空乏層幅 $l_p$</b> を求めよ。<br>
+④ この pn 接合のバンド図を描け。`,
+      choices: [
+        '① $1.00\\,\\mathrm{V}$、② $1.0\\times 10^6\\,\\mathrm{V/m}$、③ $l_p = 0.20\\,\\mu\\mathrm{m}$',
+        '① $1.00\\,\\mathrm{V}$、② $1.0\\times 10^6\\,\\mathrm{V/m}$、③ $l_p = 0.80\\,\\mu\\mathrm{m}$',
+        '① $1.00\\,\\mathrm{V}$、② $1.0\\times 10^5\\,\\mathrm{V/m}$、③ $l_p = 0.25\\,\\mu\\mathrm{m}$',
+        '① $0.98\\,\\mathrm{V}$、② $9.8\\times 10^5\\,\\mathrm{V/m}$、③ $l_p = 0.20\\,\\mu\\mathrm{m}$'
+      ],
+      correctIndex: 0,
+      answer: '① $\\phi_D = 1.00\\,\\mathrm{V}$　② $E = 1.0\\times 10^6\\,\\mathrm{V/m}$　③ $l_p = 0.20\\,\\mu\\mathrm{m}$（参考：$l_n = 0.80\\,\\mu\\mathrm{m}$）　④ 下図参照',
+      steps: `
+        <b>① 拡散電位 $\\phi_D$：</b><br>
+        $$q\\phi_D = 1.12 - 0.05 - 0.07 = 1.00\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 1.00\\,\\mathrm{V}}$$
+        <b>② 平均の内部電界 $E$：</b><br>
+        $$E = \\frac{\\phi_D}{l_d} = \\frac{1.00}{1.0\\times 10^{-6}} = \\mathbf{1.0\\times 10^6\\,\\mathrm{V/m}}$$
+        <b>③ p形領域の空乏層幅 $l_p$：</b><br>
+        $N_D l_n = N_A l_p$ より、<br>
+        $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{1.6\\times 10^{15}}{4.0\\times 10^{14}} = 4 \\implies l_n = 4l_p$$
+        $l_d = l_n + l_p = 5l_p = 1.0\\,\\mu\\mathrm{m}$ より、<br>
+        $$l_p = \\frac{1.0}{5} = \\mathbf{0.20\\,\\mu\\mathrm{m}} \\quad (l_n = 0.80\\,\\mu\\mathrm{m})$$
+        <b>④ バンド図：</b><br>
+        一点鎖線の水平 $E_f$、$E_g = 1.12\\,\\mathrm{eV}$、$q\\phi_D = 1.00\\,\\mathrm{eV}$、$0.07\\,\\mathrm{eV}$、$0.05\\,\\mathrm{eV}$、$l_n = 0.80\\,\\mu\\mathrm{m} > l_p = 0.20\\,\\mu\\mathrm{m}$（n側が4倍広い）を明記！
+      `,
+      svgDiagram: 'svg_pn_zero_23',
+      tip: '関数電卓なしでも暗算できるきれいな数値設定！比を計算するとき $1.6\\times 10^{15} / (4.0\\times 10^{14}) = 16 / 4 = 4$ と桁ずれにだけ気をつけよう。'
+    }
+  ]
+};
+
+// =========================================================================
+// 電子工学Ⅱ 試験対策スタジオ — Application Logic & Interactive Labs
+// =========================================================================
+
+const STORAGE_KEY_MASTERED = 'elec2_studio_mastered_v1';
+const STORAGE_KEY_THEME = 'elec2_studio_theme_v1';
+
+const TAB_TITLES = {
+  concepts: '💡 根本理解（なぜそうなる？）',
+  formulas: '📖 公式・数値チートシート（3.4〜4.2.1節）',
+  flashcards: '🎴 一問一答・赤シート暗記（全31問）',
+  exercises: '📝 演習問題 (1)〜(3) 完全解説',
+  pastexams: '⏱️ 過去問演習（2025・2024・2023年度）',
+  simulator: '📈 バンド図＆計算ドリル'
+};
+
+const appState = {
+  activeTab: 'concepts',
+  activeExamYear: '2025',
+  fcScope: 'all',
+  fcMode: 'sheet', // 'sheet' | 'deck'
+  fcDeckIndex: 0,
+  fcDeckFlipped: false,
+  fcRevealed: {},
+  fcOrder: FLASHCARDS_DATA.map(c => c.id),
+  revealedMap: {},
+  selectedChoice: {},
+  masteredMap: {},
+  timerSeconds: 3600,
+  timerRunning: false,
+  timerId: null,
+  searchQuery: '',
+  // Concept interactive labs
+  labBandMode: 'conductor', // 'conductor' | 'semi' | 'insulator'
+  labFermiMode: 'intrinsic', // 'intrinsic' | 'ntype' | 'ptype'
+  labPnBias: 'zero', // 'zero' | 'forward' | 'reverse'
+  labPnRatio: 3.0,
+  labIvV: 0.35,
+  // Simulator tab
+  simTab: 'pn', // 'pn' | 'iv'
+  // Drill
+  drillType: 'hydrogen',
+  drillStreak: 0,
+  currentDrillRevealed: false,
+  currentDrillChecked: null
+};
+
+// Load persisted state
+try {
+  const saved = localStorage.getItem(STORAGE_KEY_MASTERED);
+  if (saved) appState.masteredMap = JSON.parse(saved);
+} catch (e) {}
+
+try {
+  const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+
+function saveMastered() {
+  try {
+    localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(appState.masteredMap));
+  } catch (e) {}
+}
+
+function updateThemeIcons() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const icon = isDark ? '☀️' : '🌙';
+  const b1 = document.getElementById('btnThemeTop');
+  const b2 = document.getElementById('btnThemeSidebar');
+  if (b1) b1.textContent = icon;
+  if (b2) b2.textContent = icon;
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem(STORAGE_KEY_THEME, next); } catch (e) {}
+  updateThemeIcons();
+}
+
+function toggleMobileSidebar(open) {
+  const sb = document.getElementById('appSidebar');
+  const bd = document.getElementById('sidebarBackdrop');
+  if (!sb || !bd) return;
+  sb.classList.toggle('open', !!open);
+  bd.classList.toggle('open', !!open);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastMsg');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+}
+
+// ==================== KaTeX Math Rendering ====================
+function renderMath(rootEl) {
+  if (typeof window.renderMathInElement !== 'function') return;
+  const target = rootEl || document.body;
+  try {
+    window.renderMathInElement(target, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  } catch (e) {}
+}
+
+window.__katexReady = function () {
+  renderMath(document.body);
+};
+
+// ==================== Crisp Textbook SVG Diagrams ====================
+function makePnBandSvg(opts) {
+  // opts: { bias: 'zero'|'forward'|'reverse', vVal: number, ratio: number (NA/ND), phiD: number, eg: number, efnGap: number, efpGap: number, ldLabel: string, lnLabel: string, lpLabel: string, symE: 'q'|'e' }
+  const bias = opts.bias || 'zero';
+  const vVal = opts.vVal !== undefined ? opts.vVal : (bias === 'forward' ? 0.4 : bias === 'reverse' ? -0.4 : 0);
+  const ratio = opts.ratio || 3.0; // NA / ND = ln / lp
+  const phiD = opts.phiD || 0.99;
+  const eg = opts.eg || 1.12;
+  const efnGap = opts.efnGap !== undefined ? opts.efnGap : 0.07;
+  const efpGap = opts.efpGap !== undefined ? opts.efpGap : 0.06;
+  const symE = opts.symE || 'q';
+  const symPhi = opts.symPhi || 'φ_D';
+
+  // Width calculations
+  const baseLdPx = 112;
+  const ldFactor = Math.sqrt(Math.max(0.25, (phiD - vVal) / phiD));
+  const ldPx = Math.max(46, Math.min(168, baseLdPx * ldFactor));
+  const lnFrac = ratio / (1 + ratio);
+  const lnPx = ldPx * lnFrac;
+  const lpPx = ldPx - lnPx;
+
+  const jx = 220; // metallurgical junction x
+  const xL = 36;
+  const xR = 404;
+  const xN = jx - lnPx;
+  const xP = jx + lpPx;
+
+  // Unified energy-to-pixel scale so pEf - nEf === vVal * pxPerEv EXACTLY!
+  const pxPerEv = 76;
+  const egPx = eg * pxPerEv;
+  const efnGapPx = Math.max(9, efnGap * pxPerEv);
+  const efpGapPx = Math.max(9, efpGap * pxPerEv);
+  const barrierPx0 = egPx - efnGapPx - efpGapPx;
+  const barrierPx = Math.max(14, barrierPx0 - vVal * pxPerEv);
+
+  const ecnY = 92; // base n-side Ec
+  const ecpY = ecnY - barrierPx;
+  // Shift everything down so top never clips or collides with region headers
+  const topShift = Math.max(0, 52 - ecpY);
+  const nEc = ecnY + topShift;
+  const nEv = nEc + egPx;
+  const nEf = nEc + efnGapPx;
+  const pEc = nEc - barrierPx;
+  const pEv = pEc + egPx;
+  const pEf = pEv - efpGapPx;
+
+  const svgH = Math.max(254, Math.max(nEv, pEv) + 62);
+  const midX = (xN + xP) / 2;
+
+  const ecPath = `M ${xL} ${nEc.toFixed(1)} L ${xN.toFixed(1)} ${nEc.toFixed(1)} C ${(xN + lnPx * 0.6).toFixed(1)} ${nEc.toFixed(1)}, ${(xP - lpPx * 0.6).toFixed(1)} ${pEc.toFixed(1)}, ${xP.toFixed(1)} ${pEc.toFixed(1)} L ${xR} ${pEc.toFixed(1)}`;
+  const evPath = `M ${xL} ${nEv.toFixed(1)} L ${xN.toFixed(1)} ${nEv.toFixed(1)} C ${(xN + lnPx * 0.6).toFixed(1)} ${nEv.toFixed(1)}, ${(xP - lpPx * 0.6).toFixed(1)} ${pEv.toFixed(1)}, ${xP.toFixed(1)} ${pEv.toFixed(1)} L ${xR} ${pEv.toFixed(1)}`;
+
+  let barrierLabel = `${symE}${symPhi}`;
+  if (opts.showNums && Math.abs(vVal) < 0.01) {
+    barrierLabel = `${symE}${symPhi}=${phiD.toFixed(2)}eV`;
+  } else if (vVal > 0.01) {
+    barrierLabel = `${symE}(${symPhi} − V)`;
+  } else if (vVal < -0.01) {
+    barrierLabel = `${symE}(${symPhi} + V)`;
+  }
+
+  let flowSvg = '';
+  if (vVal > 0.05) {
+    flowSvg = `
+      <defs><marker id="pnArrR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#DC2626"/></marker></defs>
+      <line x1="${(xN - 34).toFixed(1)}" y1="${(pEc - 12).toFixed(1)}" x2="${(xP + 40).toFixed(1)}" y2="${(pEc - 12).toFixed(1)}" stroke="#DC2626" stroke-width="1.8" marker-end="url(#pnArrR)"/>
+      <text x="${midX.toFixed(1)}" y="${(pEc - 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#DC2626">電子の拡散 →</text>
+      <line x1="${(xP + 40).toFixed(1)}" y1="${(nEv + 14).toFixed(1)}" x2="${(xN - 34).toFixed(1)}" y2="${(nEv + 14).toFixed(1)}" stroke="#DC2626" stroke-width="1.8" marker-end="url(#pnArrR)"/>
+      <text x="${midX.toFixed(1)}" y="${(nEv + 26).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#DC2626">← 正孔の拡散</text>
+    `;
+  } else if (vVal < -0.05) {
+    flowSvg = `
+      <defs><marker id="pnArrD" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker></defs>
+      <line x1="${(xP + 20).toFixed(1)}" y1="${(pEc - 8).toFixed(1)}" x2="${(jx + 6).toFixed(1)}" y2="${((pEc + nEc) / 2 - 12).toFixed(1)}" stroke="#2563EB" stroke-width="1.6" marker-end="url(#pnArrD)"/>
+      <text x="${(xP + 24).toFixed(1)}" y="${(pEc - 10).toFixed(1)}" font-size="9" font-weight="bold" fill="#2563EB">少数キャリヤのドリフト</text>
+    `;
+  }
+
+  const efSvg = Math.abs(vVal) < 0.01
+    ? `<line x1="${xL}" y1="${nEf.toFixed(1)}" x2="${xR}" y2="${nEf.toFixed(1)}" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="9,3,2,3"/>
+       <text x="${xR - 22}" y="${(nEf - 6).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#DC2626">E_f</text>`
+    : `<line x1="${xL}" y1="${nEf.toFixed(1)}" x2="${xN.toFixed(1)}" y2="${nEf.toFixed(1)}" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="9,3,2,3"/>
+       <line x1="${xP.toFixed(1)}" y1="${pEf.toFixed(1)}" x2="${xR}" y2="${pEf.toFixed(1)}" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="9,3,2,3"/>
+       <line x1="${(xP + 18).toFixed(1)}" y1="${nEf.toFixed(1)}" x2="${(xP + 18).toFixed(1)}" y2="${pEf.toFixed(1)}" stroke="#DC2626" stroke-width="1.6"/>
+       <line x1="${xN.toFixed(1)}" y1="${nEf.toFixed(1)}" x2="${(xP + 26).toFixed(1)}" y2="${nEf.toFixed(1)}" stroke="#FCA5A5" stroke-width="1.1" stroke-dasharray="3,3"/>
+       <text x="${(xP + 24).toFixed(1)}" y="${((nEf + pEf) / 2 + 4).toFixed(1)}" font-size="11" font-weight="bold" fill="#DC2626">${symE}V</text>
+       <text x="${xL + 4}" y="${(nEf + 13).toFixed(1)}" font-size="10.5" font-weight="bold" fill="#DC2626">E_fn</text>
+       <text x="${xR - 28}" y="${(pEf - 6).toFixed(1)}" font-size="10.5" font-weight="bold" fill="#DC2626">E_fp</text>`;
+
+  const lnTxt = opts.lnLabel || `l_n`;
+  const lpTxt = opts.lpLabel || `l_p`;
+  const ldTxt = opts.ldLabel || `空乏層 l_d`;
+
+  return `
+    <svg viewBox="0 0 440 ${svgH}" class="w-full max-w-[460px] h-auto">
+      <!-- Depletion shading -->
+      <rect x="${xN.toFixed(1)}" y="24" width="${lnPx.toFixed(1)}" height="${(svgH - 54).toFixed(1)}" fill="#FEF3C7" opacity="0.65"/>
+      <rect x="${jx}" y="24" width="${lpPx.toFixed(1)}" height="${(svgH - 54).toFixed(1)}" fill="#DBEAFE" opacity="0.65"/>
+      <!-- Junction dashed line -->
+      <line x1="${jx}" y1="24" x2="${jx}" y2="${svgH - 30}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <!-- Region titles -->
+      <text x="${xL + 6}" y="16" font-size="11.5" font-weight="bold" fill="#0F766E">n形領域</text>
+      <text x="${xR - 46}" y="16" font-size="11.5" font-weight="bold" fill="#1D4ED8">p形領域</text>
+      <text x="${midX.toFixed(1)}" y="16" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">${ldTxt}</text>
+      <!-- Ion signs inside depletion -->
+      <text x="${(xN + lnPx / 2).toFixed(1)}" y="${(svgH - 36).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45309">+ +</text>
+      <text x="${(jx + lpPx / 2).toFixed(1)}" y="${(svgH - 36).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1D4ED8">− −</text>
+      <!-- Energy bands -->
+      <path d="${ecPath}" fill="none" stroke="#0F172A" stroke-width="2.4"/>
+      <path d="${evPath}" fill="none" stroke="#0F172A" stroke-width="2.4"/>
+      <text x="${xL + 3}" y="${(nEc - 6).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0F172A">E_C</text>
+      <text x="${xL + 3}" y="${(nEv + 14).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0F172A">E_V</text>
+      <text x="${xR - 22}" y="${(pEc - 6).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0F172A">E_C</text>
+      <text x="${xR - 22}" y="${(pEv + 14).toFixed(1)}" font-size="11.5" font-weight="bold" fill="#0F172A">E_V</text>
+      <!-- Fermi level(s) -->
+      ${efSvg}
+      ${flowSvg}
+      <!-- Barrier height arrow -->
+      <line x1="${xN.toFixed(1)}" y1="${pEc.toFixed(1)}" x2="${xP.toFixed(1)}" y2="${pEc.toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="${(xN - 10).toFixed(1)}" y1="${pEc.toFixed(1)}" x2="${(xN - 10).toFixed(1)}" y2="${nEc.toFixed(1)}" stroke="#0F766E" stroke-width="1.6"/>
+      <text x="${Math.max(38, xN - 98).toFixed(1)}" y="${((pEc + nEc) / 2 + 4).toFixed(1)}" font-size="11" font-weight="bold" fill="#0F766E">${barrierLabel}</text>
+      <!-- Eg bracket on left -->
+      <line x1="${xL + 28}" y1="${nEc.toFixed(1)}" x2="${xL + 28}" y2="${nEv.toFixed(1)}" stroke="#475569" stroke-width="1.2"/>
+      <text x="${xL + 33}" y="${((nEc + nEv) / 2 + 12).toFixed(1)}" font-size="10" fill="#475569">E_g${opts.showNums ? '=' + eg + 'eV' : ''}</text>
+      <!-- Depletion width bottom labels (non-overlapping left/right anchor around junction) -->
+      <line x1="${xN.toFixed(1)}" y1="${svgH - 22}" x2="${xP.toFixed(1)}" y2="${svgH - 22}" stroke="#334155" stroke-width="1.4"/>
+      <line x1="${xN.toFixed(1)}" y1="${svgH - 26}" x2="${xN.toFixed(1)}" y2="${svgH - 18}" stroke="#334155" stroke-width="1.4"/>
+      <line x1="${jx}" y1="${svgH - 26}" x2="${jx}" y2="${svgH - 18}" stroke="#334155" stroke-width="1.4"/>
+      <line x1="${xP.toFixed(1)}" y1="${svgH - 26}" x2="${xP.toFixed(1)}" y2="${svgH - 18}" stroke="#334155" stroke-width="1.4"/>
+      <text x="${(jx - 6).toFixed(1)}" y="${svgH - 6}" text-anchor="end" font-size="10" font-weight="bold" fill="#B45309">${lnTxt}</text>
+      <text x="${(jx + 6).toFixed(1)}" y="${svgH - 6}" text-anchor="start" font-size="10" font-weight="bold" fill="#1D4ED8">${lpTxt}</text>
+      ${opts.showNums ? `
+        <text x="${xL + 4}" y="${(nEc + 14).toFixed(1)}" font-size="9.5" fill="#475569">${efnGap}eV</text>
+        <text x="${xR - 42}" y="${(pEv - 4).toFixed(1)}" font-size="9.5" fill="#475569">${efpGap}eV</text>
+      ` : ''}
+    </svg>
+  `;
+}
+
+function makeFermiSingleSvg(mode, compact) {
+  // mode: 'intrinsic' | 'ntype' | 'ptype'
+  const w = compact ? 152 : 340;
+  const h = 195;
+  const ecY = 58;
+  const evY = 136;
+  const efY = mode === 'intrinsic' ? 97 : mode === 'ntype' ? 70 : 124;
+  const title = mode === 'intrinsic' ? '真性半導体 (n = p)' : mode === 'ntype' ? 'n形半導体 (n ≫ p)' : 'p形半導体 (n ≪ p)';
+  const efNote = mode === 'intrinsic' ? '中央' : mode === 'ntype' ? 'E_C付近' : 'E_V付近';
+
+  // Fermi curve in right half
+  const gx0 = compact ? 84 : 185;
+  const gw = compact ? 56 : 126;
+  const kT = 13.5;
+  let pts = [];
+  for (let y = 26; y <= 168; y += 2) {
+    const f = 1 / (1 + Math.exp((efY - y) / kT));
+    const px = gx0 + f * gw;
+    pts.push(`${px.toFixed(1)},${y}`);
+  }
+  // Red fill above Ec (electrons f(E))
+  let redPts = [`${gx0},${ecY}`];
+  for (let y = ecY; y >= 26; y -= 2) {
+    const f = 1 / (1 + Math.exp((efY - y) / kT));
+    redPts.push(`${(gx0 + f * gw).toFixed(1)},${y}`);
+  }
+  redPts.push(`${gx0},26`);
+  // Blue fill below Ev (holes 1 - f(E))
+  let bluePts = [`${gx0 + gw},${evY}`];
+  for (let y = evY; y <= 168; y += 2) {
+    const f = 1 / (1 + Math.exp((efY - y) / kT));
+    bluePts.push(`${(gx0 + f * gw).toFixed(1)},${y}`);
+  }
+  bluePts.push(`${gx0 + gw},168`);
+
+  const bandX = compact ? 10 : 28;
+  const bandW = compact ? 54 : 112;
+
+  return `
+    <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" style="max-width:${w}px;">
+      <text x="${w / 2}" y="16" text-anchor="middle" font-size="${compact ? 10.5 : 12.5}" font-weight="bold" fill="#0F172A">${title}</text>
+      <!-- Conduction & Valence bands -->
+      <rect x="${bandX}" y="28" width="${bandW}" height="${ecY - 28}" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.2"/>
+      <text x="${bandX + bandW / 2}" y="47" text-anchor="middle" font-size="${compact ? 9.5 : 11}" font-weight="bold" fill="#991B1B">伝導帯</text>
+      <rect x="${bandX}" y="${evY}" width="${bandW}" height="${166 - evY}" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.2"/>
+      <text x="${bandX + bandW / 2}" y="155" text-anchor="middle" font-size="${compact ? 9.5 : 11}" font-weight="bold" fill="#1E40AF">価電子帯</text>
+      <!-- Extended Ec & Ev guide lines across f(E) graph (matching lecture slide p.9-11) -->
+      <line x1="${bandX + bandW}" y1="${ecY}" x2="${gx0 + gw + 2}" y2="${ecY}" stroke="#991B1B" stroke-width="1" stroke-dasharray="3,2" opacity="0.65"/>
+      <line x1="${bandX + bandW}" y1="${evY}" x2="${gx0 + gw + 2}" y2="${evY}" stroke="#1E40AF" stroke-width="1" stroke-dasharray="3,2" opacity="0.65"/>
+      <text x="${bandX + bandW + 3}" y="${ecY - 3}" font-size="9.5" font-weight="bold" fill="#0F172A">E_C</text>
+      <text x="${bandX + bandW + 3}" y="${evY + 11}" font-size="9.5" font-weight="bold" fill="#0F172A">E_V</text>
+      <!-- Fermi level dashed-dot -->
+      <line x1="${bandX - 4}" y1="${efY}" x2="${gx0 + gw + 4}" y2="${efY}" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="7,3,2,3"/>
+      <text x="${bandX + 4}" y="${efY - 4}" font-size="9.5" font-weight="bold" fill="#DC2626">E_f (${efNote})</text>
+      <!-- f(E) Graph -->
+      <polygon points="${redPts.join(' ')}" fill="#EF4444" opacity="0.48"/>
+      <polygon points="${bluePts.join(' ')}" fill="#3B82F6" opacity="0.48"/>
+      <line x1="${gx0}" y1="24" x2="${gx0}" y2="170" stroke="#334155" stroke-width="1.3"/>
+      <line x1="${gx0}" y1="170" x2="${gx0 + gw + 6}" y2="170" stroke="#334155" stroke-width="1.3"/>
+      <text x="${gx0 - 6}" y="27" text-anchor="end" font-size="9.5" font-weight="bold" fill="#334155">E</text>
+      ${compact ? '' : `<text x="${gx0 + gw + 5}" y="${evY - 12}" font-size="9" font-style="italic" fill="#475569">T&gt;0</text>`}
+      <line x1="${gx0 + gw / 2}" y1="26" x2="${gx0 + gw / 2}" y2="170" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="${gx0 + gw}" y1="26" x2="${gx0 + gw}" y2="170" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+      <circle cx="${gx0 + gw / 2}" cy="${efY}" r="3.2" fill="#DC2626"/>
+      <text x="${gx0}" y="184" text-anchor="middle" font-size="9" fill="#475569">0</text>
+      <text x="${gx0 + gw / 2}" y="184" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+      <text x="${gx0 + gw}" y="184" text-anchor="middle" font-size="9" fill="#475569">1</text>
+      ${compact ? '' : `<text x="${gx0 + gw / 2}" y="194" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E">f(E)（赤：電子 / 青：正孔 1−f）</text>`}
+    </svg>
+  `;
+}
+
+function renderSolutionSvg(key) {
+  if (!key) return '';
+  if (key === 'svg_h2_split') {
+    return `
+      <div class="lab-svg-wrap mt-2">
+        <svg viewBox="0 0 420 175" class="w-full max-w-[430px] h-auto">
+          <defs>
+            <marker id="ah2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0F172A"/></marker>
+          </defs>
+          <line x1="34" y1="158" x2="34" y2="18" stroke="#0F172A" stroke-width="1.6" marker-end="url(#ah2)"/>
+          <text x="12" y="28" font-size="11" font-weight="bold" fill="#0F172A">E</text>
+          <!-- Isolated H atoms -->
+          <line x1="65" y1="88" x2="120" y2="88" stroke="#334155" stroke-width="2.5"/>
+          <text x="72" y="106" font-size="10.5" fill="#475569">H原子 (n=1)</text>
+          <text x="86" y="81" font-size="13" font-weight="bold" fill="#0F766E">↑</text>
+          <line x1="310" y1="88" x2="365" y2="88" stroke="#334155" stroke-width="2.5"/>
+          <text x="315" y="106" font-size="10.5" fill="#475569">H原子 (n=1)</text>
+          <text x="332" y="81" font-size="13" font-weight="bold" fill="#0F766E">↓</text>
+          <!-- Splitting lines -->
+          <line x1="120" y1="88" x2="178" y2="44" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="120" y1="88" x2="178" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="310" y1="88" x2="252" y2="44" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="310" y1="88" x2="252" y2="132" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <!-- Anti-bonding & Bonding orbitals -->
+          <line x1="178" y1="44" x2="252" y2="44" stroke="#DC2626" stroke-width="2.6"/>
+          <text x="215" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#DC2626">反結合軌道（空）</text>
+          <line x1="178" y1="132" x2="252" y2="132" stroke="#0F766E" stroke-width="3"/>
+          <text x="215" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F766E">↑ ↓</text>
+          <text x="215" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">結合軌道（低エネルギー＝安定！）</text>
+        </svg>
+      </div>
+    `;
+  }
+  if (key === 'svg_band_compare') {
+    return `
+      <div class="lab-svg-wrap mt-2">
+        <svg viewBox="0 0 460 185" class="w-full max-w-[470px] h-auto">
+          <!-- Conductor -->
+          <text x="80" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E">導体（金属）</text>
+          <rect x="42" y="32" width="76" height="46" fill="#F8FAFC" stroke="#334155" stroke-width="1.4"/>
+          <rect x="42" y="78" width="76" height="44" fill="#99F6E4" stroke="#0F766E" stroke-width="1.4"/>
+          <line x1="32" y1="78" x2="128" y2="78" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="6,3,2,3"/>
+          <text x="80" y="59" text-anchor="middle" font-size="10" fill="#475569">空の準位</text>
+          <text x="80" y="104" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F766E">半満帯</text>
+          <text x="131" y="81" font-size="10" font-weight="bold" fill="#DC2626">E_f</text>
+          <rect x="42" y="138" width="76" height="28" fill="#CBD5E1" stroke="#334155" stroke-width="1.2"/>
+          <text x="80" y="156" text-anchor="middle" font-size="10" fill="#334155">充満帯</text>
+
+          <!-- Semiconductor -->
+          <text x="230" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#1D4ED8">半導体（E_g ≲ 5eV）</text>
+          <rect x="192" y="32" width="76" height="44" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.3"/>
+          <text x="230" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B">伝導帯（空）</text>
+          <text x="230" y="99" text-anchor="middle" font-size="10" font-weight="bold" fill="#B45309">狭い禁制帯 E_g</text>
+          <line x1="184" y1="95" x2="276" y2="95" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="6,3,2,3"/>
+          <rect x="192" y="116" width="76" height="50" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.3"/>
+          <text x="230" y="145" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E40AF">価電子帯（満）</text>
+
+          <!-- Insulator -->
+          <text x="380" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">絶縁体（E_g 大）</text>
+          <rect x="342" y="32" width="76" height="28" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
+          <text x="380" y="50" text-anchor="middle" font-size="10" fill="#475569">空帯</text>
+          <text x="380" y="98" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#DC2626">広い禁制帯</text>
+          <text x="380" y="112" text-anchor="middle" font-size="9.5" fill="#64748B">(SiO₂ ≈ 8.8eV)</text>
+          <rect x="342" y="136" width="76" height="30" fill="#CBD5E1" stroke="#334155" stroke-width="1.3"/>
+          <text x="380" y="155" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">充満帯</text>
+        </svg>
+      </div>
+    `;
+  }
+  if (key === 'svg_fermi_all') {
+    return `
+      <div class="lab-svg-wrap mt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+          <div class="flex justify-center">${makeFermiSingleSvg('intrinsic', true)}</div>
+          <div class="flex justify-center">${makeFermiSingleSvg('ntype', true)}</div>
+          <div class="flex justify-center">${makeFermiSingleSvg('ptype', true)}</div>
+        </div>
+      </div>
+    `;
+  }
+  if (key === 'svg_conductor_block') {
+    return `
+      <div class="lab-svg-wrap mt-2">
+        <svg viewBox="0 0 430 150" class="w-full max-w-[440px] h-auto">
+          <defs>
+            <marker id="acArr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0F766E"/></marker>
+            <marker id="acRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#DC2626"/></marker>
+          </defs>
+          <!-- Electric field E pointing RIGHT & Current I pointing RIGHT (matching lecture slide p.4, 7 & 2024(6)) -->
+          <line x1="150" y1="18" x2="250" y2="18" stroke="#DC2626" stroke-width="2" marker-end="url(#acRed)"/>
+          <text x="200" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#DC2626">電界 E = V/l [V/m]・電流 I [A] →</text>
+          <!-- Conductor body -->
+          <rect x="46" y="34" width="330" height="68" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+          <!-- Swept volume of length v to the RIGHT of red cross-section S -->
+          <rect x="196" y="34" width="110" height="68" fill="#CCFBF1" opacity="0.85" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <!-- Red cross-section S -->
+          <ellipse cx="196" cy="68" rx="9" ry="34" fill="#FECACA" stroke="#DC2626" stroke-width="1.8"/>
+          <text x="196" y="118" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#DC2626">断面 S [m²]</text>
+          <!-- Electron moving LEFT (opposite to E) -->
+          <circle cx="288" cy="68" r="8" fill="#0F172A"/>
+          <text x="288" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">−</text>
+          <line x1="278" y1="68" x2="214" y2="68" stroke="#0F766E" stroke-width="2.2" marker-end="url(#acArr)"/>
+          <text x="252" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E">電子速度 v=μE ←</text>
+          <text x="252" y="92" text-anchor="middle" font-size="9.5" fill="#0F766E">体積 vS → 1秒に nvS個通過</text>
+          <!-- Distance v bracket -->
+          <line x1="196" y1="132" x2="306" y2="132" stroke="#0F766E" stroke-width="1.5"/>
+          <line x1="196" y1="127" x2="196" y2="137" stroke="#0F766E" stroke-width="1.5"/>
+          <line x1="306" y1="127" x2="306" y2="137" stroke="#0F766E" stroke-width="1.5"/>
+          <text x="251" y="146" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F766E">距離 v [m]</text>
+          <text x="112" y="72" text-anchor="middle" font-size="10.5" fill="#334155">長さ l [m], 密度 n</text>
+        </svg>
+      </div>
+    `;
+  }
+  if (key === 'svg_pn_zero_ex3') {
+    return `<div class="lab-svg-wrap mt-2">${makePnBandSvg({ bias: 'zero', vVal: 0, ratio: 3.0, phiD: 0.99, eg: 1.12, efnGap: 0.07, efpGap: 0.06, ldLabel: 'l_d = 2.5 μm', lnLabel: 'l_n=1.875μm', lpLabel: 'l_p=0.625μm', showNums: true, symE: 'q' })}</div>`;
+  }
+  if (key === 'svg_pn_zero_and_fwd_25') {
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-2">
+        <div class="lab-svg-wrap flex-col gap-1">
+          <div class="text-xs font-bold text-slate-700">④ ゼロバイアス時（$q\\phi_D = 0.97\\,\\mathrm{eV}$）</div>
+          ${makePnBandSvg({ bias: 'zero', vVal: 0, ratio: 3.0, phiD: 0.97, eg: 1.12, efnGap: 0.07, efpGap: 0.08, ldLabel: 'l_d = 0.80 μm', lnLabel: 'l_n=0.60μm', lpLabel: 'l_p=0.20μm', showNums: true, symE: 'q' })}
+        </div>
+        <div class="lab-svg-wrap flex-col gap-1">
+          <div class="text-xs font-bold text-slate-700">⑤ 順バイアス時（障壁 $q(\\phi_D - V)$・空乏層狭）</div>
+          ${makePnBandSvg({ bias: 'forward', vVal: 0.42, ratio: 3.0, phiD: 0.97, eg: 1.12, efnGap: 0.07, efpGap: 0.08, ldLabel: '空乏層が狭くなる', lnLabel: 'l_n', lpLabel: 'l_p', showNums: false, symE: 'q' })}
+        </div>
+      </div>
+    `;
+  }
+  if (key === 'svg_pn_fwd_24') {
+    return `<div class="lab-svg-wrap mt-2">${makePnBandSvg({ bias: 'forward', vVal: 0.42, ratio: 1.5, phiD: 0.99, eg: 1.12, efnGap: 0.07, efpGap: 0.06, ldLabel: '空乏層（狭）', lnLabel: 'l_n', lpLabel: 'l_p', showNums: false, symE: 'e', symPhi: 'Φ_D' })}</div>`;
+  }
+  if (key === 'svg_pn_zero_23') {
+    return `<div class="lab-svg-wrap mt-2">${makePnBandSvg({ bias: 'zero', vVal: 0, ratio: 4.0, phiD: 1.00, eg: 1.12, efnGap: 0.07, efpGap: 0.05, ldLabel: 'l_d = 1.0 μm', lnLabel: 'l_n=0.80μm', lpLabel: 'l_p=0.20μm', showNums: true, symE: 'q' })}</div>`;
+  }
+  return '';
+}
+
+// ==================== Quick Formula Drawer ====================
+function openFormulaDrawer(targetFormulaId) {
+  const dlg = document.getElementById('formulaDrawer');
+  const input = document.getElementById('drawerSearchInput');
+  if (!dlg) return;
+  if (input) input.value = '';
+  renderFormulaDrawer('');
+  dlg.showModal();
+  if (targetFormulaId) {
+    setTimeout(() => {
+      const targetEl = document.getElementById(`drawer-sec-${targetFormulaId}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetEl.classList.add('pulse-highlight');
+        setTimeout(() => targetEl.classList.remove('pulse-highlight'), 1500);
+      }
+    }, 60);
+  }
+}
+
+function renderFormulaDrawer(query) {
+  const body = document.getElementById('formulaDrawerBody');
+  if (!body) return;
+  const q = (query || '').trim().toLowerCase();
+  const filtered = FORMULAS_DATA.filter(sec => {
+    if (!q) return true;
+    const blob = (sec.title + ' ' + sec.category + ' ' + sec.items.map(i => i.name + ' ' + i.desc + ' ' + (i.tip || '')).join(' ')).toLowerCase();
+    return blob.includes(q);
+  });
+
+  if (!filtered.length) {
+    body.innerHTML = `<div class="text-center py-10 text-xs text-muted">該当する公式が見つかりませんでした。</div>`;
+    return;
+  }
+
+  body.innerHTML = filtered.map(sec => `
+    <div id="drawer-sec-${sec.id}" class="card p-4 space-y-2.5">
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+        <div>
+          <span class="badge">${sec.category}</span>
+          <h3 class="text-sm font-bold mt-1">${sec.title}</h3>
+        </div>
+        <span class="text-[11px] text-muted">${sec.badge}</span>
+      </div>
+      <div class="space-y-3">
+        ${sec.items.map(it => `
+          <div class="space-y-1">
+            <div class="text-xs font-bold accent-text">▸ ${it.name}</div>
+            ${it.formula ? `<div class="formula-math-box text-xs">$$${it.formula}$$</div>` : ''}
+            ${it.formula2 ? `<div class="formula-math-box text-xs">$$${it.formula2}$$</div>` : ''}
+            ${it.formula3 ? `<div class="formula-math-box text-xs">$$${it.formula3}$$</div>` : ''}
+            <p class="text-xs text-sub leading-relaxed">${it.desc}</p>
+            ${it.tip ? `<div class="tip-box text-[11.5px]">💡 ${it.tip}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  renderMath(body);
+}
+
+// ==================== Global Progress & Pills ====================
+function getProblemGroups() {
+  return {
+    exercises: EXERCISES_PROBLEMS,
+    pastexams: [...PAST_EXAMS['2025'], ...PAST_EXAMS['2024'], ...PAST_EXAMS['2023']]
+  };
+}
+
+function updateGlobalProgress() {
+  const groups = getProblemGroups();
+  let total = 0;
+  let mastered = 0;
+
+  Object.entries(groups).forEach(([key, arr]) => {
+    const m = arr.filter(p => appState.masteredMap[p.id]).length;
+    total += arr.length;
+    mastered += m;
+    const pill = document.getElementById(`pill-${key}`);
+    if (pill) pill.textContent = `${m}/${arr.length}`;
+  });
+
+  const fcMastered = FLASHCARDS_DATA.filter(c => appState.masteredMap[c.id]).length;
+  const fcPill = document.getElementById('pill-flashcards');
+  if (fcPill) fcPill.textContent = `${fcMastered}/${FLASHCARDS_DATA.length}`;
+
+  const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+  const mc = document.getElementById('globalMasteredCount');
+  const tc = document.getElementById('globalTotalCount');
+  const se = document.getElementById('globalScoreEstimate');
+  const pf = document.getElementById('globalProgressFill');
+  if (mc) mc.textContent = mastered;
+  if (tc) tc.textContent = total;
+  if (se) se.textContent = `${pct}%`;
+  if (pf) pf.style.width = `${pct}%`;
+}
+
+// ==================== Concepts Tab & 4 Interactive Labs ====================
+function jumpToConcept(conceptId) {
+  switchTab('concepts');
+  setTimeout(() => {
+    const el = document.getElementById(`concept-card-${conceptId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('pulse-highlight');
+      setTimeout(() => el.classList.remove('pulse-highlight'), 1500);
+    }
+  }, 60);
+}
+
+function scrollToConceptCard(id) {
+  const el = document.getElementById(`concept-card-${id}`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.add('pulse-highlight');
+  setTimeout(() => el.classList.remove('pulse-highlight'), 1400);
+}
+
+function renderInteractiveLabShell(type) {
+  if (type === 'band_types') {
+    return `
+      <div class="lab-box space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold accent-text">🧪 体験ラボ①：導体・半導体・絶縁体のバンド構造と電子の動きやすさを切り替え比較</div>
+          <div class="seg-group">
+            <button onclick="setLabBandMode('conductor')" id="labBand-conductor" class="seg-btn ${appState.labBandMode === 'conductor' ? 'active' : ''}">導体（半満帯）</button>
+            <button onclick="setLabBandMode('semi')" id="labBand-semi" class="seg-btn ${appState.labBandMode === 'semi' ? 'active' : ''}">半導体（狭い禁制帯）</button>
+            <button onclick="setLabBandMode('insulator')" id="labBand-insulator" class="seg-btn ${appState.labBandMode === 'insulator' ? 'active' : ''}">絶縁体（広い禁制帯）</button>
+          </div>
+        </div>
+        <div id="lab-band-content" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center"></div>
+      </div>
+    `;
+  }
+  if (type === 'fermi_lab') {
+    return `
+      <div class="lab-box space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold accent-text">🧪 体験ラボ②：真性・n形・p形の $E_f$ とフェルミ・ディラック分布 $f(E)$ の連動を確認</div>
+          <div class="seg-group">
+            <button onclick="setLabFermiMode('intrinsic')" id="labFermi-intrinsic" class="seg-btn ${appState.labFermiMode === 'intrinsic' ? 'active' : ''}">真性 (n=p)</button>
+            <button onclick="setLabFermiMode('ntype')" id="labFermi-ntype" class="seg-btn ${appState.labFermiMode === 'ntype' ? 'active' : ''}">n形 (n≫p)</button>
+            <button onclick="setLabFermiMode('ptype')" id="labFermi-ptype" class="seg-btn ${appState.labFermiMode === 'ptype' ? 'active' : ''}">p形 (n≪p)</button>
+          </div>
+        </div>
+        <div id="lab-fermi-content" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center"></div>
+      </div>
+    `;
+  }
+  if (type === 'pn_lab') {
+    return `
+      <div class="lab-box space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold accent-text">🧪 体験ラボ③：pn接合のバイアスと不純物密度比 $N_A/N_D$ による空乏層幅・障壁の変化</div>
+          <div class="seg-group">
+            <button onclick="setLabPnBias('zero')" id="labPn-zero" class="seg-btn ${appState.labPnBias === 'zero' ? 'active' : ''}">ゼロバイアス</button>
+            <button onclick="setLabPnBias('forward')" id="labPn-forward" class="seg-btn ${appState.labPnBias === 'forward' ? 'active' : ''}">順バイアス (p+)</button>
+            <button onclick="setLabPnBias('reverse')" id="labPn-reverse" class="seg-btn ${appState.labPnBias === 'reverse' ? 'active' : ''}">逆バイアス (p−)</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="font-bold shrink-0">不純物密度比 $N_A / N_D$：</span>
+          <input type="range" id="labPnRatioSlider" min="0.25" max="4.0" step="0.25" value="${appState.labPnRatio}" oninput="updateLabPnRatio(this.value)" class="flex-1">
+          <span id="labPnRatioBadge" class="mono font-bold w-16 text-right accent-text">${appState.labPnRatio.toFixed(2)}倍</span>
+        </div>
+        <div id="lab-pn-content" class="space-y-2.5"></div>
+      </div>
+    `;
+  }
+  if (type === 'iv_lab') {
+    return `
+      <div class="lab-box space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold accent-text">🧪 体験ラボ④：電圧 $v$ を変えて理想ダイオード $I = I_S\\{\\exp(qv/kT) - 1\\}$ の整流作用を体感</div>
+          <span class="text-[11px] text-muted">$T = 300\\,\\mathrm{K}$（$kT/q \\cong 0.026\\,\\mathrm{V}$）</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="font-bold shrink-0">印加電圧 $v$：</span>
+          <input type="range" id="labIvSlider" min="-0.50" max="0.60" step="0.05" value="${appState.labIvV}" oninput="updateLabIv(this.value)" class="flex-1">
+          <span id="labIvBadge" class="mono font-bold w-20 text-right accent-text">${appState.labIvV >= 0 ? '+' : ''}${appState.labIvV.toFixed(2)} V</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+          <div class="relative h-52 w-full bg-white border border-[var(--border-subtle)] rounded-xl p-2">
+            <canvas id="labIvCanvas" class="w-full h-full block"></canvas>
+          </div>
+          <div id="lab-iv-readout" class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function setLabBandMode(mode) {
+  appState.labBandMode = mode;
+  ['conductor', 'semi', 'insulator'].forEach(m => {
+    document.getElementById(`labBand-${m}`)?.classList.toggle('active', m === mode);
+  });
+  updateBandLab();
+}
+
+function updateBandLab() {
+  const host = document.getElementById('lab-band-content');
+  if (!host) return;
+  const m = appState.labBandMode;
+  let svg = '';
+  let desc = '';
+
+  if (m === 'conductor') {
+    svg = `
+      <svg viewBox="0 0 260 170" class="w-full max-w-[270px] h-auto">
+        <defs><marker id="abUp" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0F766E"/></marker></defs>
+        <rect x="65" y="18" width="130" height="60" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+        <rect x="65" y="78" width="130" height="54" fill="#99F6E4" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="48" y1="78" x2="212" y2="78" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="7,3,2,3"/>
+        <text x="216" y="82" font-size="11" font-weight="bold" fill="#DC2626">E_f</text>
+        <text x="130" y="42" text-anchor="middle" font-size="11" fill="#475569">空の準位がすぐ上に連続！</text>
+        <text x="130" y="114" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">半満帯（電子が半分）</text>
+        <circle cx="110" cy="86" r="5" fill="#0F766E"/>
+        <line x1="110" y1="81" x2="110" y2="58" stroke="#0F766E" stroke-width="2.2" marker-end="url(#abUp)"/>
+        <text x="148" y="69" font-size="10" font-weight="bold" fill="#0F766E">小電圧で励起OK</text>
+        <rect x="65" y="146" width="130" height="18" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+      </svg>`;
+    desc = `<b>導体（金属）：</b><b>半満帯</b>が存在し、フェルミ準位 $E_f$ の<b>すぐ上に空の準位</b>があります。わずかな電界（電圧）をかけるだけで電子が容易に高いエネルギー状態へ移って加速できるため、非常に大きな電流が流れます。`;
+  } else if (m === 'semi') {
+    svg = `
+      <svg viewBox="0 0 260 170" class="w-full max-w-[270px] h-auto">
+        <defs><marker id="abTh" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#EA580C"/></marker></defs>
+        <rect x="65" y="16" width="130" height="44" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+        <text x="130" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#991B1B">伝導帯（ほぼ空）</text>
+        <circle cx="112" cy="50" r="4.5" fill="#DC2626"/>
+        <text x="122" y="54" font-size="10" font-weight="bold" fill="#DC2626">励起された電子 (−)</text>
+        <line x1="48" y1="86" x2="212" y2="86" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="7,3,2,3"/>
+        <text x="215" y="90" font-size="10.5" font-weight="bold" fill="#DC2626">E_f</text>
+        <text x="166" y="81" text-anchor="middle" font-size="10" font-weight="bold" fill="#B45309">狭い禁制帯 (Si: 1.12eV)</text>
+        <line x1="112" y1="116" x2="112" y2="59" stroke="#EA580C" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#abTh)"/>
+        <text x="80" y="96" font-size="9.5" font-weight="bold" fill="#EA580C">室温熱</text>
+        <rect x="65" y="112" width="130" height="48" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.5"/>
+        <circle cx="112" cy="123" r="4.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="122" y="127" font-size="10" font-weight="bold" fill="#1D4ED8">抜け穴＝正孔 (+)</text>
+        <text x="130" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E40AF">価電子帯（ほぼ満）</text>
+      </svg>`;
+    desc = `<b>半導体：</b>半満帯はなくバンド構造は絶縁体と同じですが、<b>禁制帯幅 $E_g$ が比較的小さい（$\\lesssim 5\\,\\mathrm{eV}$、Siは $1.12\\,\\mathrm{eV}$）</b>ため、室温の熱エネルギーで電子の一部が伝導帯へ励起され、電子と正孔の両方が電流を運びます。`;
+  } else {
+    svg = `
+      <svg viewBox="0 0 260 170" class="w-full max-w-[270px] h-auto">
+        <rect x="65" y="14" width="130" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+        <text x="130" y="33" text-anchor="middle" font-size="11" fill="#475569">空帯（電子ゼロ）</text>
+        <text x="130" y="84" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#DC2626">非常に広い禁制帯</text>
+        <text x="130" y="101" text-anchor="middle" font-size="10" fill="#64748B">SiO₂ ≅ 8.8 eV（壁が高すぎて励起不可）</text>
+        <rect x="65" y="126" width="130" height="34" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+        <text x="130" y="147" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E293B">充満帯（満席で動けない）</text>
+      </svg>`;
+    desc = `<b>絶縁体：</b>半満帯が存在せず、満席の<b>充満帯のすぐ上に広い禁制帯</b>があるため、通常の電界や室温の熱エネルギーでは電子を上の空帯へ励起できず、電流がほとんど流れません。`;
+  }
+
+  host.innerHTML = `
+    <div class="lab-svg-wrap">${svg}</div>
+    <div class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs sm:text-sm leading-relaxed">${desc}</div>
+  `;
+  renderMath(host);
+}
+
+function setLabFermiMode(mode) {
+  appState.labFermiMode = mode;
+  ['intrinsic', 'ntype', 'ptype'].forEach(m => {
+    document.getElementById(`labFermi-${m}`)?.classList.toggle('active', m === mode);
+  });
+  updateFermiLab();
+}
+
+function updateFermiLab() {
+  const host = document.getElementById('lab-fermi-content');
+  if (!host) return;
+  const m = appState.labFermiMode;
+  const svg = makeFermiSingleSvg(m, false);
+  let desc = '';
+  if (m === 'intrinsic') {
+    desc = `<b>真性半導体（$n = p$）：</b><br>伝導帯の電子数 $n$ と価電子帯の正孔数 $p$ が等しいため、$E_C$ より上の赤い面積（電子占有確率 $f(E)$）と $E_V$ より下の青い面積（正孔占有確率 $1-f(E)$）が等しくなるように、<b>$E_f$ は禁制帯のほぼ中央</b>に位置します。`;
+  } else if (m === 'ntype') {
+    desc = `<b>n形半導体（$n \\gg p$）：</b><br>ドナからの電子が伝導帯に大量に存在するため、$E_C$ 付近での電子占有確率 $f(E)$（赤い面積）が大きくなるように、<b>$E_f$ は伝導帯の底 $E_C$ のすぐ近く</b>へ押し上がります。`;
+  } else {
+    desc = `<b>p形半導体（$n \\ll p$）：</b><br>アクセプタにより価電子帯に正孔が大量に存在するため、$E_V$ 付近での正孔占有確率 $1 - f(E)$（青い面積）が大きくなるように、<b>$E_f$ は価電子帯の頂上 $E_V$ のすぐ近く</b>へ下がります。`;
+  }
+  host.innerHTML = `
+    <div class="lab-svg-wrap">${svg}</div>
+    <div class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs sm:text-sm leading-relaxed">${desc}</div>
+  `;
+  renderMath(host);
+}
+
+function setLabPnBias(bias) {
+  appState.labPnBias = bias;
+  ['zero', 'forward', 'reverse'].forEach(b => {
+    document.getElementById(`labPn-${b}`)?.classList.toggle('active', b === bias);
+  });
+  updatePnLab();
+}
+
+function updateLabPnRatio(val) {
+  appState.labPnRatio = parseFloat(val) || 1.0;
+  const b = document.getElementById('labPnRatioBadge');
+  if (b) b.textContent = `${appState.labPnRatio.toFixed(2)}倍`;
+  updatePnLab();
+}
+
+function updatePnLab() {
+  const host = document.getElementById('lab-pn-content');
+  if (!host) return;
+  const bias = appState.labPnBias;
+  const ratio = appState.labPnRatio;
+  const vVal = bias === 'forward' ? 0.40 : bias === 'reverse' ? -0.45 : 0;
+  const lnPct = Math.round((ratio / (1 + ratio)) * 100);
+  const lpPct = 100 - lnPct;
+
+  const svg = makePnBandSvg({
+    bias,
+    vVal,
+    ratio,
+    phiD: 0.99,
+    eg: 1.12,
+    efnGap: 0.07,
+    efpGap: 0.06,
+    ldLabel: bias === 'zero' ? '空乏層 l_d (基準)' : bias === 'forward' ? '空乏層が狭くなる！' : '空乏層が広くなる！',
+    lnLabel: `l_n (${lnPct}%)`,
+    lpLabel: `l_p (${lpPct}%)`,
+    showNums: false,
+    symE: 'q'
+  });
+
+  const biasDesc = bias === 'zero'
+    ? '<b>ゼロバイアス（熱平衡）：</b>$E_f$ は一直線に揃い、障壁は $q\\phi_D$。拡散電流とドリフト電流が完全に釣り合い、正味の電流は $0$。'
+    : bias === 'forward'
+      ? '<b>順バイアス（p側＋）：</b>p側のバンドと $E_f$ が $qV$ 下がり、障壁が <b>$q(\\phi_D - V)$</b> へ低く、空乏層も<b>狭く</b>なる → 多数キャリヤの<b>拡散電流が急増</b>！'
+      : '<b>逆バイアス（p側−）：</b>p側のバンドと $E_f$ が $qV$ 上がり、障壁が <b>$q(\\phi_D + V)$</b> へ高く、空乏層も<b>広く</b>なる → 拡散電流は止まり、少数キャリヤの微小なドリフト電流（$-I_S$）のみ！';
+
+  host.innerHTML = `
+    <div class="lab-svg-wrap">${svg}</div>
+    <div class="p-3 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs sm:text-sm leading-relaxed space-y-1">
+      <div>${biasDesc}</div>
+      <div class="text-xs text-sub">
+        <b>$N_D l_n = N_A l_p$ の確認：</b>現在 $N_A / N_D = ${ratio.toFixed(2)}$ なので、空乏層幅の比は $l_n : l_p = ${lnPct}\\% : ${lpPct}\\%$（<b>不純物が薄い側ほど空乏層が広い！</b>）。
+      </div>
+    </div>
+  `;
+  renderMath(host);
+}
+
+function drawDiodeIvCanvas(canvasId, vMark, tempK) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width;
+  const H = rect.height;
+  const pad = { top: 18, right: 20, bottom: 28, left: 42 };
+  const pw = W - pad.left - pad.right;
+  const ph = H - pad.top - pad.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const vMin = -0.55;
+  const vMax = 0.68;
+  const iMin = -4.0;
+  const iMax = 24.0;
+  const xMap = v => pad.left + ((v - vMin) / (vMax - vMin)) * pw;
+  const yMap = cur => pad.top + ((iMax - cur) / (iMax - iMin)) * ph;
+
+  // Grid
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1;
+  [-0.4, -0.2, 0.2, 0.4, 0.6].forEach(v => {
+    const x = xMap(v);
+    ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, H - pad.bottom); ctx.stroke();
+  });
+  [0, 5, 10, 15, 20].forEach(cur => {
+    const y = yMap(cur);
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+  });
+
+  // Axes
+  const x0 = xMap(0);
+  const y0 = yMap(0);
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x0, pad.top); ctx.lineTo(x0, H - pad.bottom); ctx.stroke();
+
+  // Compute scaled Is (illustrative scale so reverse saturation -Is and exponential knee are both visible)
+  const vt = (tempK / 300) * 0.02585; // thermal voltage kT/q
+  const tempFactor = Math.pow(2, (tempK - 300) / 30); // Is grows with T
+  // Use n=5 visual thermal scaling for clear textbook knee around 0.4-0.6V while keeping exact shape
+  const IsVis = 0.6 * tempFactor;
+  const evalI = v => IsVis * (Math.exp(v / (vt * 6.2)) - 1);
+
+  // Reverse saturation guide line -Is
+  const ySat = yMap(-IsVis);
+  ctx.save();
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = '#DC2626';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(pad.left, ySat); ctx.lineTo(x0, ySat); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#DC2626';
+  ctx.font = 'bold 10px Inter, sans-serif';
+  ctx.fillText('−I_S', pad.left + 4, Math.min(H - pad.bottom - 4, ySat + 12));
+
+  // Diode curve
+  ctx.strokeStyle = '#0F766E';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  let started = false;
+  for (let i = 0; i <= 260; i++) {
+    const v = vMin + (i / 260) * (vMax - vMin);
+    const cur = evalI(v);
+    if (cur > iMax + 2) continue;
+    const x = xMap(v);
+    const y = yMap(cur);
+    if (!started) { ctx.moveTo(x, y); started = true; }
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Operating point marker
+  const curMark = evalI(vMark);
+  const clampedCur = Math.min(iMax, Math.max(iMin, curMark));
+  const mx = xMap(vMark);
+  const my = yMap(clampedCur);
+  ctx.fillStyle = '#EA580C';
+  ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = '#475569';
+  ctx.font = '10.5px JetBrains Mono, monospace';
+  ctx.fillText('v [V]', W - 40, y0 - 6);
+  ctx.fillText('I', x0 + 6, pad.top + 10);
+  ctx.fillText('逆バイアス', pad.left + 8, pad.top + 14);
+  ctx.fillText('順バイアス', x0 + 18, pad.top + 14);
+  ctx.fillText('0', x0 - 10, y0 + 13);
+
+  return { curMark, IsVis };
+}
+
+function updateLabIv(rawV) {
+  appState.labIvV = parseFloat(rawV) || 0;
+  const badge = document.getElementById('labIvBadge');
+  if (badge) badge.textContent = `${appState.labIvV >= 0 ? '+' : ''}${appState.labIvV.toFixed(2)} V`;
+  const res = drawDiodeIvCanvas('labIvCanvas', appState.labIvV, 300);
+  const ro = document.getElementById('lab-iv-readout');
+  if (!ro || !res) return;
+  const v = appState.labIvV;
+  let stateMsg = '';
+  if (Math.abs(v) < 0.02) {
+    stateMsg = `<b>ゼロバイアス（$v = 0\\,\\mathrm{V}$）：</b>$\\exp(0) - 1 = 0$ なので全電流 $I = 0$（拡散電流とドリフト電流が完全につり合い）。`;
+  } else if (v > 0) {
+    stateMsg = `<b>順バイアス（$v = +${v.toFixed(2)}\\,\\mathrm{V}$）：</b>$\\exp\\!\\left(\\frac{qv}{kT}\\right)$ が指数関数的に急増するため、障壁を越える<b>拡散電流</b>が支配的となり大電流が流れます！`;
+  } else {
+    stateMsg = `<b>逆バイアス（$v = ${v.toFixed(2)}\\,\\mathrm{V}$）：</b>$\\exp\\!\\left(\\frac{qv}{kT}\\right) \\to 0$ になるため拡散電流はほぼ消滅し、極小のドリフト電流 <b>$I \\cong -I_S$（逆方向飽和電流）</b>で一定になります。`;
+  }
+  ro.innerHTML = `
+    <div class="font-bold accent-text mb-1">$I = I_S\\left\\{\\exp\\!\\left(\\dfrac{qv}{kT}\\right) - 1\\right\\}$</div>
+    <div>${stateMsg}</div>
+  `;
+  renderMath(ro);
+}
+
+const CONCEPT_CHIP_LABELS = {
+  ec_h2_band: '① $\\mathrm{H}_2$ とバンド形成',
+  ec_conductor_insulator: '② 導体・半導体・絶縁体',
+  ec_hole_doping: '③ 正孔・ドーピング・水素模型',
+  ec_fermi_level: '④ フェルミ準位と $f(E)$',
+  ec_conduction: '⑤ 電気伝導 $I, R, \\sigma$',
+  ec_pn_junction: '⑥ pn接合・空乏層幅',
+  ec_diode_iv: '⑦ ダイオード $I$-$V$・容量'
+};
+
+function renderConceptsTab() {
+  const container = document.getElementById('conceptsContainer');
+  const chips = document.getElementById('conceptJumpChips');
+  if (!container) return;
+
+  if (chips) {
+    chips.innerHTML = CONCEPTS_DATA.map(c => `
+      <button onclick="scrollToConceptCard('${c.id}')" class="btn text-xs py-1 px-2.5">
+        ${CONCEPT_CHIP_LABELS[c.id] || c.title}
+      </button>
+    `).join('');
+    renderMath(chips);
+  }
+
+  container.innerHTML = CONCEPTS_DATA.map(c => `
+    <article id="concept-card-${c.id}" class="card p-5 space-y-4">
+      <div class="border-b border-[var(--border-subtle)] pb-3 space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge">${c.badge}</span>
+        </div>
+        <h3 class="text-base font-bold leading-snug">${c.title}</h3>
+        <div class="p-2.5 rounded-lg bg-[var(--bg-accent-soft)] text-xs sm:text-sm font-semibold accent-text">
+          ❓ 疑問：${c.question}
+        </div>
+      </div>
+
+      ${c.interactiveType ? renderInteractiveLabShell(c.interactiveType) : ''}
+
+      <div class="space-y-2.5">
+        ${c.steps.map(st => `
+          <div class="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] space-y-1">
+            <div class="text-xs sm:text-sm font-bold accent-text">▸ ${st.heading}</div>
+            <p class="text-xs sm:text-sm text-sub leading-relaxed">${st.body}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      ${c.misconception ? `
+        <div class="misconception-box">
+          ⚠️ <b>よくある誤解と正しい理解：</b><br>${c.misconception}
+        </div>
+      ` : ''}
+    </article>
+  `).join('');
+
+  renderMath(container);
+  if (document.getElementById('lab-band-content')) updateBandLab();
+  if (document.getElementById('lab-fermi-content')) updateFermiLab();
+  if (document.getElementById('lab-pn-content')) updatePnLab();
+  if (document.getElementById('labIvCanvas')) updateLabIv(appState.labIvV);
+}
+
+// ==================== Formula Sheet Tab ====================
+function scrollToFormulaCard(id) {
+  const el = document.getElementById(`formula-card-${id}`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.add('pulse-highlight');
+  setTimeout(() => el.classList.remove('pulse-highlight'), 1400);
+}
+
+function renderFormulasTab() {
+  const container = document.getElementById('formulasContainer');
+  const chips = document.getElementById('formulaCategoryChips');
+  if (!container) return;
+
+  if (chips) {
+    chips.innerHTML = FORMULAS_DATA.map(sec => `
+      <button onclick="scrollToFormulaCard('${sec.id}')" class="btn text-xs py-1 px-2.5">
+        ${sec.category}：${sec.title.split('（')[0]}
+      </button>
+    `).join('');
+    renderMath(chips);
+  }
+
+  container.innerHTML = FORMULAS_DATA.map(sec => `
+    <article id="formula-card-${sec.id}" class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge">${sec.category}</span>
+            <span class="badge-tag">${sec.badge}</span>
+          </div>
+          <h3 class="text-base font-bold mt-1.5">${sec.title}</h3>
+        </div>
+        <span class="text-xs text-muted">${sec.source}</span>
+      </div>
+
+      <div class="space-y-4">
+        ${sec.items.map(it => `
+          <div class="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] space-y-2">
+            <div class="font-bold text-sm accent-text">▸ ${it.name}</div>
+            ${it.formula ? `<div class="formula-math-box bg-[var(--bg-surface)]">$$${it.formula}$$</div>` : ''}
+            ${it.formula2 ? `<div class="formula-math-box bg-[var(--bg-surface)]">$$${it.formula2}$$</div>` : ''}
+            ${it.formula3 ? `<div class="formula-math-box bg-[var(--bg-surface)]">$$${it.formula3}$$</div>` : ''}
+            <p class="text-sm text-sub leading-relaxed">${it.desc}</p>
+            ${it.tip ? `<div class="tip-box">💡 <b>試験ポイント：</b>${it.tip}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `).join('');
+
+  renderMath(container);
+}
+
+// ==================== Flashcards & Red Sheet ====================
+function matchFcScope(card, scope) {
+  if (scope === 'all') return true;
+  if (scope === 'band') return card.cat.startsWith('3.4') || card.cat.startsWith('3.5') || card.cat.startsWith('演習(1)');
+  if (scope === 'cond') return card.cat.startsWith('3.6');
+  if (scope === 'pn') return card.cat.startsWith('4.1') || card.cat.startsWith('4.2');
+  return true;
+}
+
+function getFilteredFlashcards() {
+  const onlyUn = document.getElementById('fcOnlyUnmastered')?.checked || false;
+  const byId = Object.fromEntries(FLASHCARDS_DATA.map(c => [c.id, c]));
+  return appState.fcOrder
+    .map(id => byId[id])
+    .filter(c => {
+      if (!c) return false;
+      if (!matchFcScope(c, appState.fcScope)) return false;
+      if (onlyUn && appState.masteredMap[c.id]) return false;
+      return true;
+    });
+}
+
+function setFlashcardScope(scope) {
+  appState.fcScope = scope;
+  appState.fcDeckIndex = 0;
+  appState.fcDeckFlipped = false;
+  ['all', 'band', 'cond', 'pn'].forEach(s => {
+    document.getElementById(`fcScope-${s}`)?.classList.toggle('active', s === scope);
+  });
+  renderFlashcards();
+}
+
+function setFlashcardMode(mode) {
+  appState.fcMode = mode;
+  appState.fcDeckIndex = 0;
+  appState.fcDeckFlipped = false;
+  ['sheet', 'deck'].forEach(m => {
+    document.getElementById(`fcMode-${m}`)?.classList.toggle('active', m === mode);
+  });
+  renderFlashcards();
+}
+
+function shuffleFlashcards() {
+  const arr = [...appState.fcOrder];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  appState.fcOrder = arr;
+  appState.fcDeckIndex = 0;
+  appState.fcDeckFlipped = false;
+  renderFlashcards();
+  showToast('カードをシャッフルしました');
+}
+
+function revealAllFlashcards(show) {
+  FLASHCARDS_DATA.forEach(c => { appState.fcRevealed[c.id] = show; });
+  appState.fcDeckFlipped = show;
+  renderFlashcards();
+}
+
+function toggleFlashcardReveal(id) {
+  appState.fcRevealed[id] = !appState.fcRevealed[id];
+  renderFlashcards();
+}
+
+function toggleFlashcardMastered(id) {
+  appState.masteredMap[id] = !appState.masteredMap[id];
+  saveMastered();
+  updateGlobalProgress();
+  renderFlashcards();
+}
+
+function stepDeck(delta) {
+  const list = getFilteredFlashcards();
+  if (!list.length) return;
+  appState.fcDeckIndex = (appState.fcDeckIndex + delta + list.length) % list.length;
+  appState.fcDeckFlipped = false;
+  renderFlashcards();
+}
+
+function renderFlashcards() {
+  const container = document.getElementById('flashcardsContainer');
+  if (!container) return;
+  const list = getFilteredFlashcards();
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card p-8 text-center text-sm text-muted">表示できるカードがありません（すべて習得済みです！🎉）</div>`;
+    return;
+  }
+
+  if (appState.fcMode === 'deck') {
+    if (appState.fcDeckIndex >= list.length) appState.fcDeckIndex = 0;
+    const c = list[appState.fcDeckIndex];
+    const mastered = !!appState.masteredMap[c.id];
+    container.innerHTML = `
+      <div class="card p-6 space-y-5 ${mastered ? 'card-mastered' : ''}">
+        <div class="flex items-center justify-between text-xs">
+          <span class="badge">${c.cat}</span>
+          <span class="mono font-bold text-sub">${appState.fcDeckIndex + 1} / ${list.length}</span>
+        </div>
+        <div class="prompt-box text-base font-bold leading-relaxed">${c.q}</div>
+        <div class="red-sheet-ans ${appState.fcDeckFlipped ? 'revealed' : 'masked'}" onclick="appState.fcDeckFlipped = !appState.fcDeckFlipped; renderFlashcards();">
+          <div>${c.a}</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
+          <div class="flex gap-2">
+            <button onclick="stepDeck(-1)" class="btn text-xs">← 前へ</button>
+            <button onclick="stepDeck(1)" class="btn btn-primary text-xs">次へ →</button>
+          </div>
+          <button onclick="toggleFlashcardMastered('${c.id}')" class="btn ${mastered ? 'btn-ok' : ''} text-xs">
+            ${mastered ? '✅ 暗記済み' : '⬜ 暗記済みにする'}
+          </button>
+        </div>
+      </div>
+    `;
+    renderMath(container);
+    return;
+  }
+
+  container.innerHTML = list.map((c, idx) => {
+    const rev = !!appState.fcRevealed[c.id];
+    const mastered = !!appState.masteredMap[c.id];
+    return `
+      <div class="card p-4 space-y-2.5 ${mastered ? 'card-mastered' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="mono text-xs text-muted font-bold">#${idx + 1}</span>
+            <span class="badge">${c.cat}</span>
+          </div>
+          <button onclick="toggleFlashcardMastered('${c.id}')" class="btn ${mastered ? 'btn-ok' : ''} py-1 px-2.5 text-[11px]">
+            ${mastered ? '✅ 暗記済' : '⬜ 未暗記'}
+          </button>
+        </div>
+        <div class="text-sm font-bold leading-relaxed">${c.q}</div>
+        <div class="red-sheet-ans ${rev ? 'revealed' : 'masked'}" onclick="toggleFlashcardReveal('${c.id}')">
+          <div>${c.a}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  renderMath(container);
+}
+
+// ==================== Problem Cards (Exercises & Past Exams) ====================
+function selectChoice(probId, idx) {
+  appState.selectedChoice[probId] = idx;
+  appState.revealedMap[probId] = true;
+  rerenderActiveList();
+}
+
+function toggleReveal(probId) {
+  appState.revealedMap[probId] = !appState.revealedMap[probId];
+  rerenderActiveList();
+}
+
+function toggleMastered(probId) {
+  appState.masteredMap[probId] = !appState.masteredMap[probId];
+  saveMastered();
+  updateGlobalProgress();
+  rerenderActiveList();
+}
+
+function hideAllAnswers() {
+  appState.revealedMap = {};
+  appState.selectedChoice = {};
+  appState.fcRevealed = {};
+  appState.fcDeckFlipped = false;
+  rerenderActiveList();
+  renderFlashcards();
+  showToast('全ての解答を閉じました');
+}
+
+function renderProblemCard(p) {
+  const isRevealed = !!appState.revealedMap[p.id];
+  const isMastered = !!appState.masteredMap[p.id];
+  const sel = appState.selectedChoice[p.id];
+
+  let choicesHtml = '';
+  if (p.choices && p.choices.length) {
+    choicesHtml = `
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold text-muted">▼ 自己チェック（クリックで即判定＆解説展開）</div>
+        <div class="grid grid-cols-1 gap-2">
+          ${p.choices.map((ch, idx) => {
+            let cls = 'choice-btn';
+            let mark = '';
+            if (sel !== undefined) {
+              if (idx === p.correctIndex) { cls += ' choice-ok'; mark = '⭕ 正解'; }
+              else if (idx === sel) { cls += ' choice-ng'; mark = '❌'; }
+            }
+            return `
+              <button onclick="selectChoice('${p.id}', ${idx})" class="${cls}">
+                <span><b class="mono mr-1.5">${['A', 'B', 'C', 'D'][idx]}.</b> ${ch}</span>
+                <span class="text-xs shrink-0">${mark}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="card p-5 space-y-3.5 ${isMastered ? 'card-mastered' : ''}">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge">${p.badge}</span>
+            <span class="text-xs text-muted">${p.source}</span>
+          </div>
+          <h3 class="text-base font-bold leading-snug">${p.title}</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${p.conceptId ? `<button onclick="jumpToConcept('${p.conceptId}')" class="btn text-xs py-1 px-2.5">💡 なぜ？</button>` : ''}
+          ${p.formulaId ? `<button onclick="openFormulaDrawer('${p.formulaId}')" class="btn text-xs py-1 px-2.5">📖 公式</button>` : ''}
+          <button onclick="toggleMastered('${p.id}')" class="btn ${isMastered ? 'btn-ok' : ''} text-xs py-1 px-2.5">
+            ${isMastered ? '✅ 習得済' : '⬜ 習得にする'}
+          </button>
+        </div>
+      </div>
+
+      <div class="prompt-box leading-relaxed">${p.prompt}</div>
+
+      ${choicesHtml}
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleReveal('${p.id}')" class="btn ${isRevealed ? '' : 'btn-primary'} text-xs">
+          ${isRevealed ? '▲ 解答・途中式を隠す' : '▼ 解答・途中式・バンド図を表示'}
+        </button>
+      </div>
+
+      ${isRevealed ? `
+        <div class="space-y-2.5 pt-1">
+          <div class="ans-box">
+            <div class="text-xs font-bold mb-1" style="color: var(--ok-fg);">【模範解答】</div>
+            <div>${p.answer}</div>
+          </div>
+          ${p.steps ? `
+            <div class="step-box leading-relaxed">
+              <div class="text-xs font-bold accent-text mb-1">【途中の計算過程・記述の組み立て】</div>
+              <div>${p.steps}</div>
+            </div>
+          ` : ''}
+          ${p.svgDiagram ? renderSolutionSvg(p.svgDiagram) : ''}
+          ${p.tip ? `<div class="tip-box">💡 <b>減点防止・試験のコツ：</b>${p.tip}</div>` : ''}
+        </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+function renderProblemList(tabKey) {
+  if (tabKey === 'exercises') {
+    const container = document.getElementById('exercisesProblemsContainer');
+    if (!container) return;
+    const onlyUn = document.getElementById('filterExercisesUnmastered')?.checked || false;
+    const list = EXERCISES_PROBLEMS.filter(p => !onlyUn || !appState.masteredMap[p.id]);
+    container.innerHTML = list.length
+      ? list.map(renderProblemCard).join('')
+      : `<div class="card p-8 text-center text-sm text-muted">演習問題(1)〜(3)はすべて習得済みです！🎉</div>`;
+    renderMath(container);
+    return;
+  }
+
+  if (tabKey === 'pastexams') {
+    const container = document.getElementById('pastexamsProblemsContainer');
+    if (!container) return;
+    const list = PAST_EXAMS[appState.activeExamYear] || [];
+    container.innerHTML = list.map(renderProblemCard).join('');
+    renderMath(container);
+  }
+}
+
+function rerenderActiveList() {
+  if (appState.searchQuery) {
+    renderGlobalSearch(appState.searchQuery);
+    return;
+  }
+  if (appState.activeTab === 'exercises' || appState.activeTab === 'pastexams') {
+    renderProblemList(appState.activeTab);
+  }
+}
+
+function switchExamYear(year) {
+  appState.activeExamYear = year;
+  ['2025', '2024', '2023'].forEach(y => {
+    document.getElementById(`btnYear${y}`)?.classList.toggle('active', y === year);
+  });
+  renderProblemList('pastexams');
+}
+
+// ==================== Exam Timer ====================
+function updateTimerDisplay() {
+  const el = document.getElementById('examTimerDisplay');
+  if (!el) return;
+  const m = Math.floor(appState.timerSeconds / 60);
+  const s = appState.timerSeconds % 60;
+  el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function toggleExamTimer() {
+  const btn = document.getElementById('btnTimerToggle');
+  if (appState.timerRunning) {
+    clearInterval(appState.timerId);
+    appState.timerRunning = false;
+    if (btn) btn.textContent = '再開';
+  } else {
+    appState.timerRunning = true;
+    if (btn) btn.textContent = '一時停止';
+    appState.timerId = setInterval(() => {
+      if (appState.timerSeconds > 0) {
+        appState.timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(appState.timerId);
+        appState.timerRunning = false;
+        if (btn) btn.textContent = '終了';
+        showToast('⏰ 60分経過しました！解答を確認しましょう');
+      }
+    }, 1000);
+  }
+}
+
+function resetExamTimer() {
+  clearInterval(appState.timerId);
+  appState.timerRunning = false;
+  appState.timerSeconds = 3600;
+  updateTimerDisplay();
+  const btn = document.getElementById('btnTimerToggle');
+  if (btn) btn.textContent = '開始';
+}
+
+// ==================== Simulator Tab ====================
+function setSimTab(tab) {
+  appState.simTab = tab;
+  document.getElementById('simTab-pn')?.classList.toggle('active', tab === 'pn');
+  document.getElementById('simTab-iv')?.classList.toggle('active', tab === 'iv');
+  document.getElementById('simPanel-pn')?.classList.toggle('hidden', tab !== 'pn');
+  document.getElementById('simPanel-iv')?.classList.toggle('hidden', tab !== 'iv');
+  if (tab === 'pn') updatePnSimulator();
+  else updateIvSimulator();
+}
+
+function updatePnSimulator() {
+  const vEl = document.getElementById('simPnV');
+  const rEl = document.getElementById('simPnRatio');
+  if (!vEl || !rEl) return;
+  const v = parseFloat(vEl.value) || 0;
+  const ratio = parseFloat(rEl.value) || 1;
+
+  document.getElementById('simPnVVal').textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)} V`;
+  document.getElementById('simPnRatioVal').textContent = `${ratio.toFixed(2)} 倍`;
+
+  const phiD = 0.99;
+  const ld0 = 2.0; // μm at v=0
+  const ld = ld0 * Math.sqrt(Math.max(0.2, (phiD - v) / phiD));
+  const ln = ld * (ratio / (1 + ratio));
+  const lp = ld - ln;
+  const barrier = phiD - v;
+  const eField = (barrier / (ld * 1e-6)) / 1e5; // in 10^5 V/m
+
+  const bias = Math.abs(v) < 0.01 ? 'zero' : v > 0 ? 'forward' : 'reverse';
+  const ro = document.getElementById('simPnReadout');
+  if (ro) {
+    const modeTxt = bias === 'zero' ? 'ゼロバイアス' : bias === 'forward' ? '順バイアス（障壁低下・空乏層縮小）' : '逆バイアス（障壁増大・空乏層拡大）';
+    ro.innerHTML = `
+      <div class="font-bold accent-text">${modeTxt}</div>
+      <div class="mono mt-1">
+        障壁 $q(\\phi_D - v) = ${barrier.toFixed(2)}\\,\\mathrm{eV}$ ／ 空乏層 $l_d = ${ld.toFixed(2)}\\,\\mu\\mathrm{m}$
+        （$l_n = ${ln.toFixed(2)}\\,\\mu\\mathrm{m}$, $l_p = ${lp.toFixed(2)}\\,\\mu\\mathrm{m}$）<br>
+        平均内部電界 $E = ${eField.toFixed(2)}\\times 10^5\\,\\mathrm{V/m}$
+      </div>
+    `;
+    renderMath(ro);
+  }
+  const wrap = document.getElementById('simPnSvgWrap');
+  if (wrap) {
+    wrap.innerHTML = makePnBandSvg({
+      bias,
+      vVal: v,
+      ratio,
+      phiD,
+      eg: 1.12,
+      efnGap: 0.07,
+      efpGap: 0.06,
+      ldLabel: `l_d = ${ld.toFixed(2)} μm`,
+      lnLabel: `l_n=${ln.toFixed(2)}μm`,
+      lpLabel: `l_p=${lp.toFixed(2)}μm`,
+      showNums: false,
+      symE: 'q'
+    });
+  }
+}
+
+function updateIvSimulator() {
+  const vEl = document.getElementById('simIvV');
+  const tEl = document.getElementById('simIvT');
+  if (!vEl || !tEl) return;
+  const v = parseFloat(vEl.value) || 0;
+  const T = parseFloat(tEl.value) || 300;
+  document.getElementById('simIvVVal').textContent = `${v >= 0 ? '+' : ''}${v.toFixed(2)} V`;
+  document.getElementById('simIvTVal').textContent = `${T} K`;
+
+  drawDiodeIvCanvas('simIvCanvas', v, T);
+  const ro = document.getElementById('simIvReadout');
+  if (ro) {
+    const kTq = (1.380649e-23 * T / 1.602176634e-19) * 1000; // mV
+    ro.innerHTML = `
+      <div>熱電圧 $kT/q \\cong \\mathbf{${kTq.toFixed(1)}\\,\\mathrm{mV}}$（$T = ${T}\\,\\mathrm{K}$）</div>
+      <div class="text-sub mt-1">
+        温度 $T$ を上げると真性キャリヤ（少数キャリヤ）が増えて<b>逆方向飽和電流 $I_S$ が増大</b>するため、順方向・逆方向ともに電流の大きさが大きくなります（第6回スライド p.10）。
+      </div>
+    `;
+    renderMath(ro);
+  }
+}
+
+// ==================== Numerical Calculation Drill (6 Types) ====================
+let currentDrill = null;
+
+function setDrillType(type) {
+  appState.drillType = type;
+  ['hydrogen', 'mobility', 'phid', 'efield', 'depletion', 'cond'].forEach(t => {
+    const btn = document.getElementById(`drillBtn-${t}`);
+    if (btn) btn.classList.toggle('btn-primary', t === type);
+  });
+  generateRandomDrill();
+}
+
+function randChoice(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generateRandomDrill() {
+  appState.currentDrillRevealed = false;
+  appState.currentDrillChecked = null;
+  const t = appState.drillType;
+
+  if (t === 'hydrogen') {
+    const cases = [
+      { mat: 'Si（ドナ）', eps: 11.8, mRatio: 0.19, sym: 'E_D', mSym: 'm_e^*' },
+      { mat: 'Si（アクセプタ）', eps: 11.8, mRatio: 0.50, sym: 'E_A', mSym: 'm_h^*' },
+      { mat: 'GaAs（ドナ）', eps: 12.9, mRatio: 0.068, sym: 'E_D', mSym: 'm_e^*' },
+      { mat: 'GaAs（アクセプタ）', eps: 12.9, mRatio: 0.50, sym: 'E_A', mSym: 'm_h^*' },
+      { mat: 'Ge（ドナ）', eps: 16.0, mRatio: 0.12, sym: 'E_D', mSym: 'm_e^*' }
+    ];
+    const c = randChoice(cases);
+    const ans = (c.mRatio / (c.eps * c.eps)) * 13.6;
+    const ansRounded = parseFloat(ans.toPrecision(2));
+    currentDrill = {
+      prompt: `水素原子模型を用いて <b>${c.mat}</b> のイオン化エネルギー $${c.sym}$ を求めよ。<br>（$${c.mSym} = ${c.mRatio}m_0$、比誘電率 $\\varepsilon_S = ${c.eps}$、水素基底状態 $13.6\\,\\mathrm{eV}$）`,
+      unit: 'eV',
+      expected: ans,
+      tol: Math.max(0.002, ans * 0.06),
+      answerText: `$${c.sym} = \\left(\\dfrac{1}{${c.eps}}\\right)^2 \\times ${c.mRatio} \\times 13.6 \\cong \\mathbf{${ansRounded}\\,\\mathrm{eV}}$（詳細値：$${ans.toFixed(4)}\\,\\mathrm{eV}$）`
+    };
+  } else if (t === 'mobility') {
+    const eCoeff = randChoice([2, 3, 4, 5]);
+    const ePow = randChoice([2, 3]);
+    const mu = randChoice([0.05, 0.08, 0.12, 0.15, 0.20, 0.25]);
+    const E = eCoeff * Math.pow(10, ePow);
+    const v = parseFloat((mu * E).toFixed(2));
+    currentDrill = {
+      prompt: `半導体に $E = ${eCoeff}\\times 10^{${ePow}}\\,\\mathrm{V/m}$ の電界を加えたところ、キャリヤの速度が $v = ${v}\\,\\mathrm{m/s}$ となった。移動度 $\\mu$ を求めよ。`,
+      unit: 'm²/(V·s)',
+      expected: mu,
+      tol: 0.005,
+      answerText: `$\\mu = \\dfrac{v}{E} = \\dfrac{${v}}{${eCoeff}\\times 10^{${ePow}}} = \\mathbf{${mu}\\,\\mathrm{m^2/(V\\cdot s)}}$`
+    };
+  } else if (t === 'phid') {
+    const eg = randChoice([1.12, 1.12, 1.12, 1.43, 0.66]);
+    const efp = randChoice([0.04, 0.05, 0.06, 0.08, 0.10]);
+    const efn = randChoice([0.05, 0.06, 0.07, 0.09, 0.11]);
+    const phiD = parseFloat((eg - efp - efn).toFixed(2));
+    currentDrill = {
+      prompt: `ある pn 接合で、禁制帯幅 $E_g = ${eg}\\,\\mathrm{eV}$、$E_{\\mathrm{fp}} - E_V = ${efp}\\,\\mathrm{eV}$、$E_C - E_{\\mathrm{fn}} = ${efn}\\,\\mathrm{eV}$ であった。拡散電位 $\\phi_D$ を求めよ。`,
+      unit: 'V',
+      expected: phiD,
+      tol: 0.015,
+      answerText: `$q\\phi_D = ${eg} - ${efp} - ${efn} = ${phiD.toFixed(2)}\\,\\mathrm{eV} \\implies \\phi_D = \\mathbf{${phiD.toFixed(2)}\\,\\mathrm{V}}$`
+    };
+  } else if (t === 'efield') {
+    const phiD = randChoice([0.80, 0.90, 0.96, 0.99, 1.00, 1.05]);
+    const ld = randChoice([0.5, 0.8, 1.0, 2.0, 2.5]);
+    const eIn1e5 = parseFloat(((phiD / (ld * 1e-6)) / 1e5).toFixed(2));
+    currentDrill = {
+      prompt: `拡散電位 $\\phi_D = ${phiD.toFixed(2)}\\,\\mathrm{V}$、空乏層幅 $l_d = ${ld}\\,\\mu\\mathrm{m}$ の pn 接合における平均の内部電界 $E$ を求めよ。<br><span class="text-xs text-sub">※ $\\times 10^5\\,\\mathrm{V/m}$ の係数部分を入力してください（例：$1.2\\times 10^6\\,\\mathrm{V/m}$ なら <b>12</b> と入力）。</span>`,
+      unit: '×10⁵ V/m',
+      expected: eIn1e5,
+      tol: Math.max(0.15, eIn1e5 * 0.03),
+      answerText: `$E = \\dfrac{${phiD.toFixed(2)}}{${ld}\\times 10^{-6}} = \\mathbf{${eIn1e5}\\times 10^5\\,\\mathrm{V/m}}$`
+    };
+  } else if (t === 'depletion') {
+    const askN = Math.random() < 0.5;
+    const ratio = randChoice([2, 3, 4, 5]); // NA / ND
+    const nd = randChoice([1.0, 2.0, 4.0, 5.0]);
+    const na = parseFloat((nd * ratio).toFixed(1));
+    const ld = randChoice([1.0, 1.2, 1.5, 2.0, 2.5, 3.0]);
+    const lp = ld / (ratio + 1);
+    const ln = ld * ratio / (ratio + 1);
+    const ans = askN ? ln : lp;
+    const targetName = askN ? 'n形領域の空乏層幅 $l_n$' : 'p形領域の空乏層幅 $l_p$';
+    currentDrill = {
+      prompt: `空乏層幅 $l_d = ${ld}\\,\\mu\\mathrm{m}$ の pn 接合で、$N_A = ${na}\\times 10^{15}\\,\\mathrm{cm^{-3}}$、$N_D = ${nd}\\times 10^{15}\\,\\mathrm{cm^{-3}}$ のとき、<b>${targetName}</b> を求めよ。`,
+      unit: 'μm',
+      expected: ans,
+      tol: 0.02,
+      answerText: `$\\dfrac{l_n}{l_p} = \\dfrac{N_A}{N_D} = ${ratio} \\implies l_n = ${ratio}l_p$。$l_d = ${ratio + 1}l_p = ${ld}\\,\\mu\\mathrm{m}$ より $l_p = ${lp.toFixed(3)}\\,\\mu\\mathrm{m}$、$l_n = ${ln.toFixed(3)}\\,\\mu\\mathrm{m}$。よって答えは $\\mathbf{${parseFloat(ans.toFixed(3))}\\,\\mu\\mathrm{m}}$`
+    };
+  } else {
+    // Randomly ask either conductivity sigma = e*n*mu OR resistance R = l/(e*n*mu*S)
+    const askR = Math.random() < 0.5;
+    const nCoeff = randChoice([1, 2, 5]);
+    const mu = randChoice([0.1, 0.15, 0.2]);
+    // e = 1.6e-19, n = nCoeff * 1e22 => sigma = 1.6 * nCoeff * 1000 * mu [S/m]
+    const sigma = parseFloat((1.6 * nCoeff * 1000 * mu).toFixed(1));
+    if (!askR) {
+      currentDrill = {
+        prompt: `電子密度 $n = ${nCoeff}\\times 10^{22}\\,\\mathrm{m^{-3}}$、電子の移動度 $\\mu = ${mu}\\,\\mathrm{m^2/(V\\cdot s)}$ の n形半導体の<b>導電率 $\\sigma$</b> を求めよ（電気素量 $e = 1.6\\times 10^{-19}\\,\\mathrm{C}$）。`,
+        unit: 'S/m',
+        expected: sigma,
+        tol: Math.max(2, sigma * 0.03),
+        answerText: `$\\sigma = en\\mu = (1.6\\times 10^{-19}) \\times (${nCoeff}\\times 10^{22}) \\times ${mu} = \\mathbf{${sigma}\\,\\mathrm{S/m}}$`
+      };
+    } else {
+      const lenCm = randChoice([2, 4, 8]); // length l in cm = lenCm * 1e-2 m
+      const areaMm2 = randChoice([1, 2, 4]); // S in mm^2 = areaMm2 * 1e-6 m^2
+      const l = lenCm * 1e-2;
+      const S = areaMm2 * 1e-6;
+      const R = parseFloat((l / (sigma * S)).toFixed(2));
+      currentDrill = {
+        prompt: `導電率 $\\sigma = en\\mu = ${sigma}\\,\\mathrm{S/m}$、長さ $l = ${lenCm}\\,\\mathrm{cm} = ${lenCm}\\times 10^{-2}\\,\\mathrm{m}$、断面積 $S = ${areaMm2}\\,\\mathrm{mm^2} = ${areaMm2}\\times 10^{-6}\\,\\mathrm{m^2}$ の半導体バーの<b>抵抗 $R$</b> を求めよ。`,
+        unit: 'Ω',
+        expected: R,
+        tol: Math.max(0.5, R * 0.03),
+        answerText: `$R = \\dfrac{l}{\\sigma S} = \\dfrac{${lenCm}\\times 10^{-2}}{${sigma} \\times ${areaMm2}\\times 10^{-6}} \\cong \\mathbf{${R}\\,\\Omega}$`
+      };
+    }
+  }
+
+  renderDrillCard();
+}
+
+function checkDrillAnswer() {
+  if (!currentDrill) return;
+  const inp = document.getElementById('drillNumericInput');
+  if (!inp) return;
+  const val = parseFloat(inp.value.trim());
+  if (isNaN(val)) {
+    showToast('数値を入力してください');
+    return;
+  }
+  const ok = Math.abs(val - currentDrill.expected) <= currentDrill.tol;
+  appState.currentDrillChecked = ok;
+  appState.currentDrillRevealed = true;
+  if (ok) {
+    appState.drillStreak++;
+    showToast('⭕ 正解！素晴らしい！');
+  } else {
+    appState.drillStreak = 0;
+  }
+  const stEl = document.getElementById('drillStreak');
+  if (stEl) stEl.textContent = appState.drillStreak;
+  renderDrillCard(inp.value);
+}
+
+function renderDrillCard(prevVal) {
+  const card = document.getElementById('randomDrillCard');
+  if (!card || !currentDrill) return;
+  const checked = appState.currentDrillChecked;
+  let fb = '';
+  if (checked === true) {
+    fb = `<div class="ans-box text-xs">⭕ 正解！ ${currentDrill.answerText}</div>`;
+  } else if (checked === false) {
+    fb = `<div class="misconception-box text-xs">❌ 惜しい！正答：${currentDrill.answerText}</div>`;
+  } else if (appState.currentDrillRevealed) {
+    fb = `<div class="ans-box text-xs">【解答】${currentDrill.answerText}</div>`;
+  }
+
+  card.innerHTML = `
+    <div class="leading-relaxed">${currentDrill.prompt}</div>
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      <input
+        type="text"
+        inputmode="decimal"
+        id="drillNumericInput"
+        class="drill-input w-36 mono"
+        placeholder="数値を入力"
+        value="${prevVal || ''}"
+        onkeydown="if (event.key === 'Enter') checkDrillAnswer()"
+      >
+      <span class="mono text-xs font-bold text-sub">${currentDrill.unit}</span>
+      <button onclick="checkDrillAnswer()" class="btn btn-primary text-xs">判定</button>
+      <button onclick="appState.currentDrillRevealed = true; renderDrillCard();" class="btn text-xs">答えを見る</button>
+    </div>
+    ${fb}
+  `;
+  renderMath(card);
+}
+
+// ==================== Global Search ====================
+function onGlobalSearch(raw) {
+  const q = (raw || '').trim();
+  appState.searchQuery = q;
+  const i1 = document.getElementById('globalSearchInput');
+  const i2 = document.getElementById('mobileSearchInput');
+  if (i1 && i1.value !== raw) i1.value = raw;
+  if (i2 && i2.value !== raw) i2.value = raw;
+
+  const searchSec = document.getElementById('view-search');
+  const allViews = ['concepts', 'formulas', 'flashcards', 'exercises', 'pastexams', 'simulator'];
+
+  if (!q) {
+    searchSec?.classList.add('hidden');
+    allViews.forEach(v => document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== appState.activeTab));
+    return;
+  }
+
+  allViews.forEach(v => document.getElementById(`view-${v}`)?.classList.add('hidden'));
+  searchSec?.classList.remove('hidden');
+  renderGlobalSearch(q);
+}
+
+function clearGlobalSearch() {
+  onGlobalSearch('');
+}
+
+function renderGlobalSearch(q) {
+  const ql = q.toLowerCase();
+  const echo = document.getElementById('searchQueryEcho');
+  const cnt = document.getElementById('searchCountEcho');
+  const box = document.getElementById('searchResultsContainer');
+  if (!box) return;
+  if (echo) echo.textContent = q;
+
+  const hits = [];
+
+  CONCEPTS_DATA.forEach(c => {
+    const blob = (c.title + ' ' + c.question + ' ' + c.steps.map(s => s.heading + ' ' + s.body).join(' ')).toLowerCase();
+    if (blob.includes(ql)) {
+      hits.push(`
+        <div class="card p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge">💡 根本理解</span>
+            <button onclick="clearGlobalSearch(); jumpToConcept('${c.id}')" class="btn btn-primary text-xs py-1 px-2.5">この講義へ移動 →</button>
+          </div>
+          <div class="font-bold text-sm">${c.title}</div>
+          <div class="text-xs text-sub">${c.question}</div>
+        </div>
+      `);
+    }
+  });
+
+  FORMULAS_DATA.forEach(sec => {
+    const blob = (sec.title + ' ' + sec.category + ' ' + sec.items.map(i => i.name + ' ' + i.desc + ' ' + (i.tip || '')).join(' ')).toLowerCase();
+    if (blob.includes(ql)) {
+      hits.push(`
+        <div class="card p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge">📖 公式集：${sec.category}</span>
+            <button onclick="openFormulaDrawer('${sec.id}')" class="btn text-xs py-1 px-2.5">公式ドロワーで見る</button>
+          </div>
+          <div class="font-bold text-sm">${sec.title}</div>
+        </div>
+      `);
+    }
+  });
+
+  const allProbs = [
+    ...EXERCISES_PROBLEMS,
+    ...PAST_EXAMS['2025'],
+    ...PAST_EXAMS['2024'],
+    ...PAST_EXAMS['2023']
+  ];
+  allProbs.forEach(p => {
+    const blob = (p.title + ' ' + p.prompt + ' ' + p.answer + ' ' + (p.steps || '') + ' ' + (p.tip || '')).toLowerCase();
+    if (blob.includes(ql)) {
+      hits.push(renderProblemCard(p));
+    }
+  });
+
+  FLASHCARDS_DATA.forEach(c => {
+    const blob = (c.cat + ' ' + c.q + ' ' + c.a).toLowerCase();
+    if (blob.includes(ql)) {
+      hits.push(`
+        <div class="card p-4 space-y-1.5">
+          <span class="badge">🎴 一問一答：${c.cat}</span>
+          <div class="text-sm font-bold">${c.q}</div>
+          <div class="ans-box text-xs">${c.a}</div>
+        </div>
+      `);
+    }
+  });
+
+  if (cnt) cnt.textContent = hits.length;
+  box.innerHTML = hits.length
+    ? hits.join('')
+    : `<div class="card p-8 text-center text-sm text-muted">「${q}」に一致する項目は見つかりませんでした。</div>`;
+  renderMath(box);
+}
+
+// ==================== Navigation ====================
+function switchTab(tabKey) {
+  appState.activeTab = tabKey;
+  if (appState.searchQuery) {
+    appState.searchQuery = '';
+    const i1 = document.getElementById('globalSearchInput');
+    const i2 = document.getElementById('mobileSearchInput');
+    if (i1) i1.value = '';
+    if (i2) i2.value = '';
+    document.getElementById('view-search')?.classList.add('hidden');
+  }
+
+  const tabs = ['concepts', 'formulas', 'flashcards', 'exercises', 'pastexams', 'simulator'];
+  tabs.forEach(k => {
+    document.getElementById(`view-${k}`)?.classList.toggle('hidden', k !== tabKey);
+    document.getElementById(`nav-${k}`)?.classList.toggle('active', k === tabKey);
+  });
+
+  const pt = document.getElementById('pageTitle');
+  if (pt) pt.textContent = TAB_TITLES[tabKey] || '';
+
+  toggleMobileSidebar(false);
+
+  if (tabKey === 'concepts') renderConceptsTab();
+  else if (tabKey === 'formulas') renderFormulasTab();
+  else if (tabKey === 'flashcards') renderFlashcards();
+  else if (tabKey === 'exercises') renderProblemList('exercises');
+  else if (tabKey === 'pastexams') renderProblemList('pastexams');
+  else if (tabKey === 'simulator') {
+    if (appState.simTab === 'pn') updatePnSimulator();
+    else updateIvSimulator();
+    if (!currentDrill) generateRandomDrill();
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== Bootstrap ====================
+window.addEventListener('resize', () => {
+  if (appState.activeTab === 'concepts' && document.getElementById('labIvCanvas')) {
+    drawDiodeIvCanvas('labIvCanvas', appState.labIvV, 300);
+  }
+  if (appState.activeTab === 'simulator' && appState.simTab === 'iv') {
+    updateIvSimulator();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateThemeIcons();
+  updateGlobalProgress();
+  updateTimerDisplay();
+  renderConceptsTab();
+  renderFormulasTab();
+  renderFlashcards();
+  renderProblemList('exercises');
+  renderProblemList('pastexams');
+  generateRandomDrill();
+  renderMath(document.body);
+});
+
+  </script>
+</body>
+</html>
