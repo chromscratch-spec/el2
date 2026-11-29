@@ -1368,11 +1368,12 @@ const EXERCISES_PROBLEMS = [
     correctIndex: 0,
     answer: '$E_D = 0.019\\,\\mathrm{eV}$',
     steps: `
-      1. 水素原子の基底状態（$n=1$）のイオン化エネルギーは $|E_1| = \\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2} = 13.6\\,[\\mathrm{eV}]$。<br>
-      2. Si 結晶中のドナ電子は、真空の誘電率 $\\varepsilon_0 \\to \\varepsilon_S \\varepsilon_0$、電子質量 $m_0 \\to m_e^*$ に置き換えられるため、<br>
-      $$E_D = \\frac{m_e^* e^4}{8(\\varepsilon_S \\varepsilon_0)^2 h^2} = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_e^*}{m_0} \\times 13.6$$
-      3. 数値を代入（$\\varepsilon_S = 11.8$、$m_e^*/m_0 = 0.19$）：<br>
-      $$E_D = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.19 \\times 13.6 = \\frac{0.19 \\times 13.6}{139.24} \\cong 0.01856 \\cong \\mathbf{0.019\\,\\mathrm{eV}}$$
+      1. <b>水素原子の基底状態（$n=1$）のイオン化エネルギー：</b>$E_n = -\\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\dfrac{1}{n^2}$ の絶対値に $n=1$ を代入すると $|E_1| = \\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2} = 13.6\\,[\\mathrm{eV}]$。<br>
+      2. <b>なぜ $\\varepsilon_S^2$ で割り $m_e^*/m_0$ を掛けるのか（1行ずつの置換）：</b>Si 結晶中のドナ電子では、真空の誘電率 $\\varepsilon_0 \\to \\varepsilon_S \\varepsilon_0$、電子質量 $m_0 \\to m_e^*$ に置き換わるため、<br>
+      $$E_D = \\frac{m_e^* e^4}{8(\\varepsilon_S \\varepsilon_0)^2 h^2} = \\frac{1}{\\varepsilon_S^2}\\cdot\\frac{m_e^*}{m_0}\\cdot\\underbrace{\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}}_{13.6\\,\\mathrm{eV}} = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_e^*}{m_0} \\times 13.6$$
+      3. <b>数値代入と割り算の途中式</b>（$\\varepsilon_S = 11.8$、$m_e^*/m_0 = 0.19$）：<br>
+      $11.8^2 = 139.24$、$0.19 \\times 13.6 = 2.584$ より<br>
+      $$E_D = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.19 \\times 13.6 = \\frac{2.584}{139.24} = 0.018557\\dots \\cong \\mathbf{0.019\\,\\mathrm{eV}}$$
       <div class="mt-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
         <b>【補足・物理的意味】</b> Si の禁制帯幅 $E_g = 1.12\\,\\mathrm{eV}$ のわずか <b>2%弱</b> であり、室温の熱エネルギー $kT \\cong 0.026\\,\\mathrm{eV}$ と同程度以下なので、室温ではほぼすべてのドナ電子が伝導帯へ励起される。<br>
         （参考：ドナ電子の軌道半径 $r_D = \\varepsilon_S \\dfrac{m_0}{m_e^*} r_0 = 11.8 \\times \\dfrac{1}{0.19} \\times 0.522\\times 10^{-10} = 32.4\\times 10^{-10}\\,\\mathrm{m}$）
@@ -1441,11 +1442,11 @@ const EXERCISES_PROBLEMS = [
       $$I = envS = \\mathbf{en\\mu ES\\,[\\mathrm{A}]}$$
       <b>② 抵抗 $R$：</b><br>
       物質内の電界は一定なので $E = \\dfrac{V}{l}$。これを①に代入すると $I = en\\mu \\dfrac{V}{l} S$。<br>
-      したがってオームの法則より<br>
-      $$R = \\frac{V}{I} = \\mathbf{\\frac{l}{en\\mu S}\\,[\\Omega]}$$
+      オームの法則 $R = \\dfrac{V}{I}$ に代入して分母の $l$ を分子へ上げ、$V$ を約分すると：<br>
+      $$R = \\frac{V}{I} = \\frac{V}{en\\mu \\frac{V}{l} S} = \\frac{Vl}{en\\mu V S} = \\mathbf{\\frac{l}{en\\mu S}\\,[\\Omega]}$$
       <b>③ 導電率 $\\sigma$：</b><br>
-      抵抗率 $\\rho$・導電率 $\\sigma$ と抵抗 $R$ の関係は $R = \\rho\\dfrac{l}{S} = \\dfrac{l}{\\sigma S}$ なので、②と比較（または $\\sigma = \\dfrac{l}{RS}$）して<br>
-      $$\\sigma = \\frac{l}{RS} = \\mathbf{en\\mu\\,[\\mathrm{S/m}]}$$
+      抵抗の定義 $R = \\rho\\dfrac{l}{S} = \\dfrac{l}{\\sigma S}$ を $\\sigma$ について解くと $\\sigma = \\dfrac{l}{RS}$。ここに②の $R$ を代入して $l$ と $S$ を約分すると：<br>
+      $$\\sigma = \\frac{l}{RS} = \\frac{l}{\\frac{l}{en\\mu S}\\cdot S} = \\frac{l}{\\frac{l}{en\\mu}} = \\mathbf{en\\mu\\,[\\mathrm{S/m}]}$$
     `,
     svgDiagram: 'svg_conductor_block',
     tip: '2024年度(6)に一言一句同じ問題が出題されています！「$v$ を含まない式で表す」指示を見落とさず、必ず $v = \\mu E$ を代入すること。'
@@ -1472,17 +1473,18 @@ const EXERCISES_PROBLEMS = [
     correctIndex: 0,
     answer: '① $\\phi_D = 0.99\\,\\mathrm{V}$　② $E = 3.96\\times 10^5\\,\\mathrm{V/m}$　③ $l_p = 0.625\\,\\mu\\mathrm{m}$（参考：$l_n = 1.875\\,\\mu\\mathrm{m}$）　④ 下図参照',
     steps: `
-      <b>① 内蔵電位（拡散電位）$\\phi_D$：</b><br>
+      <b>① 内蔵電位（拡散電位）$\\phi_D$（なぜ引き算するのか）：</b><br>
+      障壁高さ $q\\phi_D$ は「接合前の n形と p形のフェルミ準位のエネルギー差（$E_{\\mathrm{fn}} - E_{\\mathrm{fp}}$）」。禁制帯全体の高さ $E_g = E_C - E_V$ から、上の隙間 $(E_C - E_{\\mathrm{fn}})$ と下の隙間 $(E_{\\mathrm{fp}} - E_V)$ を引けば残りが $q\\phi_D$ になる：<br>
       $$q\\phi_D = E_g - (E_{\\mathrm{fp}} - E_V) - (E_C - E_{\\mathrm{fn}}) = 1.12 - 0.06 - 0.07 = 0.99\\,\\mathrm{eV}$$
       電気素量 $q$ で割ると単位が $[\\mathrm{eV}] \\to [\\mathrm{V}]$ に変わるだけなので、$\\mathbf{\\phi_D = 0.99\\,\\mathrm{V}}$。<br><br>
-      <b>② 平均の内部電界 $E$：</b><br>
-      空乏層中の電界を平等電界（間隔 $l_d$ の平行平板コンデンサ）として扱い、$l_d = 2.5\\,\\mu\\mathrm{m} = 2.5\\times 10^{-6}\\,\\mathrm{m}$ に単位換算して：<br>
-      $$E = \\frac{\\phi_D}{l_d} = \\frac{0.99}{2.5\\times 10^{-6}} = 0.396\\times 10^6 = \\mathbf{3.96\\times 10^5\\,\\mathrm{V/m}}$$
-      <b>③ p形領域の空乏層幅 $l_p$：</b><br>
-      総電荷ゼロの条件 $N_D l_n = N_A l_p$ より、<br>
+      <b>② 平均の内部電界 $E$（$\\mu\\mathrm{m}$ 換算の途中式）：</b><br>
+      空乏層中の電界を平等電界（間隔 $l_d$ の平行平板コンデンサ）として扱い、$1\\,\\mu\\mathrm{m} = 10^{-6}\\,\\mathrm{m}$ より $l_d = 2.5\\,\\mu\\mathrm{m} = 2.5\\times 10^{-6}\\,\\mathrm{m}$：<br>
+      $$E = \\frac{\\phi_D}{l_d} = \\frac{0.99}{2.5\\times 10^{-6}} = \\frac{0.99}{2.5}\\times 10^6 = 0.396\\times 10^6 = \\mathbf{3.96\\times 10^5\\,\\mathrm{V/m}}$$
+      <b>③ p形領域の空乏層幅 $l_p$（連立方程式の途中式）：</b><br>
+      総電荷ゼロの条件 $N_D l_n = N_A l_p$ の両辺を $N_D l_p$ で割ると $\\dfrac{l_n}{l_p} = \\dfrac{N_A}{N_D}$：<br>
       $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{3\\times 10^{15}}{1\\times 10^{15}} = 3 \\implies l_n = 3l_p$$
-      $l_d = l_n + l_p = 3l_p + l_p = 4l_p = 2.5\\,\\mu\\mathrm{m}$ より、<br>
-      $$l_p = \\frac{2.5}{4} = \\mathbf{0.625\\,\\mu\\mathrm{m}} \\quad (l_n = 1.875\\,\\mu\\mathrm{m})$$
+      空乏層幅の合計 $l_d = l_n + l_p$ に代入すると $l_d = 3l_p + l_p = 4l_p = 2.5\\,\\mu\\mathrm{m}$ より、<br>
+      $$l_p = \\frac{2.5}{4} = \\mathbf{0.625\\,\\mu\\mathrm{m}} \\quad (l_n = 3\\times 0.625 = 1.875\\,\\mu\\mathrm{m})$$
       <b>④ バンド図を描くときの減点防止チェック：</b><br>
       ・フェルミ準位 $E_f$ は<b>一点鎖線で水平一直線</b>に描く。<br>
       ・$N_D < N_A$ なので空乏層は <b>n側の方が3倍広い（$l_n > l_p$）</b>ように描く！<br>
@@ -1595,8 +1597,9 @@ const PAST_EXAMS = {
       correctIndex: 0,
       answer: '$\\mu = 0.15\\,\\mathrm{m^2/(V\\cdot s)}$（または $1.5\\times 10^{-1}\\,\\mathrm{m^2/(V\\cdot s)}$）',
       steps: `
-        ドリフト速度と電界の関係式 $v = \\mu E$ より、<br>
-        $$\\mu = \\frac{v}{E} = \\frac{45\\,[\\mathrm{m/s}]}{3\\times 10^2\\,[\\mathrm{V/m}]} = \\frac{45}{300} = \\mathbf{0.15\\,\\mathrm{m^2/(V\\cdot s)}}$$
+        1. <b>式の変形：</b>ドリフト速度と電界の関係式 $v = \\mu E$ の両辺を $E$ で割ると $\\mu = \\dfrac{v}{E}$。<br>
+        2. <b>数値と単位の代入（単位の導出も同時に確認）：</b><br>
+        $$\\mu = \\frac{v}{E} = \\frac{45\\,[\\mathrm{m/s}]}{3\\times 10^2\\,[\\mathrm{V/m}]} = \\frac{45}{300}\\left[\\frac{\\mathrm{m}}{\\mathrm{s}}\\times\\frac{\\mathrm{m}}{\\mathrm{V}}\\right] = \\mathbf{0.15\\,\\mathrm{m^2/(V\\cdot s)}}$$
         <span class="text-xs text-sub">（参考：室温の Si の電子移動度の実測値もまさに約 $0.14\\sim 0.15\\,\\mathrm{m^2/(V\\cdot s)}$ ！）</span>
       `,
       tip: '単位の書き忘れで減点されやすい問題！$\\dfrac{[\\mathrm{m/s}]}{[\\mathrm{V/m}]} = [\\mathrm{m^2/(V\\cdot s)}]$ を確実に書こう。'
@@ -1622,9 +1625,10 @@ $$E_n = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\frac{1}{n^2} = -\\frac{13.6}{n^
       correctIndex: 0,
       answer: '$E_A \\cong 0.049\\,\\mathrm{eV}$（詳細値：$0.0488\\,\\mathrm{eV}$）',
       steps: `
-        水素原子の基底状態（$n=1$）のイオン化エネルギー $13.6\\,\\mathrm{eV}$ において、誘電率を $\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、質量を $m_0 \\to m_h^*$ に置き換える：<br>
-        $$E_A = \\left(\\frac{1}{\\varepsilon_S}\\right)^2 \\frac{m_h^*}{m_0} \\times 13.6 = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.5 \\times 13.6$$
-        $$= \\frac{6.8}{139.24} = 0.048836\\dots \\cong \\mathbf{0.049\\,\\mathrm{eV}}$$
+        1. <b>式の置換（1行ずつ変形）：</b>水素原子の基底状態（$n=1$）の絶対値 $|E_1| = \\dfrac{m_0 e^4}{8\\varepsilon_0^2 h^2} = 13.6\\,\\mathrm{eV}$ において、誘電率を $\\varepsilon_0 \\to \\varepsilon_S\\varepsilon_0$、質量を正孔の有効質量 $m_0 \\to m_h^*$ に置き換える：<br>
+        $$E_A = \\frac{m_h^* e^4}{8(\\varepsilon_S\\varepsilon_0)^2 h^2} = \\frac{1}{\\varepsilon_S^2}\\cdot\\frac{m_h^*}{m_0}\\cdot\\underbrace{\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}}_{13.6\\,\\mathrm{eV}} = \\left(\\frac{1}{11.8}\\right)^2 \\times 0.5 \\times 13.6$$
+        2. <b>数値計算の途中式：</b>$11.8^2 = 139.24$、$0.5\\times 13.6 = 6.8$ より<br>
+        $$E_A = \\frac{6.8}{139.24} = 0.048836\\dots \\cong \\mathbf{0.049\\,\\mathrm{eV}}$$
       `,
       tip: '演習(1)と2023年度は「ドナ（$0.19m_0 \\to 0.019\\,\\mathrm{eV}$）」でしたが、2025年度は「アクセプタ（$0.5m_0 \\to 0.049\\,\\mathrm{eV}$）」に変わっています！$0.019$ を丸暗記して書かないように注意！'
     },
@@ -1676,17 +1680,17 @@ $$E_n = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\frac{1}{n^2} = -\\frac{13.6}{n^
       correctIndex: 0,
       answer: '① $\\phi_D = 0.97\\,\\mathrm{V}$　② $E \\cong 1.21\\times 10^6\\,\\mathrm{V/m}$　③ $l_n = 0.60\\,\\mu\\mathrm{m}$（参考：$l_p = 0.20\\,\\mu\\mathrm{m}$）　④⑤ 下図参照',
       steps: `
-        <b>① 拡散電位 $\\phi_D$：</b><br>
-        $$q\\phi_D = 1.12 - 0.08 - 0.07 = 0.97\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 0.97\\,\\mathrm{V}}$$
-        <b>② 平均の内部電界 $E$：</b><br>
-        $$E = \\frac{\\phi_D}{l_d} = \\frac{0.97}{0.8\\times 10^{-6}} = 1.2125\\times 10^6 \\cong \\mathbf{1.21\\times 10^6\\,\\mathrm{V/m}}$$
-        <b>③ n形領域の空乏層幅 $l_n$（※$l_p$ ではなく $l_n$！）：</b><br>
-        $N_D l_n = N_A l_p$ より、<br>
-        $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{1.2\\times 10^{15}}{4.0\\times 10^{14}} = 3 \\implies l_n = 3l_p$$
-        $l_d = l_n + l_p = 4l_p = 0.8\\,\\mu\\mathrm{m}$ より $l_p = 0.20\\,\\mu\\mathrm{m}$、よって<br>
+        <b>① 拡散電位 $\\phi_D$：</b>全体の高さ $E_g$ から上下の隙間を引く：<br>
+        $$q\\phi_D = E_g - (E_{\\mathrm{fp}}-E_V) - (E_C-E_{\\mathrm{fn}}) = 1.12 - 0.08 - 0.07 = 0.97\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 0.97\\,\\mathrm{V}}$$
+        <b>② 平均の内部電界 $E$（$\\mu\\mathrm{m}$ 換算）：</b>$l_d = 0.8\\,\\mu\\mathrm{m} = 0.8\\times 10^{-6}\\,\\mathrm{m}$ より<br>
+        $$E = \\frac{\\phi_D}{l_d} = \\frac{0.97}{0.8\\times 10^{-6}} = \\frac{0.97}{0.8}\\times 10^6 = 1.2125\\times 10^6 \\cong \\mathbf{1.21\\times 10^6\\,\\mathrm{V/m}}$$
+        <b>③ n形領域の空乏層幅 $l_n$（指数の揃え方と連立の途中式）：</b><br>
+        $N_D l_n = N_A l_p$ より $\\dfrac{l_n}{l_p} = \\dfrac{N_A}{N_D}$。ここで $1.2\\times 10^{15} = 12\\times 10^{14}$ と<b>指数を $10^{14}$ に揃える</b>と暗算できる：<br>
+        $$\\frac{l_n}{l_p} = \\frac{1.2\\times 10^{15}}{4.0\\times 10^{14}} = \\frac{12\\times 10^{14}}{4.0\\times 10^{14}} = 3 \\implies l_n = 3l_p$$
+        $l_d = l_n + l_p = 3l_p + l_p = 4l_p = 0.8\\,\\mu\\mathrm{m}$ より $l_p = \\dfrac{0.8}{4} = 0.20\\,\\mu\\mathrm{m}$、よって求める $l_n$ は：<br>
         $$l_n = 3\\times 0.20 = \\mathbf{0.60\\,\\mu\\mathrm{m}}$$
         <b>④ ゼロバイアス時 / ⑤ 順バイアス時のバンド図：</b><br>
-        ・④ ゼロバイアス：$E_f$ は一直線、障壁 $q\\phi_D = 0.97\\,\\mathrm{eV}$、$l_n = 0.60\\,\\mu\\mathrm{m} > l_p = 0.20\\,\\mu\\mathrm{m}$。<br>
+        ・④ ゼロバイアス：$E_f$ は一点鎖線で一直線、障壁 $q\\phi_D = 0.97\\,\\mathrm{eV}$、$l_n = 0.60\\,\\mu\\mathrm{m} > l_p = 0.20\\,\\mu\\mathrm{m}$。<br>
         ・⑤ 順バイアス：p側が $qV$ 下がり、障壁高さが $q(\\phi_D - V)$ に低くなり、空乏層幅が狭くなる（n側とp側で $E_f$ が $qV$ ずれる）。
       `,
       svgDiagram: 'svg_pn_zero_and_fwd_25',
@@ -1898,20 +1902,22 @@ $$I_{Dn}(V) = C_n \\exp\\!\\left\\{-\\frac{e(V_d - V)}{kT}\\right\\}, \\qquad I_
       correctIndex: 0,
       answer: '$I = \\{I_{Dn}(0) + I_{Dp}(0)\\}\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) - 1\\right\\} = I_S\\left\\{\\exp\\!\\left(\\dfrac{eV}{kT}\\right) - 1\\right\\}$',
       steps: `
-        <b>1. ゼロバイアス（$V = 0$）での拡散電流とつり合い：</b><br>
-        $V = 0$ を代入すると、$I_{Dn}(0) = C_n \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$、$I_{Dp}(0) = C_p \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$。<br>
-        よって指数法則より、任意の電圧 $V$ の拡散電流は次のように書ける：<br>
-        $$I_{Dn}(V) = I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right), \\qquad I_{Dp}(V) = I_{Dp}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right)$$
+        <b>1. 指数法則で拡散電流を $V=0$ の項と $\\exp(eV/kT)$ に分離する：</b><br>
+        まず $V = 0$ を代入すると、$I_{Dn}(0) = C_n \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$、$I_{Dp}(0) = C_p \\exp\\!\\left(-\\dfrac{eV_d}{kT}\\right)$。<br>
+        次に指数のカッコを展開し、指数法則 $e^{A+B} = e^A e^B$ を使う：<br>
+        $$I_{Dn}(V) = C_n \\exp\\!\\left(-\\frac{eV_d}{kT} + \\frac{eV}{kT}\\right) = \\underbrace{C_n \\exp\\!\\left(-\\frac{eV_d}{kT}\\right)}_{I_{Dn}(0)}\\exp\\!\\left(\\frac{eV}{kT}\\right) = I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right)$$
+        正孔も全く同様にして $I_{Dp}(V) = I_{Dp}(0)\\exp\\!\\left(\\dfrac{eV}{kT}\\right)$。<br><br>
         <b>2. 電界（ドリフト）電流を定義して求める：</b><br>
         電界による電子電流を $I_{En}(V)$、電界による正孔電流を $I_{Ep}(V)$ とおく（順バイアス方向を正）。ゼロバイアス（$V=0$）では熱平衡で電子・正孔それぞれの正味の電流が $0$ なので、<br>
         $$I_{En}(0) + I_{Dn}(0) = 0 \\implies I_{En}(0) = -I_{Dn}(0), \\qquad I_{Ep}(0) + I_{Dp}(0) = 0 \\implies I_{Ep}(0) = -I_{Dp}(0)$$
         電界電流は少数キャリヤがたまたま空乏層に入り込んで生じる電流であり、障壁高さすなわち<b>印加電圧 $V$ に無関係で一定</b>であるため、<br>
         $$I_{En}(V) = I_{En}(0) = -I_{Dn}(0), \\qquad I_{Ep}(V) = I_{Ep}(0) = -I_{Dp}(0)$$
-        <b>3. 4つの電流をすべて足し合わせる：</b><br>
+        <b>3. 4つの電流をすべて足し合わせて因数分解する：</b><br>
         $$I = I_{Dn}(V) + I_{Dp}(V) + I_{En}(V) + I_{Ep}(V)$$
-        $$= I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) + I_{Dp}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) - I_{Dn}(0) - I_{Dp}(0)$$
-        $$= \\{I_{Dn}(0) + I_{Dp}(0)\\}\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\} = \\mathbf{I_S\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\}}$$
-        （ここで $I_S = I_{Dn}(0) + I_{Dp}(0)$ は逆方向飽和電流）
+        $$= I_{Dn}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) - I_{Dn}(0) + I_{Dp}(0)\\exp\\!\\left(\\frac{eV}{kT}\\right) - I_{Dp}(0)$$
+        $$= I_{Dn}(0)\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\} + I_{Dp}(0)\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\}$$
+        共通因数 $\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\}$ でくくり、$I_S = I_{Dn}(0) + I_{Dp}(0)$（逆方向飽和電流）とおくと：<br>
+        $$I = \\{I_{Dn}(0) + I_{Dp}(0)\\}\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\} = \\mathbf{I_S\\left\\{\\exp\\!\\left(\\frac{eV}{kT}\\right) - 1\\right\\}}$$
       `,
       tip: '最大のキモは「① $V=0$ でつり合い $I_E(0) = -I_D(0)$」「② 電界電流 $I_E(V)$ は電圧 $V$ によらず一定」の2文を明記すること！第7回スライド p.8–14 の流れそのものです。'
     }
@@ -2129,15 +2135,15 @@ $$E_n = -\\frac{m_0 e^4}{8\\varepsilon_0^2 h^2}\\frac{1}{n^2} = -\\frac{13.6}{n^
       correctIndex: 0,
       answer: '① $\\phi_D = 1.00\\,\\mathrm{V}$　② $E = 1.0\\times 10^6\\,\\mathrm{V/m}$　③ $l_p = 0.20\\,\\mu\\mathrm{m}$（参考：$l_n = 0.80\\,\\mu\\mathrm{m}$）　④ 下図参照',
       steps: `
-        <b>① 拡散電位 $\\phi_D$：</b><br>
-        $$q\\phi_D = 1.12 - 0.05 - 0.07 = 1.00\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 1.00\\,\\mathrm{V}}$$
-        <b>② 平均の内部電界 $E$：</b><br>
-        $$E = \\frac{\\phi_D}{l_d} = \\frac{1.00}{1.0\\times 10^{-6}} = \\mathbf{1.0\\times 10^6\\,\\mathrm{V/m}}$$
-        <b>③ p形領域の空乏層幅 $l_p$：</b><br>
-        $N_D l_n = N_A l_p$ より、<br>
-        $$\\frac{l_n}{l_p} = \\frac{N_A}{N_D} = \\frac{1.6\\times 10^{15}}{4.0\\times 10^{14}} = 4 \\implies l_n = 4l_p$$
-        $l_d = l_n + l_p = 5l_p = 1.0\\,\\mu\\mathrm{m}$ より、<br>
-        $$l_p = \\frac{1.0}{5} = \\mathbf{0.20\\,\\mu\\mathrm{m}} \\quad (l_n = 0.80\\,\\mu\\mathrm{m})$$
+        <b>① 拡散電位 $\\phi_D$：</b>全体の高さ $E_g$ から上下の隙間を引く：<br>
+        $$q\\phi_D = E_g - (E_{\\mathrm{fp}}-E_V) - (E_C-E_{\\mathrm{fn}}) = 1.12 - 0.05 - 0.07 = 1.00\\,\\mathrm{eV} \\implies \\mathbf{\\phi_D = 1.00\\,\\mathrm{V}}$$
+        <b>② 平均の内部電界 $E$（$\\mu\\mathrm{m}$ 換算）：</b>$l_d = 1.0\\,\\mu\\mathrm{m} = 1.0\\times 10^{-6}\\,\\mathrm{m}$ より<br>
+        $$E = \\frac{\\phi_D}{l_d} = \\frac{1.00}{1.0\\times 10^{-6}} = 1.0\\times 10^6\\,\\mathrm{V/m}$$
+        <b>③ p形領域の空乏層幅 $l_p$（指数の揃え方と連立の途中式）：</b><br>
+        $N_D l_n = N_A l_p$ より $\\dfrac{l_n}{l_p} = \\dfrac{N_A}{N_D}$。$1.6\\times 10^{15} = 16\\times 10^{14}$ と<b>指数を $10^{14}$ に揃える</b>：<br>
+        $$\\frac{l_n}{l_p} = \\frac{1.6\\times 10^{15}}{4.0\\times 10^{14}} = \\frac{16\\times 10^{14}}{4.0\\times 10^{14}} = 4 \\implies l_n = 4l_p$$
+        $l_d = l_n + l_p = 4l_p + l_p = 5l_p = 1.0\\,\\mu\\mathrm{m}$ より、<br>
+        $$l_p = \\frac{1.0}{5} = \\mathbf{0.20\\,\\mu\\mathrm{m}} \\quad (l_n = 4\\times 0.20 = 0.80\\,\\mu\\mathrm{m})$$
         <b>④ バンド図：</b><br>
         一点鎖線の水平 $E_f$、$E_g = 1.12\\,\\mathrm{eV}$、$q\\phi_D = 1.00\\,\\mathrm{eV}$、$0.07\\,\\mathrm{eV}$、$0.05\\,\\mathrm{eV}$、$l_n = 0.80\\,\\mu\\mathrm{m} > l_p = 0.20\\,\\mu\\mathrm{m}$（n側が4倍広い）を明記！
       `,
